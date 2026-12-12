@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "jira_tasks.schema.json",
+  "type": "object",
+  "required": [
+    "run_id",
+    "project_key",
+    "stories",
+    "links",
+    "duplicates"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "n",
+          "summary",
+          "requirements",
+          "source",
+          "acceptance_criteria",
+          "open_questions",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "n": {
+            "type": "integer"
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requirements": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "req_id",
+                "text",
+                "origin"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "req_id": {
+                  "type": "string",
+                  "pattern": "^REQ-[0-9]+$"
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "confluence",
+                    "product_owner"
+                  ]
+                },
+                "remark_id": {
+                  "type": "string",
+                  "pattern": "^RR-[0-9]+$"
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "object",
+            "required": [
+              "title",
+              "url"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "description": "раздел Confluence, из которого требования с origin confluence"
+          },
+          "acceptance_criteria": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "required": [
+                "text",
+                "req_ids"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "req_ids": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^REQ-[0-9]+$"
+                  },
+                  "description": "требования, из которых следует критерий"
+                }
+              }
+            }
+          },
+          "open_questions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "text",
+                "remark_id"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "remark_id": {
+                  "type": "string",
+                  "pattern": "^RR-[0-9]+$"
+                }
+              }
+            },
+            "minItems": 0
+          },
+          "jira_key": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "created",
+              "existing",
+              "error"
+            ]
+          },
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "from",
+          "to",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "Blocks",
+              "Relates"
+            ]
+          },
+          "from": {
+            "type": "integer"
+          },
+          "to": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "created",
+              "error"
+            ]
+          }
+        }
+      },
+      "minItems": 0
+    },
+    "duplicates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "candidate",
+          "existing_key",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "candidate": {
+            "type": "integer"
+          },
+          "existing_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "minItems": 0
+    }
+  }
+}

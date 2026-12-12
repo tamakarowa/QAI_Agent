@@ -1,0 +1,262 @@
+{
+  "run_id": "20261212-1600-524289",
+  "decision": "PASS WITH QUESTIONS",
+  "requirements": [
+    { "id": "REQ-01", "status": "Blocked", "remark_ids": ["RR-06"] },
+    { "id": "REQ-02", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-03", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-04", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-05", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-06", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-07", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-08", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-09", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-10", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-11", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-12", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-13", "status": "Blocked", "remark_ids": ["RR-05"] },
+    { "id": "REQ-14", "status": "Ready with notes", "remark_ids": ["RR-13"] },
+    { "id": "REQ-15", "status": "Ready with notes", "remark_ids": ["RR-13"] },
+    { "id": "REQ-16", "status": "Blocked", "remark_ids": ["RR-05"] },
+    { "id": "REQ-17", "status": "Ready", "remark_ids": ["RR-01"] },
+    { "id": "REQ-18", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-19", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-20", "status": "Blocked", "remark_ids": ["RR-05"] },
+    { "id": "REQ-21", "status": "Blocked", "remark_ids": ["RR-03", "RR-04"] },
+    { "id": "REQ-22", "status": "Blocked", "remark_ids": ["RR-03"] },
+    { "id": "REQ-23", "status": "Blocked", "remark_ids": ["RR-03"] },
+    { "id": "REQ-24", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-25", "status": "Ready with notes", "remark_ids": ["RR-11"] },
+    { "id": "REQ-26", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-27", "status": "Blocked", "remark_ids": ["RR-06", "RR-07"] },
+    { "id": "REQ-28", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-29", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-30", "status": "Ready", "remark_ids": ["RR-02"] },
+    { "id": "REQ-31", "status": "Ready with notes", "remark_ids": ["RR-02", "RR-08"] },
+    { "id": "REQ-32", "status": "Ready", "remark_ids": ["RR-02", "RR-09"] },
+    { "id": "REQ-33", "status": "Ready", "remark_ids": ["RR-02"] },
+    { "id": "REQ-34", "status": "Ready with notes", "remark_ids": ["RR-11", "RR-12"] },
+    { "id": "REQ-35", "status": "Ready with notes", "remark_ids": ["RR-11", "RR-12"] },
+    { "id": "REQ-36", "status": "Ready with notes", "remark_ids": ["RR-10"] },
+    { "id": "REQ-37", "status": "Blocked", "remark_ids": ["RR-10"] },
+    { "id": "REQ-38", "status": "Ready with notes", "remark_ids": ["RR-10"] },
+    { "id": "REQ-39", "status": "Ready with notes", "remark_ids": ["RR-10"] },
+    { "id": "REQ-40", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-41", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-42", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-43", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-44", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-45", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-46", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-47", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-48", "status": "Ready", "remark_ids": [] }
+  ],
+  "remarks": [
+    {
+      "id": "RR-01",
+      "req_ids": ["REQ-17"],
+      "type": "Противоречие с другой страницей",
+      "severity": "Major",
+      "severity_reason": "без выбора значения нельзя реализовать и протестировать лимит полок на Free, остальная фича от него не зависит",
+      "sources": [
+        { "title": "05. Мой шкаф → Полки", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/524289/05." },
+        { "title": "01. Scentory. Обзор продукта → Модель монетизации", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/262174/01.+Scentory." }
+      ],
+      "description": "на странице фичи лимит Free - до 3 пользовательских полок, в обзоре продукта лимит Free - до 5 полок в шкафу",
+      "question": "Какой лимит полок на Free: 3 пользовательские полки (страница фичи) или 5 полок (обзор продукта)?",
+      "state": "closed",
+      "resolution": "Ответ Product Owner: верный лимит Free - 3 пользовательские полки, обзор продукта будет исправлен. Требование REQ-17 подтверждено без изменений."
+    },
+    {
+      "id": "RR-02",
+      "req_ids": ["REQ-30", "REQ-31", "REQ-32", "REQ-33"],
+      "type": "Нарушение гайдлайнов платформы",
+      "severity": "Blocker",
+      "severity_reason": "пейвол - основной сценарий монетизации; без цены и периода подписки, условий пробного периода и автопродления, восстановления покупок и ссылок на Terms of Use и Privacy Policy сборка будет отклонена в App Store (3.1.2) и Google Play, реклама на Web - по политике Misrepresentation",
+      "sources": [
+        { "title": "05. Мой шкаф → Пейвол Premium", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/524289/05." },
+        { "title": "App Store Review Guidelines 3.1.2 Subscriptions", "url": "https://developer.apple.com/app-store/review/guidelines/" },
+        { "title": "Google Play Payments policy", "url": "https://support.google.com/googleplay/android-developer/answer/10281818" },
+        { "title": "Google Ads Misrepresentation (Dishonest pricing practices)", "url": "https://support.google.com/adspolicy/answer/6020955" }
+      ],
+      "description": "пейвол содержит только заголовок, список преимуществ, кнопку \"Попробовать бесплатно\" и кнопку закрытия; не указаны цена и период подписки (месяц или год), длительность пробного периода и условия автопродления, кнопка \"Восстановить покупки\", ссылки на Terms of Use и Privacy Policy",
+      "question": "Добавить на пейвол обязательные сведения и элементы: 1) да, цена и период подписки, условия пробного периода и автопродления, кнопка \"Восстановить покупки\", ссылки на Terms of Use и Privacy Policy на всех платформах; 2) свой состав элементов?",
+      "state": "closed",
+      "resolution": "Ответ Product Owner: да. Пейвол: Premium 4.99 USD в месяц или 39.99 USD в год, триал 7 дней только для новых пользователей, текст об автопродлении и способе отмены, кнопка \"Восстановить покупки\", ссылки Terms of Use и Privacy Policy. Оплата: In-App Purchase на iOS, Google Play Billing на Android, банковская карта на Web. На Web также показываем контакты. Состав пейвола соответствует гайдлайнам iOS, Android и Web."
+    },
+    {
+      "id": "RR-03",
+      "req_ids": ["REQ-21", "REQ-22", "REQ-23"],
+      "type": "Противоречие в рамках фичи",
+      "severity": "Major",
+      "severity_reason": "для одного действия заданы два взаимоисключающих механизма защиты, без выбора нельзя однозначно реализовать и протестировать удаление аромата",
+      "sources": [
+        { "title": "05. Мой шкаф → Удаление аромата", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/524289/05." }
+      ],
+      "description": "требование одновременно описывает диалог подтверждения \"Удалить аромат из шкафа?\" перед удалением и снекбар \"Удалено\" с кнопкой \"Отменить\" на 5 секунд после удаления",
+      "question": "Какой механизм защиты при удалении аромата: 1) только диалог подтверждения; 2) только снекбар с кнопкой \"Отменить\"; 3) оба механизма?",
+      "state": "open"
+    },
+    {
+      "id": "RR-04",
+      "req_ids": ["REQ-21"],
+      "type": "Платформенная неопределенность",
+      "severity": "Major",
+      "severity_reason": "Web входит в платформы фичи, без способа удаления на Web нельзя реализовать и протестировать удаление аромата",
+      "sources": [
+        { "title": "05. Мой шкаф → Удаление аромата", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/524289/05." }
+      ],
+      "description": "удаление аромата описано только свайпом влево по карточке; для Web и десктопа аналог жеста не задан",
+      "question": "Как удалять аромат на Web: 1) кнопка удаления на карточке; 2) контекстное меню по правому клику; 3) другой вариант?",
+      "state": "open"
+    },
+    {
+      "id": "RR-05",
+      "req_ids": ["REQ-13", "REQ-16", "REQ-20"],
+      "type": "Противоречие в рамках фичи",
+      "severity": "Major",
+      "severity_reason": "непонятно, удаляется ли аромат из шкафа целиком или только с удаляемой полки; от этого зависит целостность данных и отображение системной полки \"Все ароматы\"",
+      "sources": [
+        { "title": "05. Мой шкаф → Полки", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/524289/05." }
+      ],
+      "description": "требование говорит, что при удалении полки ароматы с нее удаляются из шкафа, но один аромат может лежать на нескольких полках, а системная полка \"Все ароматы\" содержит все ароматы шкафа; неясно, что происходит с ароматом, лежащим и на других полках",
+      "question": "Что происходит с ароматом при удалении полки, если он есть на других полках: 1) остается в шкафу и на других полках; 2) удаляется из шкафа полностью?",
+      "state": "open"
+    },
+    {
+      "id": "RR-06",
+      "req_ids": ["REQ-01", "REQ-27"],
+      "type": "Неполнота",
+      "severity": "Major",
+      "severity_reason": "без описания состояний нельзя протестировать экран шкафа в этих состояниях, а состояния затрагивают все сценарии фичи",
+      "sources": [
+        { "title": "05. Мой шкаф", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/524289/05." },
+        { "title": "01. Scentory. Обзор продукта → Общие нефункциональные требования", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/262174/01.+Scentory." }
+      ],
+      "description": "не описаны состояния экрана шкафа: пустой шкаф, загрузка, ошибка загрузки, отсутствие интернета и офлайн-изменения, а также поведение при перезапуске приложения",
+      "question": "Добавить описание состояний экрана шкафа (пустой, загрузка, ошибка, офлайн) и поведения без интернета: 1) да, отдельным разделом; 2) свой перечень состояний?",
+      "state": "open"
+    },
+    {
+      "id": "RR-07",
+      "req_ids": ["REQ-27"],
+      "type": "Нетестируемость",
+      "severity": "Minor",
+      "severity_reason": "формулировка оценочная, проверяемый критерий не задан; поведение фичи от замечания не меняется",
+      "sources": [
+        { "title": "05. Мой шкаф → Сортировка и отображение", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/524289/05." },
+        { "title": "01. Scentory. Обзор продукта → Общие нефункциональные требования", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/262174/01.+Scentory." }
+      ],
+      "description": "не заданы измеримые критерии: время загрузки, количество ароматов, при котором проверяется загрузка",
+      "question": "Задать измеримый критерий производительности: 1) время открытия шкафа не более X секунд при N ароматах; 2) оставить формулировку как есть?",
+      "state": "open"
+    },
+    {
+      "id": "RR-08",
+      "req_ids": ["REQ-31"],
+      "type": "Неполнота",
+      "severity": "Minor",
+      "severity_reason": "не указан перечень преимуществ, текст списка нельзя проверить однозначно; поведение фичи от замечания не меняется",
+      "sources": [
+        { "title": "05. Мой шкаф → Пейвол Premium", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/524289/05." },
+        { "title": "01. Scentory. Обзор продукта → Модель монетизации", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/262174/01.+Scentory." }
+      ],
+      "description": "не перечислены конкретные преимущества Premium; в обзоре продукта указаны безлимитный подбор, безлимитный шкаф, уведомления о снижении цены, дневник ношения без ограничений",
+      "question": "Какой состав списка преимуществ Premium на пейволе шкафа: 1) безлимитный шкаф; 2) безлимитный шкаф и безлимитный подбор; 3) полный список из обзора продукта?",
+      "state": "open"
+    },
+    {
+      "id": "RR-09",
+      "req_ids": ["REQ-32"],
+      "type": "Неполнота",
+      "severity": "Minor",
+      "severity_reason": "не описано поведение кнопки и доступность пробного периода; влияет на один сценарий пейвола, остальная фича не зависит",
+      "sources": [
+        { "title": "05. Мой шкаф → Пейвол Premium", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/524289/05." },
+        { "title": "09. Авторизация, профиль и Premium → Premium", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/458763/09.+Premium" }
+      ],
+      "description": "не описано, что происходит при нажатии \"Попробовать бесплатно\" и кому доступен пробный период; на странице Premium пробный период 7 дней только для новых пользователей",
+      "question": "Что происходит при нажатии \"Попробовать бесплатно\" и кому показывать кнопку: 1) оформляется подписка с 7-дневным пробным периодом, кнопка только новым пользователям; 2) другой вариант?",
+      "state": "closed",
+      "resolution": "Ответ Product Owner: новым пользователям кнопка \"Попробовать бесплатно\", остальным \"Оформить Premium\". Текст кнопки зависит от того, доступен ли пользователю пробный период."
+    },
+    {
+      "id": "RR-10",
+      "req_ids": ["REQ-36", "REQ-37", "REQ-38", "REQ-39"],
+      "type": "Неполнота",
+      "severity": "Minor",
+      "severity_reason": "не описаны события для части действий; аналитика не влияет на поведение фичи, но полноту событий проверить нельзя",
+      "sources": [
+        { "title": "05. Мой шкаф → Аналитика", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/524289/05." }
+      ],
+      "description": "нет событий для переименования и удаления полки, смены сортировки, переключения вида список или сетка, закрытия пейвола; wardrobe_remove содержит только fragrance_id без source, shelf_create без параметров",
+      "question": "Дополнить список событий аналитики: 1) добавить shelf_rename, shelf_delete, wardrobe_sort, wardrobe_view_toggle, paywall_close; 2) свой перечень?",
+      "state": "open"
+    },
+    {
+      "id": "RR-11",
+      "req_ids": ["REQ-25", "REQ-34", "REQ-35"],
+      "type": "Неоднозначность",
+      "severity": "Minor",
+      "severity_reason": "не указано, где сохраняется сортировка и вид и синхронизируются ли они; влияет на параметр отображения, поведение фичи не меняется",
+      "sources": [
+        { "title": "05. Мой шкаф → Сортировка и отображение", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/524289/05." },
+        { "title": "05. Мой шкаф → Синхронизация", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/524289/05." }
+      ],
+      "description": "не указано, сохраняется ли выбранная сортировка и вид (список или сетка) локально на устройстве или в аккаунте и синхронизируется ли между устройствами",
+      "question": "Сортировка и вид сохраняются локально на устройстве или в аккаунте и синхронизируются между устройствами: 1) локально; 2) в аккаунте с синхронизацией?",
+      "state": "open"
+    },
+    {
+      "id": "RR-12",
+      "req_ids": ["REQ-34", "REQ-35"],
+      "type": "Риск",
+      "severity": "Info",
+      "severity_reason": "требование однозначно, но синхронизация при одновременных изменениях несет риск конфликтов, который нужно учесть в тестировании",
+      "sources": [
+        { "title": "05. Мой шкаф → Синхронизация", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/524289/05." }
+      ],
+      "description": "не описан порядок разрешения конфликтов при одновременном изменении шкафа на нескольких устройствах, например удаление полки на одном устройстве и добавление аромата на нее на другом",
+      "question": "Нужно ли описывать правила разрешения конфликтов синхронизации: 1) да, задать правило; 2) принять как риск тестирования?",
+      "state": "open"
+    },
+    {
+      "id": "RR-13",
+      "req_ids": ["REQ-14", "REQ-15"],
+      "type": "Неполнота",
+      "severity": "Minor",
+      "severity_reason": "не заданы текст ошибки и правила сравнения имени; влияет на один сценарий создания полки, поведение фичи не меняется",
+      "sources": [
+        { "title": "05. Мой шкаф → Полки", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/524289/05." }
+      ],
+      "description": "не указано поведение и текст ошибки при попытке создать полку с неуникальным названием, а также как сравниваются названия: с учетом регистра, пробелов и похожих символов",
+      "question": "Что показывать при дубликате названия полки и как сравнивать названия: 1) ошибка \"Такая полка уже есть\", сравнение без учета регистра; 2) свой вариант?",
+      "state": "open"
+    }
+  ],
+  "guidelines": [
+    {
+      "platform": "iOS",
+      "document": { "title": "App Store Review Guidelines 3.1.2 Subscriptions", "url": "https://developer.apple.com/app-store/review/guidelines/" },
+      "result": "compliant",
+      "remark_ids": []
+    },
+    {
+      "platform": "Android",
+      "document": { "title": "Google Play Payments policy", "url": "https://support.google.com/googleplay/android-developer/answer/10281818" },
+      "result": "compliant",
+      "remark_ids": []
+    },
+    {
+      "platform": "Web",
+      "document": { "title": "Google Ads Misrepresentation - Dishonest pricing practices", "url": "https://support.google.com/adspolicy/answer/6020955" },
+      "result": "compliant",
+      "remark_ids": []
+    }
+  ],
+  "revisions": [
+    { "date": "12.12.2026", "change": "ответы Product Owner по RR-01, RR-02, RR-09: замечания закрыты, пересчитаны статусы требований и решение Quality Gate; Blocker RR-02 снят", "previous_decision": "FAIL" },
+    { "date": "12.12.2026", "change": "ответы Product Owner по RR-01, RR-02, RR-09 добавлены требованиями REQ-40..REQ-48 с origin product_owner, требования включены в работу", "previous_decision": "PASS WITH QUESTIONS" },
+    { "date": "12.12.2026", "change": "по решению пользователя REQ-37 переведен в Blocked до разблокировки сценария удаления аромата; Story по REQ-37 исключена из драфта Jira", "previous_decision": "PASS WITH QUESTIONS" }
+  ]
+}

@@ -1,0 +1,1423 @@
+{
+  "run_id": "20261212-1600-524289",
+  "project_code": "SCEN",
+  "suites": [
+    { "key": "wardrobe", "title": "Мой шкаф", "parent_key": null, "qase_id": 1, "status": "existing" },
+    { "key": "access", "title": "Доступ", "parent_key": "wardrobe", "qase_id": 2, "status": "existing" },
+    { "key": "add", "title": "Добавление аромата", "parent_key": "wardrobe", "qase_id": 4, "status": "existing" },
+    { "key": "shelves", "title": "Полки", "parent_key": "wardrobe", "qase_id": 3, "status": "existing" },
+    { "key": "sort", "title": "Сортировка и отображение", "parent_key": "wardrobe", "qase_id": 9, "status": "existing" },
+    { "key": "counters", "title": "Счетчики", "parent_key": "wardrobe", "qase_id": 5, "status": "existing" },
+    { "key": "paywall", "title": "Пейвол Premium", "parent_key": "wardrobe", "qase_id": 8, "status": "existing" },
+    { "key": "sync", "title": "Синхронизация", "parent_key": "wardrobe", "qase_id": 10, "status": "created" },
+    { "key": "analytics", "title": "Аналитика", "parent_key": "wardrobe", "qase_id": 6, "status": "existing" },
+    { "key": "common", "title": "Общие проверки", "parent_key": "wardrobe", "qase_id": 7, "status": "existing" }
+  ],
+  "cases": [
+    {
+      "id": "TC-01",
+      "qase_id": 157,
+      "title": "Доступ. Открытие шкафа авторизованным пользователем",
+      "suite_key": "access",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-02"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["пользователь авторизован", "в шкафу есть хотя бы один аромат"],
+      "steps": [
+        { "action": "Открыть экран \"Мой шкаф\"", "expected_result": "Экран шкафа открывается, отображается коллекция ароматов пользователя" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-02",
+      "qase_id": 163,
+      "title": "Доступ. Открытие шкафа неавторизованным пользователем",
+      "suite_key": "access",
+      "purpose": "functional",
+      "regression": true,
+      "behavior": "negative",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-02"],
+      "techniques": ["Предугадывание ошибок"],
+      "preconditions": ["пользователь не авторизован"],
+      "steps": [
+        { "action": "Открыть экран \"Мой шкаф\"", "expected_result": "Экран шкафа не открывается, показывается экран входа" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-03",
+      "qase_id": 169,
+      "title": "Доступ. Экран входа при нажатии \"В шкаф\" неавторизованным пользователем",
+      "suite_key": "access",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-03"],
+      "techniques": ["Use case"],
+      "preconditions": ["пользователь не авторизован", "открыта карточка аромата"],
+      "steps": [
+        { "action": "Нажать \"В шкаф\" в карточке аромата", "expected_result": "Открывается экран входа" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-04",
+      "qase_id": 168,
+      "title": "Доступ. Автоматическое добавление аромата после входа",
+      "suite_key": "access",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-04"],
+      "techniques": ["Use case"],
+      "preconditions": ["пользователь не авторизован", "открыта карточка аромата", "аромата нет в шкафу"],
+      "steps": [
+        { "action": "Нажать \"В шкаф\" в карточке аромата", "expected_result": "Открывается экран входа" },
+        { "action": "Выполнить вход", "expected_result": "Экран входа закрывается, аромат автоматически добавляется в шкаф, показывается уведомление \"Добавлено в шкаф\"" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-05",
+      "qase_id": 161,
+      "title": "Доступ. Истечение сессии при работе со шкафом",
+      "suite_key": "access",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "negative",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-02"],
+      "techniques": ["Предугадывание ошибок"],
+      "preconditions": ["пользователь авторизован", "сессия истекла на стороне сервера"],
+      "steps": [
+        { "action": "Открыть экран \"Мой шкаф\"", "expected_result": "Показывается экран входа, коллекция шкафа не отображается" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-06",
+      "qase_id": 158,
+      "title": "Добавление аромата. Добавление через кнопку \"В шкаф\" в карточке",
+      "suite_key": "add",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-05"],
+      "techniques": ["Use case"],
+      "preconditions": ["пользователь авторизован", "открыта карточка аромата", "аромата нет в шкафу"],
+      "steps": [
+        { "action": "Нажать \"В шкаф\" в карточке аромата", "expected_result": "Открывается форма добавления аромата" },
+        { "action": "Подтвердить добавление", "expected_result": "Аромат добавлен в шкаф, показывается уведомление \"Добавлено в шкаф\"" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-07",
+      "qase_id": 165,
+      "title": "Добавление аромата. Добавление через кнопку \"+\" на экране шкафа",
+      "suite_key": "add",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-05"],
+      "techniques": ["Use case"],
+      "preconditions": ["пользователь авторизован", "открыт экран шкафа"],
+      "steps": [
+        { "action": "Нажать \"+\" на экране шкафа", "expected_result": "Открывается поиск по каталогу" },
+        { "action": "Выбрать аромат в результатах поиска", "expected_result": "Открывается форма добавления аромата" },
+        { "action": "Подтвердить добавление", "expected_result": "Аромат добавлен в шкаф, показывается уведомление \"Добавлено в шкаф\"" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-08",
+      "qase_id": 160,
+      "title": "Добавление аромата. Статус по умолчанию \"Есть\"",
+      "suite_key": "add",
+      "purpose": "functional",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-06"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["пользователь авторизован", "открыта форма добавления аромата"],
+      "steps": [
+        { "action": "Открыть форму добавления аромата", "expected_result": "В поле статуса выбран статус \"Есть\"" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-09",
+      "qase_id": 167,
+      "title": "Добавление аромата. Выбор статуса \"Хочу\"",
+      "suite_key": "add",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-06"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["пользователь авторизован", "открыта форма добавления аромата"],
+      "steps": [
+        { "action": "Выбрать статус \"Хочу\"", "expected_result": "Статус \"Хочу\" отмечен как выбранный" },
+        { "action": "Подтвердить добавление", "expected_result": "Аромат добавлен в шкаф со статусом \"Хочу\"" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-10",
+      "qase_id": 164,
+      "title": "Добавление аромата. Выбор статуса \"Был\"",
+      "suite_key": "add",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-06"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["пользователь авторизован", "открыта форма добавления аромата"],
+      "steps": [
+        { "action": "Выбрать статус \"Был\"", "expected_result": "Статус \"Был\" отмечен как выбранный" },
+        { "action": "Подтвердить добавление", "expected_result": "Аромат добавлен в шкаф со статусом \"Был\"" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-11",
+      "qase_id": 166,
+      "title": "Добавление аромата. Полка по умолчанию \"Все ароматы\"",
+      "suite_key": "add",
+      "purpose": "functional",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-07"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["пользователь авторизован", "в шкафу есть пользовательские полки", "открыта форма добавления аромата"],
+      "steps": [
+        { "action": "Открыть форму добавления аромата", "expected_result": "В поле полки выбрана полка \"Все ароматы\"" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-12",
+      "qase_id": 159,
+      "title": "Добавление аромата. Выбор пользовательской полки",
+      "suite_key": "add",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-07"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["пользователь авторизован", "в шкафу есть пользовательская полка", "открыта форма добавления аромата"],
+      "steps": [
+        { "action": "Выбрать пользовательскую полку в поле полки", "expected_result": "Выбранная полка отмечена как выбранная" },
+        { "action": "Подтвердить добавление", "expected_result": "Аромат добавлен в шкаф на выбранную полку" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-13",
+      "qase_id": 162,
+      "title": "Добавление аромата. Указание объема и остатка для статуса \"Есть\"",
+      "suite_key": "add",
+      "purpose": "functional",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-08"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["пользователь авторизован", "открыта форма добавления аромата", "выбран статус \"Есть\""],
+      "steps": [
+        { "action": "Указать объем флакона 50 мл", "expected_result": "Объем 50 мл принят и отображается в поле" },
+        { "action": "Указать остаток 60 процентов", "expected_result": "Остаток 60 процентов принят и отображается в поле" },
+        { "action": "Подтвердить добавление", "expected_result": "Аромат добавлен в шкаф с указанными объемом и остатком" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-14",
+      "qase_id": 176,
+      "title": "Добавление аромата. Объем на нижней границе 1 мл",
+      "suite_key": "add",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "boundary",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-09"],
+      "techniques": ["Граничные значения"],
+      "preconditions": ["пользователь авторизован", "открыта форма добавления аромата", "выбран статус \"Есть\""],
+      "steps": [
+        { "action": "Указать объем флакона 1 мл", "expected_result": "Объем 1 мл принят и отображается в поле" },
+        { "action": "Подтвердить добавление", "expected_result": "Аромат добавлен в шкаф с объемом 1 мл" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-15",
+      "qase_id": 173,
+      "title": "Добавление аромата. Объем на верхней границе 500 мл",
+      "suite_key": "add",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "boundary",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-09"],
+      "techniques": ["Граничные значения"],
+      "preconditions": ["пользователь авторизован", "открыта форма добавления аромата", "выбран статус \"Есть\""],
+      "steps": [
+        { "action": "Указать объем флакона 500 мл", "expected_result": "Объем 500 мл принят и отображается в поле" },
+        { "action": "Подтвердить добавление", "expected_result": "Аромат добавлен в шкаф с объемом 500 мл" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-16",
+      "qase_id": 175,
+      "title": "Добавление аромата. Объем ниже минимума 0 мл",
+      "suite_key": "add",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "boundary",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-09"],
+      "techniques": ["Граничные значения"],
+      "preconditions": ["пользователь авторизован", "открыта форма добавления аромата", "выбран статус \"Есть\""],
+      "steps": [
+        { "action": "Указать объем флакона 0 мл", "expected_result": "Значение 0 мл не принимается, поле остается пустым или показывает минимально допустимое значение 1 мл" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-17",
+      "qase_id": 171,
+      "title": "Добавление аромата. Объем выше максимума 501 мл",
+      "suite_key": "add",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "boundary",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-09"],
+      "techniques": ["Граничные значения"],
+      "preconditions": ["пользователь авторизован", "открыта форма добавления аромата", "выбран статус \"Есть\""],
+      "steps": [
+        { "action": "Указать объем флакона 501 мл", "expected_result": "Значение 501 мл не принимается, поле показывает максимально допустимое значение 500 мл" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-18",
+      "qase_id": 172,
+      "title": "Добавление аромата. Недопустимые символы в поле объема",
+      "suite_key": "add",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "negative",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-09"],
+      "techniques": ["Предугадывание ошибок"],
+      "preconditions": ["пользователь авторизован", "открыта форма добавления аромата", "выбран статус \"Есть\""],
+      "steps": [
+        { "action": "Ввести в поле объема буквы и символы \"abc!@#\"", "expected_result": "Недопустимые символы не вводятся, поле принимает только цифры" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-19",
+      "qase_id": 170,
+      "title": "Добавление аромата. Остаток на нижней границе 0 процентов",
+      "suite_key": "add",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "boundary",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-10"],
+      "techniques": ["Граничные значения"],
+      "preconditions": ["пользователь авторизован", "открыта форма добавления аромата", "выбран статус \"Есть\""],
+      "steps": [
+        { "action": "Установить остаток 0 процентов", "expected_result": "Остаток 0 процентов принят и отображается в поле" },
+        { "action": "Подтвердить добавление", "expected_result": "Аромат добавлен в шкаф с остатком 0 процентов" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-20",
+      "qase_id": 178,
+      "title": "Добавление аромата. Остаток на верхней границе 100 процентов",
+      "suite_key": "add",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "boundary",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-10"],
+      "techniques": ["Граничные значения"],
+      "preconditions": ["пользователь авторизован", "открыта форма добавления аромата", "выбран статус \"Есть\""],
+      "steps": [
+        { "action": "Установить остаток 100 процентов", "expected_result": "Остаток 100 процентов принят и отображается в поле" },
+        { "action": "Подтвердить добавление", "expected_result": "Аромат добавлен в шкаф с остатком 100 процентов" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-21",
+      "qase_id": 174,
+      "title": "Добавление аромата. Остаток не кратен шагу 10",
+      "suite_key": "add",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "boundary",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-10"],
+      "techniques": ["Граничные значения"],
+      "preconditions": ["пользователь авторизован", "открыта форма добавления аромата", "выбран статус \"Есть\""],
+      "steps": [
+        { "action": "Попытаться установить остаток 15 процентов", "expected_result": "Остаток принимает только значения кратные 10, значение 15 не устанавливается" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-22",
+      "qase_id": 179,
+      "title": "Добавление аромата. Остаток вне диапазона",
+      "suite_key": "add",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "negative",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-10"],
+      "techniques": ["Граничные значения"],
+      "preconditions": ["пользователь авторизован", "открыта форма добавления аромата", "выбран статус \"Есть\""],
+      "steps": [
+        { "action": "Попытаться установить остаток 110 процентов", "expected_result": "Значение не принимается, остаток остается в диапазоне от 0 до 100 процентов" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-23",
+      "qase_id": 177,
+      "title": "Добавление аромата. Повторное добавление аромата в шкаф",
+      "suite_key": "add",
+      "purpose": "functional",
+      "regression": true,
+      "behavior": "negative",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-11"],
+      "techniques": ["Предугадывание ошибок"],
+      "preconditions": ["пользователь авторизован", "аромат уже добавлен в шкаф"],
+      "steps": [
+        { "action": "Открыть карточку аромата, который уже есть в шкафу", "expected_result": "Кнопка добавления недоступна или показывает, что аромат уже в шкафу" },
+        { "action": "Попытаться добавить аромат повторно", "expected_result": "Повторное добавление не выполняется, дубль в шкафу не создается" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-24",
+      "qase_id": 181,
+      "title": "Добавление аромата. Уведомление \"Добавлено в шкаф\"",
+      "suite_key": "add",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-12"],
+      "techniques": ["Use case"],
+      "preconditions": ["пользователь авторизован", "открыта форма добавления аромата", "аромата нет в шкафу"],
+      "steps": [
+        { "action": "Подтвердить добавление аромата", "expected_result": "Показывается уведомление \"Добавлено в шкаф\"" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-25",
+      "qase_id": 180,
+      "title": "Полки. Создание полки с валидным названием",
+      "suite_key": "shelves",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-14"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["пользователь авторизован", "открыт экран шкафа", "лимит полок не достигнут"],
+      "steps": [
+        { "action": "Открыть создание полки", "expected_result": "Открывается форма создания полки с полем названия" },
+        { "action": "Ввести название \"Лето\"", "expected_result": "Название \"Лето\" принято и отображается в поле" },
+        { "action": "Сохранить полку", "expected_result": "Полка \"Лето\" создана и отображается в списке полок" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-26",
+      "qase_id": 182,
+      "title": "Полки. Создание полки с названием 1 символ",
+      "suite_key": "shelves",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "boundary",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-14"],
+      "techniques": ["Граничные значения"],
+      "preconditions": ["пользователь авторизован", "открыта форма создания полки", "лимит полок не достигнут"],
+      "steps": [
+        { "action": "Ввести название из 1 символа \"А\"", "expected_result": "Название \"А\" принято и отображается в поле" },
+        { "action": "Сохранить полку", "expected_result": "Полка с названием \"А\" создана" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-27",
+      "qase_id": 183,
+      "title": "Полки. Создание полки с названием 30 символов",
+      "suite_key": "shelves",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "boundary",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-14"],
+      "techniques": ["Граничные значения"],
+      "preconditions": ["пользователь авторизован", "открыта форма создания полки", "лимит полок не достигнут"],
+      "steps": [
+        { "action": "Ввести название из 30 символов", "expected_result": "Название из 30 символов принято и отображается в поле" },
+        { "action": "Сохранить полку", "expected_result": "Полка с названием из 30 символов создана" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-28",
+      "qase_id": 184,
+      "title": "Полки. Создание полки с названием 31 символ",
+      "suite_key": "shelves",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "boundary",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-14"],
+      "techniques": ["Граничные значения"],
+      "preconditions": ["пользователь авторизован", "открыта форма создания полки", "лимит полок не достигнут"],
+      "steps": [
+        { "action": "Ввести название из 31 символа", "expected_result": "31-й символ не вводится, поле принимает не более 30 символов" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-29",
+      "qase_id": 194,
+      "title": "Полки. Создание полки с пустым названием",
+      "suite_key": "shelves",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "negative",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-14"],
+      "techniques": ["Предугадывание ошибок"],
+      "preconditions": ["пользователь авторизован", "открыта форма создания полки", "лимит полок не достигнут"],
+      "steps": [
+        { "action": "Оставить поле названия пустым и попытаться сохранить полку", "expected_result": "Полка не создается, показывается подсказка о необходимости ввести название" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-30",
+      "qase_id": 196,
+      "title": "Полки. Создание полки с неуникальным названием",
+      "suite_key": "shelves",
+      "purpose": "functional",
+      "regression": true,
+      "behavior": "negative",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-15"],
+      "techniques": ["Предугадывание ошибок"],
+      "preconditions": ["пользователь авторизован", "в шкафу есть полка \"Лето\"", "открыта форма создания полки"],
+      "steps": [
+        { "action": "Ввести название существующей полки \"Лето\"", "expected_result": "Название \"Лето\" введено в поле" },
+        { "action": "Сохранить полку", "expected_result": "Полка не создается, показывается ошибка о неуникальном названии" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-31",
+      "qase_id": 193,
+      "title": "Полки. Создание третьей пользовательской полки на Free",
+      "suite_key": "shelves",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "boundary",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-17", "REQ-40"],
+      "techniques": ["Граничные значения"],
+      "preconditions": ["пользователь на Free", "в шкафу 2 пользовательские полки"],
+      "steps": [
+        { "action": "Открыть создание полки", "expected_result": "Открывается форма создания полки, пейвол не показывается" },
+        { "action": "Ввести название и сохранить полку", "expected_result": "Третья пользовательская полка создана и отображается в списке полок" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-32",
+      "qase_id": 188,
+      "title": "Полки. Пейвол при создании четвертой полки на Free",
+      "suite_key": "shelves",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "boundary",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-18", "REQ-17", "REQ-40"],
+      "techniques": ["Граничные значения", "Переходы состояний"],
+      "preconditions": ["пользователь на Free", "в шкафу 3 пользовательские полки"],
+      "steps": [
+        { "action": "Открыть создание полки", "expected_result": "Открывается пейвол Premium, форма создания полки не открывается" },
+        { "action": "Закрыть пейвол", "expected_result": "Пейвол закрывается, четвертая полка не создается, в шкафу остаются 3 пользовательские полки" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-33",
+      "qase_id": 190,
+      "title": "Полки. Создание полок без ограничений на Premium",
+      "suite_key": "shelves",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-17"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["пользователь с активной подпиской Premium", "в шкафу 3 пользовательские полки"],
+      "steps": [
+        { "action": "Открыть создание полки", "expected_result": "Открывается форма создания полки, пейвол не показывается" },
+        { "action": "Создать четвертую пользовательскую полку", "expected_result": "Четвертая пользовательская полка создана и отображается в списке полок" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-34",
+      "qase_id": 189,
+      "title": "Полки. Переименование полки",
+      "suite_key": "shelves",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-19"],
+      "techniques": ["Use case"],
+      "preconditions": ["пользователь авторизован", "в шкафу есть пользовательская полка \"Лето\""],
+      "steps": [
+        { "action": "Открыть переименование полки \"Лето\"", "expected_result": "Открывается форма с текущим названием \"Лето\"" },
+        { "action": "Ввести новое название \"Зима\" и сохранить", "expected_result": "Полка отображается с новым названием \"Зима\" на всех экранах шкафа" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-35",
+      "qase_id": 200,
+      "title": "Полки. Переименование полки на неуникальное название",
+      "suite_key": "shelves",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "negative",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-15"],
+      "techniques": ["Предугадывание ошибок"],
+      "preconditions": ["пользователь авторизован", "в шкафу есть полки \"Лето\" и \"Зима\""],
+      "steps": [
+        { "action": "Открыть переименование полки \"Лето\"", "expected_result": "Открывается форма с текущим названием \"Лето\"" },
+        { "action": "Ввести название \"Зима\" и сохранить", "expected_result": "Переименование не выполняется, показывается ошибка о неуникальном названии" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-36",
+      "qase_id": 185,
+      "title": "Полки. Переименование полки на пустое название",
+      "suite_key": "shelves",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "negative",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-14"],
+      "techniques": ["Предугадывание ошибок"],
+      "preconditions": ["пользователь авторизован", "в шкафу есть пользовательская полка \"Лето\""],
+      "steps": [
+        { "action": "Открыть переименование полки \"Лето\"", "expected_result": "Открывается форма с текущим названием \"Лето\"" },
+        { "action": "Очистить поле названия и сохранить", "expected_result": "Переименование не выполняется, показывается подсказка о необходимости ввести название" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-37",
+      "qase_id": 195,
+      "title": "Полки. Удаление полки",
+      "suite_key": "shelves",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-19"],
+      "techniques": ["Use case"],
+      "preconditions": ["пользователь авторизован", "в шкафу есть пользовательская полка \"Лето\""],
+      "steps": [
+        { "action": "Открыть удаление полки \"Лето\"", "expected_result": "Показывается действие удаления полки \"Лето\"" },
+        { "action": "Подтвердить удаление", "expected_result": "Полка \"Лето\" удалена и больше не отображается в списке полок" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-38",
+      "qase_id": 186,
+      "title": "Сортировка. Сортировка по дате добавления",
+      "suite_key": "sort",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-24"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["пользователь авторизован", "в шкафу не менее 3 ароматов с разными датами добавления"],
+      "steps": [
+        { "action": "Выбрать сортировку по дате добавления", "expected_result": "Ароматы отображаются в порядке даты добавления" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-39",
+      "qase_id": 198,
+      "title": "Сортировка. Сортировка по названию",
+      "suite_key": "sort",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-24"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["пользователь авторизован", "в шкафу не менее 3 ароматов с разными названиями"],
+      "steps": [
+        { "action": "Выбрать сортировку по названию", "expected_result": "Ароматы отображаются в алфавитном порядке названий" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-40",
+      "qase_id": 191,
+      "title": "Сортировка. Сортировка по бренду",
+      "suite_key": "sort",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-24"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["пользователь авторизован", "в шкафу не менее 3 ароматов разных брендов"],
+      "steps": [
+        { "action": "Выбрать сортировку по бренду", "expected_result": "Ароматы отображаются в порядке брендов" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-41",
+      "qase_id": 187,
+      "title": "Сортировка. Сортировка по рейтингу",
+      "suite_key": "sort",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-24"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["пользователь авторизован", "в шкафу не менее 3 ароматов с разными рейтингами"],
+      "steps": [
+        { "action": "Выбрать сортировку по рейтингу", "expected_result": "Ароматы отображаются в порядке рейтинга" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-42",
+      "qase_id": 197,
+      "title": "Сортировка. Сортировка по остатку",
+      "suite_key": "sort",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-24"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["пользователь авторизован", "в шкафу не менее 3 ароматов со статусом \"Есть\" и разными остатками"],
+      "steps": [
+        { "action": "Выбрать сортировку по остатку", "expected_result": "Ароматы отображаются в порядке остатка" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-43",
+      "qase_id": 192,
+      "title": "Сортировка. Сохранение сортировки для каждой полки отдельно",
+      "suite_key": "sort",
+      "purpose": "functional",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-25"],
+      "techniques": ["Переходы состояний"],
+      "preconditions": ["пользователь авторизован", "в шкафу есть полки \"Все ароматы\" и \"Лето\" с ароматами"],
+      "steps": [
+        { "action": "На полке \"Все ароматы\" выбрать сортировку по названию", "expected_result": "На полке \"Все ароматы\" ароматы отсортированы по названию" },
+        { "action": "Перейти на полку \"Лето\" и выбрать сортировку по бренду", "expected_result": "На полке \"Лето\" ароматы отсортированы по бренду" },
+        { "action": "Вернуться на полку \"Все ароматы\"", "expected_result": "На полке \"Все ароматы\" сохранилась сортировка по названию" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-44",
+      "qase_id": 199,
+      "title": "Отображение. Переключение вида список",
+      "suite_key": "sort",
+      "purpose": "functional",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-26"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["пользователь авторизован", "открыт экран шкафа с ароматами"],
+      "steps": [
+        { "action": "Переключить отображение на вид список", "expected_result": "Ароматы отображаются списком" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-45",
+      "qase_id": 201,
+      "title": "Отображение. Переключение вида сетка",
+      "suite_key": "sort",
+      "purpose": "functional",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-26"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["пользователь авторизован", "открыт экран шкафа с ароматами"],
+      "steps": [
+        { "action": "Переключить отображение на вид сетка", "expected_result": "Ароматы отображаются сеткой" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-46",
+      "qase_id": 214,
+      "title": "Счетчики. Отображение количества ароматов по статусам",
+      "suite_key": "counters",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-28"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["пользователь авторизован", "в шкафу есть ароматы со статусами \"Есть\", \"Хочу\", \"Был\""],
+      "steps": [
+        { "action": "Открыть экран шкафа", "expected_result": "Отображается количество ароматов по статусам \"Есть\", \"Хочу\", \"Был\", значения совпадают с фактическим числом ароматов" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-47",
+      "qase_id": 206,
+      "title": "Счетчики. Обновление счетчика статуса после добавления аромата",
+      "suite_key": "counters",
+      "purpose": "functional",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-28"],
+      "techniques": ["Переходы состояний"],
+      "preconditions": ["пользователь авторизован", "открыт экран шкафа", "известно текущее количество ароматов со статусом \"Хочу\""],
+      "steps": [
+        { "action": "Добавить аромат со статусом \"Хочу\"", "expected_result": "Счетчик статуса \"Хочу\" увеличивается на 1" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-48",
+      "qase_id": 205,
+      "title": "Счетчики. Отображение количества ароматов на полке",
+      "suite_key": "counters",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-29"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["пользователь авторизован", "в шкафу есть полка \"Лето\" с ароматами"],
+      "steps": [
+        { "action": "Открыть список полок", "expected_result": "На полке \"Лето\" отображается количество ароматов, совпадающее с фактическим числом ароматов на полке" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-49",
+      "qase_id": 211,
+      "title": "Пейвол. Отображение заголовка",
+      "suite_key": "paywall",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-30"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["пользователь на Free", "в шкафу 3 пользовательские полки"],
+      "steps": [
+        { "action": "Открыть создание полки", "expected_result": "Пейвол открывается, отображается заголовок \"Безлимитный шкаф с Scentory Premium\"" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-50",
+      "qase_id": 207,
+      "title": "Пейвол. Отображение списка преимуществ Premium",
+      "suite_key": "paywall",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-31"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["пейвол открыт"],
+      "steps": [
+        { "action": "Открыть пейвол", "expected_result": "Отображается список преимуществ Premium" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-51",
+      "qase_id": 212,
+      "title": "Пейвол. Кнопка \"Попробовать бесплатно\" для нового пользователя",
+      "suite_key": "paywall",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-32", "REQ-42", "REQ-48"],
+      "techniques": ["Таблица решений"],
+      "preconditions": ["пользователь новый, пробный период ранее не использовал", "пейвол открыт"],
+      "steps": [
+        { "action": "Открыть пейвол", "expected_result": "Текст кнопки \"Попробовать бесплатно\"" },
+        { "action": "Нажать \"Попробовать бесплатно\"", "expected_result": "Оформляется подписка с пробным периодом 7 дней" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-52",
+      "qase_id": 204,
+      "title": "Пейвол. Кнопка \"Оформить Premium\" для пользователя без пробного периода",
+      "suite_key": "paywall",
+      "purpose": "functional",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-48", "REQ-42"],
+      "techniques": ["Таблица решений"],
+      "preconditions": ["пользователь ранее использовал пробный период", "пейвол открыт"],
+      "steps": [
+        { "action": "Открыть пейвол", "expected_result": "Текст кнопки \"Оформить Premium\"" },
+        { "action": "Нажать \"Оформить Premium\"", "expected_result": "Оформляется подписка Premium без пробного периода" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-53",
+      "qase_id": 210,
+      "title": "Пейвол. Отображение цены и периода подписки",
+      "suite_key": "paywall",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-41"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["пейвол открыт"],
+      "steps": [
+        { "action": "Открыть пейвол", "expected_result": "Отображается цена и период подписки: 4.99 USD в месяц или 39.99 USD в год" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-54",
+      "qase_id": 213,
+      "title": "Пейвол. Отображение пробного периода 7 дней",
+      "suite_key": "paywall",
+      "purpose": "functional",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-42"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["пользователь новый, пробный период ранее не использовал", "пейвол открыт"],
+      "steps": [
+        { "action": "Открыть пейвол", "expected_result": "Отображается информация о пробном периоде 7 дней" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-55",
+      "qase_id": 217,
+      "title": "Пейвол. Текст об автопродлении и способе отмены",
+      "suite_key": "paywall",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-43"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["пейвол открыт"],
+      "steps": [
+        { "action": "Открыть пейвол", "expected_result": "Отображается текст об автопродлении подписки и способе ее отмены" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-56",
+      "qase_id": 202,
+      "title": "Пейвол. Кнопка \"Восстановить покупки\"",
+      "suite_key": "paywall",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-44"],
+      "techniques": ["Use case"],
+      "preconditions": ["пользователь с ранее оформленной подпиской Premium", "пейвол открыт"],
+      "steps": [
+        { "action": "Нажать \"Восстановить покупки\"", "expected_result": "Подписка Premium восстанавливается, пейвол закрывается" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-57",
+      "qase_id": 209,
+      "title": "Пейвол. Ссылки на Terms of Use и Privacy Policy",
+      "suite_key": "paywall",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-45"],
+      "techniques": ["Use case"],
+      "preconditions": ["пейвол открыт"],
+      "steps": [
+        { "action": "Нажать ссылку Terms of Use", "expected_result": "Открывается документ Terms of Use" },
+        { "action": "Нажать ссылку Privacy Policy", "expected_result": "Открывается документ Privacy Policy" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-58",
+      "qase_id": 208,
+      "title": "Пейвол. Способ оплаты на iOS через In-App Purchase",
+      "suite_key": "paywall",
+      "purpose": "compatibility",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS"],
+      "req_ids": ["REQ-46"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["устройство на iOS", "пейвол открыт"],
+      "steps": [
+        { "action": "Нажать кнопку оформления подписки", "expected_result": "Открывается системное окно In-App Purchase для подтверждения оплаты" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-59",
+      "qase_id": 203,
+      "title": "Пейвол. Способ оплаты на Android через Google Play Billing",
+      "suite_key": "paywall",
+      "purpose": "compatibility",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["Android"],
+      "req_ids": ["REQ-46"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["устройство на Android", "пейвол открыт"],
+      "steps": [
+        { "action": "Нажать кнопку оформления подписки", "expected_result": "Открывается системное окно Google Play Billing для подтверждения оплаты" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-60",
+      "qase_id": 215,
+      "title": "Пейвол. Способ оплаты на Web банковской картой",
+      "suite_key": "paywall",
+      "purpose": "compatibility",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["Web"],
+      "req_ids": ["REQ-46"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["открыт Web-сайт", "пейвол открыт"],
+      "steps": [
+        { "action": "Нажать кнопку оформления подписки", "expected_result": "Открывается форма оплаты банковской картой" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-61",
+      "qase_id": 216,
+      "title": "Пейвол. Контакты на Web",
+      "suite_key": "paywall",
+      "purpose": "compatibility",
+      "regression": false,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["Web"],
+      "req_ids": ["REQ-47"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["открыт Web-сайт", "пейвол открыт"],
+      "steps": [
+        { "action": "Открыть пейвол на Web", "expected_result": "Отображаются контакты для связи" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-62",
+      "qase_id": 218,
+      "title": "Пейвол. Закрытие пейвола",
+      "suite_key": "paywall",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-33"],
+      "techniques": ["Use case"],
+      "preconditions": ["пейвол открыт"],
+      "steps": [
+        { "action": "Нажать кнопку закрытия пейвола", "expected_result": "Пейвол закрывается, пользователь возвращается на предыдущий экран" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-63",
+      "qase_id": 219,
+      "title": "Пейвол. Ошибка оплаты",
+      "suite_key": "paywall",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "negative",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-46"],
+      "techniques": ["Предугадывание ошибок"],
+      "preconditions": ["пейвол открыт", "платеж отклоняется платежной системой"],
+      "steps": [
+        { "action": "Нажать кнопку оформления подписки", "expected_result": "Открывается окно оплаты" },
+        { "action": "Подтвердить платеж, который отклоняется платежной системой", "expected_result": "Показывается сообщение об ошибке оплаты, подписка не оформляется, пейвол остается открытым" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-64",
+      "qase_id": 220,
+      "title": "Синхронизация. Синхронизация шкафа между устройствами",
+      "suite_key": "sync",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-34"],
+      "techniques": ["Use case"],
+      "preconditions": ["пользователь авторизован на двух устройствах под одним аккаунтом"],
+      "steps": [
+        { "action": "Открыть шкаф на обоих устройствах", "expected_result": "На обоих устройствах отображается одинаковый состав ароматов и полок" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-65",
+      "qase_id": 222,
+      "title": "Синхронизация. Появление изменений на другом устройстве",
+      "suite_key": "sync",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-35"],
+      "techniques": ["Use case"],
+      "preconditions": ["пользователь авторизован на двух устройствах под одним аккаунтом", "на обоих устройствах открыт шкаф"],
+      "steps": [
+        { "action": "На первом устройстве добавить аромат в шкаф", "expected_result": "На первом устройстве аромат добавлен в шкаф" },
+        { "action": "Проверить шкаф на втором устройстве", "expected_result": "На втором устройстве добавленный аромат появляется в шкафу" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-66",
+      "qase_id": 225,
+      "title": "Синхронизация. Конфликт при одновременном изменении на двух устройствах",
+      "suite_key": "sync",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "negative",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-34", "REQ-35"],
+      "techniques": ["Risk-based"],
+      "preconditions": ["пользователь авторизован на двух устройствах под одним аккаунтом", "на первом устройстве удаляется полка, на втором в нее добавляется аромат"],
+      "steps": [
+        { "action": "Одновременно выполнить удаление полки на первом устройстве и добавление аромата на эту полку на втором устройстве", "expected_result": "Изменения синхронизируются без потери данных, шкаф на обоих устройствах приходит к согласованному состоянию" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-67",
+      "qase_id": 228,
+      "title": "Синхронизация. Офлайн-изменения на устройстве",
+      "suite_key": "sync",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "negative",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-34", "REQ-35"],
+      "techniques": ["Предугадывание ошибок"],
+      "preconditions": ["пользователь авторизован", "на устройстве отключен интернет"],
+      "steps": [
+        { "action": "Внести изменение в шкаф без интернета", "expected_result": "Изменение сохраняется локально, показывается признак отсутствия синхронизации" },
+        { "action": "Включить интернет", "expected_result": "Локальное изменение синхронизируется с аккаунтом и появляется на других устройствах" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-68",
+      "qase_id": 229,
+      "title": "Аналитика. Событие wardrobe_add при добавлении аромата",
+      "suite_key": "analytics",
+      "purpose": "functional",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-36"],
+      "techniques": ["Use case"],
+      "preconditions": ["пользователь авторизован", "включена отправка аналитики", "открыта форма добавления аромата"],
+      "steps": [
+        { "action": "Добавить аромат в шкаф", "expected_result": "Отправляется событие wardrobe_add с параметрами fragrance_id, status, shelf_id, source" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-70",
+      "qase_id": 221,
+      "title": "Аналитика. Событие shelf_create при создании полки",
+      "suite_key": "analytics",
+      "purpose": "functional",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-38"],
+      "techniques": ["Use case"],
+      "preconditions": ["пользователь авторизован", "включена отправка аналитики", "лимит полок не достигнут"],
+      "steps": [
+        { "action": "Создать пользовательскую полку", "expected_result": "Отправляется событие shelf_create" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-71",
+      "qase_id": 223,
+      "title": "Аналитика. Событие paywall_show при показе пейвола",
+      "suite_key": "analytics",
+      "purpose": "functional",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-39"],
+      "techniques": ["Use case"],
+      "preconditions": ["пользователь на Free", "включена отправка аналитики", "в шкафу 3 пользовательские полки"],
+      "steps": [
+        { "action": "Открыть создание полки", "expected_result": "Отправляется событие paywall_show с параметром source = wardrobe_shelf_limit" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-72",
+      "qase_id": 224,
+      "title": "Общие проверки. Потеря интернета при загрузке шкафа",
+      "suite_key": "common",
+      "purpose": "functional",
+      "regression": true,
+      "behavior": "negative",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-34"],
+      "techniques": ["Предугадывание ошибок"],
+      "preconditions": ["пользователь авторизован", "на устройстве отключен интернет"],
+      "steps": [
+        { "action": "Открыть экран шкафа без интернета", "expected_result": "Показывается состояние отсутствия интернета, приложение не зависает и не закрывается" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-73",
+      "qase_id": 230,
+      "title": "Общие проверки. Прерывание добавления аромата",
+      "suite_key": "common",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "negative",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-05"],
+      "techniques": ["Предугадывание ошибок"],
+      "preconditions": ["пользователь авторизован", "открыта форма добавления аромата"],
+      "steps": [
+        { "action": "Свернуть приложение во время добавления аромата", "expected_result": "Приложение сворачивается, форма добавления сохраняет введенные данные" },
+        { "action": "Развернуть приложение", "expected_result": "Форма добавления открывается с сохраненными данными, аромат добавляется корректно" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-74",
+      "qase_id": 227,
+      "title": "Общие проверки. Потеря интернета при открытии пейвола",
+      "suite_key": "common",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "negative",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-30"],
+      "techniques": ["Предугадывание ошибок"],
+      "preconditions": ["пользователь на Free", "в шкафу 3 пользовательские полки", "на устройстве отключен интернет"],
+      "steps": [
+        { "action": "Открыть создание полки без интернета", "expected_result": "Показывается сообщение об отсутствии интернета, пейвол не открывается" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-75",
+      "qase_id": 231,
+      "title": "Общие проверки. Прерывание пейвола",
+      "suite_key": "common",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "negative",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-33"],
+      "techniques": ["Предугадывание ошибок"],
+      "preconditions": ["пейвол открыт"],
+      "steps": [
+        { "action": "Свернуть приложение во время открытого пейвола", "expected_result": "Приложение сворачивается, пейвол сохраняет состояние" },
+        { "action": "Развернуть приложение", "expected_result": "Пейвол отображается корректно, кнопка закрытия работает" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-76",
+      "qase_id": 232,
+      "title": "Общие проверки. Навигация назад на экране шкафа",
+      "suite_key": "common",
+      "purpose": "usability",
+      "regression": false,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-02"],
+      "techniques": ["Предугадывание ошибок"],
+      "preconditions": ["пользователь авторизован", "открыт экран шкафа"],
+      "steps": [
+        { "action": "Выполнить системное действие назад: кнопка Android, свайп iOS, кнопка браузера на Web", "expected_result": "Открывается предыдущий экран, приложение не закрывается и не зависает" }
+      ],
+      "status": "created"
+    },
+    {
+      "id": "TC-77",
+      "qase_id": 226,
+      "title": "Общие проверки. Перезапуск приложения на экране шкафа",
+      "suite_key": "common",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-34"],
+      "techniques": ["Предугадывание ошибок"],
+      "preconditions": ["пользователь авторизован", "открыт экран шкафа"],
+      "steps": [
+        { "action": "Завершить процесс приложения и запустить его снова", "expected_result": "Пользователь остается авторизованным, шкаф открывается с актуальным составом ароматов и полок" }
+      ],
+      "status": "created"
+    }
+  ],
+  "duplicates": []
+}

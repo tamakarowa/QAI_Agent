@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "state.schema.json",
+  "type": "object",
+  "required": [
+    "run_id",
+    "inputs",
+    "stages",
+    "notes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "inputs": {
+      "type": "object",
+      "required": [
+        "confluence_page_id",
+        "jira_project_key",
+        "qase_project_code",
+        "platforms"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "confluence_page_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "jira_project_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "qase_project_code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "platforms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "iOS",
+              "Android",
+              "Web"
+            ]
+          },
+          "minItems": 1
+        },
+        "figma_link": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "jira_epic": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fix_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "assignee": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "qase_parent_suite": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "n",
+          "name",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "n": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "not_started",
+              "in_progress",
+              "waiting_user",
+              "done",
+              "failed"
+            ]
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "final_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "SUCCESS",
+        "PARTIAL",
+        "BLOCKED",
+        "FAILED",
+        null
+      ]
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    }
+  }
+}

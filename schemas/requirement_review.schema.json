@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "requirement_review.schema.json",
+  "type": "object",
+  "required": [
+    "run_id",
+    "decision",
+    "requirements",
+    "remarks",
+    "guidelines",
+    "revisions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "PASS WITH QUESTIONS",
+        "FAIL"
+      ]
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^REQ-[0-9]+$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Ready",
+              "Ready with notes",
+              "Blocked"
+            ]
+          },
+          "remark_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^RR-[0-9]+$"
+            },
+            "minItems": 0
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "remarks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "req_ids",
+          "type",
+          "severity",
+          "severity_reason",
+          "sources",
+          "description",
+          "question",
+          "state"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^RR-[0-9]+$"
+          },
+          "req_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^REQ-[0-9]+$"
+            },
+            "minItems": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "Неполнота",
+              "Неоднозначность",
+              "Противоречие в рамках фичи",
+              "Противоречие с другой страницей",
+              "Конфликт с существующим функционалом",
+              "Расхождение с Figma",
+              "Платформенная неопределенность",
+              "Нарушение гайдлайнов платформы",
+              "Нетестируемость",
+              "Риск",
+              "Неточность формулировки"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "Blocker",
+              "Major",
+              "Minor",
+              "Info"
+            ]
+          },
+          "severity_reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "title",
+                "url"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed"
+            ]
+          },
+          "resolution": {
+            "type": "string"
+          }
+        }
+      },
+      "minItems": 0
+    },
+    "guidelines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "platform",
+          "document",
+          "result"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": [
+              "iOS",
+              "Android",
+              "Web"
+            ]
+          },
+          "document": {
+            "type": "object",
+            "required": [
+              "title",
+              "url"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "compliant",
+              "non_compliant"
+            ]
+          },
+          "remark_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^RR-[0-9]+$"
+            },
+            "minItems": 0
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "revisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "date",
+          "change",
+          "previous_decision"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "type": "string",
+            "minLength": 1
+          },
+          "change": {
+            "type": "string",
+            "minLength": 1
+          },
+          "previous_decision": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "minItems": 0
+    }
+  }
+}

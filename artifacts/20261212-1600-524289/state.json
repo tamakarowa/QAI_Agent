@@ -1,0 +1,41 @@
+{
+  "run_id": "20261212-1600-524289",
+  "inputs": {
+    "confluence_page_id": "524289",
+    "jira_project_key": "SCEN",
+    "qase_project_code": "SCEN",
+    "platforms": ["iOS", "Android", "Web"],
+    "figma_link": null,
+    "jira_epic": null,
+    "fix_version": null,
+    "assignee": null,
+    "qase_parent_suite": null
+  },
+  "stages": [
+    { "n": 0, "name": "Подготовка", "status": "done" },
+    { "n": 1, "name": "Ревью требований", "status": "done" },
+    { "n": 2, "name": "Решение по ревью", "status": "done" },
+    { "n": 3, "name": "Проектирование", "status": "done" },
+    { "n": 4, "name": "Подтверждение", "status": "done" },
+    { "n": 5, "name": "Создание", "status": "done" },
+    { "n": 6, "name": "Трассируемость", "status": "done" },
+    { "n": 7, "name": "Итоговый отчет", "status": "done" }
+  ],
+  "final_status": "PARTIAL",
+  "notes": [
+    "Новый запуск по странице 524289. Обязательные входные данные получены полностью, опциональные не заданы",
+    "Найдены артефакты прошлых запусков 20261212-1200-524289 и 20261212-1430-524289 в формате Markdown, оба флоу завершены, state.json отсутствует. Незавершенного флоу для продолжения нет",
+    "Этап 1 завершен, Quality Gate 1 пройден: 39 требований (REQ-01..REQ-39), 13 замечаний (1 Blocker, 5 Major, 6 Minor, 1 Info), решение FAIL",
+    "Этап 2: получены ответы Product Owner по RR-01, RR-02, RR-09. Замечания закрыты, Blocker RR-02 снят, blocker_report.md помечен как неактивный",
+    "Этап 2: решение пересчитано на PASS WITH QUESTIONS. Требования: 21 Ready, 10 Ready with notes, 8 Blocked. Открытые замечания: 4 Major, 5 Minor, 1 Info",
+    "Этап 2: ответы Product Owner по RR-01, RR-02, RR-09 добавлены требованиями REQ-40..REQ-48 с origin product_owner и включены в работу. Итог: 48 требований, 30 Ready, 10 Ready with notes, 8 Blocked",
+    "Этап 2: ожидается подтверждение пользователя по решению ревью перед этапом 3 (проектирование)",
+    "validate_artifact доступен, 01_requirement_review.json прошел валидацию (valid: true)",
+    "Этап 3: драфты 02_jira_tasks.json (9 Story) и 03_test_model.json (76 кейсов) спроектированы, Quality Gates 2 и 3 пройдены",
+    "Этап 4: пользователь подтвердил драфт Jira с исключением Story 10 (REQ-37 переведен в Blocked) и драфт тестовой модели",
+    "Этап 5: созданы 9 Story в Jira SCEN (SCEN-30..SCEN-38) со статусом created, 3 линка Blocks проставлены, Quality Gate 4 пройден",
+    "Этап 5: создан сьют Синхронизация (Qase ID 10) и 76 тест-кейсов (Qase ID 157..232), Quality Gate 5 пройден",
+    "Этап 6: traceability.json собран по 48 требованиям, validate_artifact valid",
+    "Этап 7: summary.md сформирован, итоговый статус PARTIAL (9 требований Blocked не покрыты задачами и кейсами)"
+  ]
+}

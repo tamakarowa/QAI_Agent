@@ -1,0 +1,81 @@
+{
+  "run_id": "20261212-1600-524289",
+  "source": {
+    "page_id": "524289",
+    "title": "05. Мой шкаф",
+    "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/524289/05.",
+    "space_key": "SCEN"
+  },
+  "platforms": ["iOS", "Android", "Web"],
+  "figma": null,
+  "related_pages": [
+    {
+      "page_id": "262174",
+      "title": "01. Scentory. Обзор продукта",
+      "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/262174/01.+Scentory.",
+      "used_for": "лимиты Free и состав Premium, глоссарий, общие нефункциональные требования"
+    },
+    {
+      "page_id": "458763",
+      "title": "09. Авторизация, профиль и Premium",
+      "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/458763/09.+Premium",
+      "used_for": "условия подписки Premium, пробный период, способы оплаты, авторизация"
+    },
+    {
+      "page_id": "491522",
+      "title": "02. Каталог и карточка аромата",
+      "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/491522/02.",
+      "used_for": "точка входа кнопка \"В шкаф\" в карточке аромата, карточка аромата"
+    }
+  ],
+  "requirements": [
+    { "id": "REQ-01", "text": "Мой шкаф - личная коллекция пользователя; пользователь добавляет ароматы, раскладывает их по полкам, отмечает статус и сортирует коллекцию", "section": "Описание", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-02", "text": "Шкаф доступен только авторизованному пользователю", "section": "Доступ", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-03", "text": "При нажатии \"В шкаф\" неавторизованным пользователем открывается экран входа", "section": "Доступ", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-04", "text": "После входа аромат автоматически добавляется в шкаф", "section": "Доступ", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-05", "text": "Точки входа для добавления аромата: кнопка \"В шкаф\" в карточке аромата и кнопка \"+\" на экране шкафа с поиском по каталогу", "section": "Добавление аромата", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-06", "text": "При добавлении пользователь выбирает статус: Есть, Хочу, Был; статус по умолчанию Есть", "section": "Добавление аромата", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-07", "text": "При добавлении пользователь выбирает полку, по умолчанию полка \"Все ароматы\"", "section": "Добавление аромата", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-08", "text": "Для статуса \"Есть\" можно указать объем флакона в мл и остаток в процентах", "section": "Добавление аромата", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-09", "text": "Объем флакона: от 1 до 500 мл", "section": "Добавление аромата", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-10", "text": "Остаток: от 0 до 100 процентов, шаг 10", "section": "Добавление аромата", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-11", "text": "Один аромат нельзя добавить в шкаф дважды", "section": "Добавление аромата", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-12", "text": "После добавления показывается уведомление \"Добавлено в шкаф\"", "section": "Добавление аромата", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-13", "text": "Системная полка \"Все ароматы\" содержит все ароматы шкафа, ее нельзя удалить или переименовать", "section": "Полки", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-14", "text": "Пользователь создает свои полки: название от 1 до 30 символов", "section": "Полки", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-15", "text": "Название полки уникально в рамках шкафа", "section": "Полки", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-16", "text": "Один аромат может лежать на нескольких полках", "section": "Полки", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-17", "text": "Free: до 3 пользовательских полок. Premium: без ограничений", "section": "Полки", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-18", "text": "При попытке создать полку сверх лимита показывается пейвол Premium", "section": "Полки", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-19", "text": "Полку можно переименовать и удалить", "section": "Полки", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-20", "text": "При удалении полки ароматы с нее удаляются из шкафа", "section": "Полки", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-21", "text": "Аромат удаляется свайпом влево по карточке в списке", "section": "Удаление аромата", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-22", "text": "После удаления показывается снекбар \"Удалено\" с кнопкой \"Отменить\" на 5 секунд", "section": "Удаление аромата", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-23", "text": "Перед удалением показывается диалог подтверждения \"Удалить аромат из шкафа?\"", "section": "Удаление аромата", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-24", "text": "Сортировка: по дате добавления, по названию, по бренду, по рейтингу, по остатку", "section": "Сортировка и отображение", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-25", "text": "Сортировка сохраняется для каждой полки отдельно", "section": "Сортировка и отображение", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-26", "text": "Отображение: список или сетка", "section": "Сортировка и отображение", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-27", "text": "Шкаф быстро загружается даже при большом количестве ароматов", "section": "Сортировка и отображение", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-28", "text": "На экране шкафа отображается количество ароматов по статусам: Есть, Хочу, Был", "section": "Счетчики", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-29", "text": "На каждой полке отображается количество ароматов", "section": "Счетчики", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-30", "text": "Пейвол Premium: заголовок \"Безлимитный шкаф с Scentory Premium\"", "section": "Пейвол Premium", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-31", "text": "Пейвол Premium: список преимуществ Premium", "section": "Пейвол Premium", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-32", "text": "Пейвол Premium: кнопка \"Попробовать бесплатно\"", "section": "Пейвол Premium", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-33", "text": "Пейвол Premium: кнопка закрытия", "section": "Пейвол Premium", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-34", "text": "Шкаф синхронизируется между устройствами пользователя", "section": "Синхронизация", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-35", "text": "Изменения на одном устройстве появляются на другом", "section": "Синхронизация", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-36", "text": "Событие аналитики wardrobe_add: добавление аромата, параметры fragrance_id, status, shelf_id, source", "section": "Аналитика", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-37", "text": "Событие аналитики wardrobe_remove: удаление аромата, параметры fragrance_id", "section": "Аналитика", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-38", "text": "Событие аналитики shelf_create: создание полки", "section": "Аналитика", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-39", "text": "Событие аналитики paywall_show: показ пейвола, параметр source = wardrobe_shelf_limit", "section": "Аналитика", "platforms": ["iOS", "Android", "Web"], "origin": "confluence" },
+    { "id": "REQ-40", "text": "Подтвержденный лимит Free - 3 пользовательские полки; расхождение в обзоре продукта, где указано 5 полок, будет исправлено", "section": "Полки", "platforms": ["iOS", "Android", "Web"], "origin": "product_owner" },
+    { "id": "REQ-41", "text": "Пейвол Premium: цена и период подписки - 4.99 USD в месяц или 39.99 USD в год", "section": "Пейвол Premium", "platforms": ["iOS", "Android", "Web"], "origin": "product_owner" },
+    { "id": "REQ-42", "text": "Пейвол Premium: пробный период 7 дней, доступен только новым пользователям", "section": "Пейвол Premium", "platforms": ["iOS", "Android", "Web"], "origin": "product_owner" },
+    { "id": "REQ-43", "text": "Пейвол Premium: текст об автопродлении подписки и способе отмены", "section": "Пейвол Premium", "platforms": ["iOS", "Android", "Web"], "origin": "product_owner" },
+    { "id": "REQ-44", "text": "Пейвол Premium: кнопка \"Восстановить покупки\"", "section": "Пейвол Premium", "platforms": ["iOS", "Android", "Web"], "origin": "product_owner" },
+    { "id": "REQ-45", "text": "Пейвол Premium: ссылки на Terms of Use и Privacy Policy", "section": "Пейвол Premium", "platforms": ["iOS", "Android", "Web"], "origin": "product_owner" },
+    { "id": "REQ-46", "text": "Пейвол Premium: способы оплаты - In-App Purchase на iOS, Google Play Billing на Android, банковская карта на Web", "section": "Пейвол Premium", "platforms": ["iOS", "Android", "Web"], "origin": "product_owner" },
+    { "id": "REQ-47", "text": "Пейвол Premium: на Web показываются контакты", "section": "Пейвол Premium", "platforms": ["Web"], "origin": "product_owner" },
+    { "id": "REQ-48", "text": "Пейвол Premium: текст кнопки - новым пользователям \"Попробовать бесплатно\", остальным \"Оформить Premium\"", "section": "Пейвол Premium", "platforms": ["iOS", "Android", "Web"], "origin": "product_owner" }
+  ]
+}

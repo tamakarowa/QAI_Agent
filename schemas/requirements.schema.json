@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "requirements.schema.json",
+  "type": "object",
+  "required": [
+    "run_id",
+    "source",
+    "platforms",
+    "related_pages",
+    "requirements"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "page_id",
+        "title",
+        "url"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "page_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "space_key": {
+          "type": "string"
+        }
+      }
+    },
+    "platforms": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "iOS",
+          "Android",
+          "Web"
+        ]
+      },
+      "minItems": 1
+    },
+    "figma": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "related_pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "page_id",
+          "title",
+          "url",
+          "used_for"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "page_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1
+          },
+          "used_for": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "minItems": 0
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "section",
+          "platforms",
+          "origin"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^REQ-[0-9]+$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "description": "текст 1 в 1 из Confluence без перефразирования и префиксов модуля; для product_owner формулировка ответа"
+          },
+          "section": {
+            "type": "string",
+            "minLength": 1
+          },
+          "platforms": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "iOS",
+                "Android",
+                "Web"
+              ]
+            },
+            "minItems": 1
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "confluence",
+              "product_owner"
+            ]
+          },
+          "figma_node": {
+            "type": "string"
+          },
+          "remark_id": {
+            "type": "string",
+            "pattern": "^RR-[0-9]+$",
+            "description": "обязательно для origin product_owner: замечание, ответом на которое стало требование"
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}
