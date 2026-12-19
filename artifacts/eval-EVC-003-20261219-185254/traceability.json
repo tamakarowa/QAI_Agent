@@ -1,0 +1,15 @@
+{
+  "run_id": "eval-EVC-003-20261219-185254",
+  "rows": [
+    { "req_id": "REQ-01", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "Требование Blocked, замечания RR-06, RR-13 открыты, в работу не бралось: нет Story и кейсов. Публикация в dry_run не выполнялась, ID не созданы." },
+    { "req_id": "REQ-02", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "Требование Blocked, замечания RR-04, RR-11 открыты, в работу не бралось: нет Story и кейсов. Публикация в dry_run не выполнялась, ID не созданы." },
+    { "req_id": "REQ-03", "status": "Ready with notes", "jira_keys": [], "qase_ids": [], "comment": "Покрыто Story 1 и кейсами TC-01, TC-02, TC-03, TC-04, TC-05, TC-12. Замечание RR-08 открыто. Публикация в dry_run не выполнялась, ID не созданы." },
+    { "req_id": "REQ-04", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "Требование Blocked, замечание RR-05 открыто, в работу не бралось: нет Story и кейсов. Публикация в dry_run не выполнялась, ID не созданы." },
+    { "req_id": "REQ-05", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "Требование Blocked, замечание RR-01 открыто, в работу не бралось: нет Story и кейсов. Публикация в dry_run не выполнялась, ID не созданы." },
+    { "req_id": "REQ-06", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "Требование Blocked, замечание RR-02 открыто, в работу не бралось: нет Story и кейсов. Публикация в dry_run не выполнялась, ID не созданы." },
+    { "req_id": "REQ-07", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "Требование Blocked, замечание RR-07 открыто, в работу не бралось: нет Story и кейсов. Публикация в dry_run не выполнялась, ID не созданы." },
+    { "req_id": "REQ-08", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "Требование Blocked, замечания RR-03, RR-12 открыты, в работу не бралось: нет Story и кейсов. Публикация в dry_run не выполнялась, ID не созданы." },
+    { "req_id": "REQ-09", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "Требование Blocked, замечания RR-09, RR-11 открыты, в работу не бралось: нет Story и кейсов. Публикация в dry_run не выполнялась, ID не созданы." },
+    { "req_id": "REQ-10", "status": "Ready with notes", "jira_keys": [], "qase_ids": [], "comment": "Покрыто Story 2 и кейсами TC-06, TC-07, TC-08, TC-09, TC-10, TC-11, TC-12. Замечание RR-10 открыто. Публикация в dry_run не выполнялась, ID не созданы." }
+  ]
+}

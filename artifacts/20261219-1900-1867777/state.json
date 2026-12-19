@@ -1,0 +1,38 @@
+{
+  "run_id": "20261219-1900-1867777",
+  "inputs": {
+    "confluence_page_id": "1867777",
+    "jira_project_key": "SCEN",
+    "qase_project_code": "SCEN",
+    "platforms": ["iOS", "Android", "Web"],
+    "figma_link": null,
+    "jira_epic": null,
+    "fix_version": null,
+    "assignee": null,
+    "qase_parent_suite": null
+  },
+  "stages": [
+    { "n": 0, "name": "Подготовка", "status": "done" },
+    { "n": 1, "name": "Ревью требований", "status": "done" },
+    { "n": 2, "name": "Решение по ревью", "status": "done" },
+    { "n": 3, "name": "Проектирование", "status": "done" },
+    { "n": 4, "name": "Сверка критериев приемки", "status": "done" },
+    { "n": 5, "name": "Подтверждение и согласование", "status": "done" },
+    { "n": 6, "name": "Публикация", "status": "done" },
+    { "n": 7, "name": "Трассируемость", "status": "done" },
+    { "n": 8, "name": "Итоговый отчет", "status": "done" }
+  ],
+  "final_status": "PARTIAL",
+  "notes": [
+    "Запуск инициирован пользователем: страница 1867777, проекты SCEN/SCEN, платформы iOS, Android, Web",
+    "eval_mode не задан - обычный запуск",
+    "Этап 1 (ревью): Quality Gate 1 пройден, 00_requirements.json и 01_requirement_review.json валидны",
+    "Решение ревью: PASS WITH QUESTIONS, 16 требований (7 Ready, 5 Ready with notes, 4 Blocked), 10 замечаний (0 Blocker, 3 Major, 6 Minor, 1 Info)",
+    "Пользователь подтвердил переход к проектированию; вопросы Product Owner остаются открытыми, Blocked REQ-06, REQ-08, REQ-11, REQ-14 не включать в Story и тест-кейсы",
+    "Этап 3: Quality Gate 2 пройден (02_jira_tasks.json, 2 Story, 12 требований в работе покрыты, Blocked не использованы)",
+    "Этап 3: Quality Gate 3 пройден (03_test_model.json, 16 кейсов: 8 positive, 4 negative, 4 boundary; все in-scope REQ покрыты)",
+    "Этап 4: Quality Gate 4 пройден, 04_ac_coverage.json валиден, gate_errors пуст, 7 критериев covered (0 missing, 0 conflict), добавлены кейсы TC-17, TC-18",
+    "Этап 5: согласованы 02_jira_tasks.json (SHA e735b98e..., проект SCEN) и 03_test_model.json (SHA 19290a00..., проект SCEN)",
+    "Этап 6: Quality Gate 5 пройден (SCEN-39, SCEN-40), Quality Gate 6 пройден (6 сьютов, 18 кейсов)"
+  ]
+}

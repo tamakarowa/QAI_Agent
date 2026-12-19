@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "approvals.schema.json",
+  "type": "object",
+  "required": [
+    "run_id",
+    "approvals"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approvals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "artifact",
+          "sha256",
+          "target_project",
+          "approved_at",
+          "user_confirmation"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "artifact": {
+            "type": "string",
+            "enum": [
+              "02_jira_tasks.json",
+              "03_test_model.json"
+            ]
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "target_project": {
+            "type": "string",
+            "minLength": 1
+          },
+          "approved_at": {
+            "type": "string",
+            "minLength": 1
+          },
+          "user_confirmation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confirmed_by_code": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

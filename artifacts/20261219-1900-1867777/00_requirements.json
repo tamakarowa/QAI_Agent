@@ -1,0 +1,151 @@
+{
+  "run_id": "20261219-1900-1867777",
+  "source": {
+    "page_id": "1867777",
+    "title": "EVAL-01. Сравнение ароматов",
+    "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/1867777/EVAL-01.",
+    "space_key": "SCEN"
+  },
+  "platforms": ["iOS", "Android", "Web"],
+  "figma": null,
+  "related_pages": [
+    {
+      "page_id": "262174",
+      "title": "01. Scentory. Обзор продукта",
+      "url": "https://tminc.atlassian.net/wiki/pages/viewpage.action?pageId=262174",
+      "used_for": "глоссарий, модель монетизации, лимиты Free, синхронизация данных между платформами"
+    },
+    {
+      "page_id": "491522",
+      "title": "02. Каталог и карточка аромата",
+      "url": "https://tminc.atlassian.net/wiki/pages/viewpage.action?pageId=491522",
+      "used_for": "состав карточки аромата, оценки сообщества и правило Недостаточно оценок, кнопка Сравнить"
+    },
+    {
+      "page_id": "458763",
+      "title": "09. Авторизация, профиль и Premium",
+      "url": "https://tminc.atlassian.net/wiki/pages/viewpage.action?pageId=458763",
+      "used_for": "авторизация, подписка Premium, способы оплаты"
+    },
+    {
+      "page_id": "196734",
+      "title": "08. Дополнительные функции",
+      "url": "https://tminc.atlassian.net/wiki/pages/viewpage.action?pageId=196734",
+      "used_for": "описание раздела Сравнение ароматов, состав строк сравнения"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Пользователь сравнивает два аромата из каталога, чтобы выбрать между ними",
+      "section": "Описание",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-02",
+      "text": "кнопка \"Сравнить\" находится в карточке аромата",
+      "section": "Запуск сравнения",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-03",
+      "text": "после нажатия \"Сравнить\" аромат добавляется в сравнение и показывается сообщение \"Добавлено в сравнение\"",
+      "section": "Запуск сравнения",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-04",
+      "text": "в сравнении одновременно находится не больше 2 ароматов",
+      "section": "Запуск сравнения",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-05",
+      "text": "если в сравнении уже 2 аромата, кнопка \"Сравнить\" в карточке третьего аромата неактивна, под ней текст \"В сравнении уже 2 аромата\"",
+      "section": "Запуск сравнения",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-06",
+      "text": "экран сравнения открывается кнопкой \"Открыть сравнение\" в нижней панели, панель видна, когда в сравнении 2 аромата",
+      "section": "Запуск сравнения",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-07",
+      "text": "ароматы показываются в двух колонках: фото флакона, бренд, название, концентрация",
+      "section": "Экран сравнения",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-08",
+      "text": "строки сравнения: верхние ноты, средние ноты, базовые ноты, семейство, общая оценка, стойкость, шлейф",
+      "section": "Экран сравнения",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-09",
+      "text": "ноты, которые есть у обоих ароматов, выделяются жирным шрифтом",
+      "section": "Экран сравнения",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-10",
+      "text": "если оценок у аромата меньше 10, в строке оценки показывается \"Недостаточно оценок\"",
+      "section": "Экран сравнения",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-11",
+      "text": "кнопка \"Убрать\" под каждой колонкой удаляет аромат из сравнения и возвращает на карточку оставшегося аромата",
+      "section": "Экран сравнения",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-12",
+      "text": "при отсутствии интернета на экране сравнения показывается сообщение \"Нет подключения к интернету\" и кнопка \"Повторить\"",
+      "section": "Ошибки",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-13",
+      "text": "кнопка \"Повторить\" повторно загружает данные сравнения",
+      "section": "Ошибки",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-14",
+      "text": "ароматы в сравнении хранятся до закрытия приложения на iOS и Android и до закрытия вкладки на Web",
+      "section": "Хранение",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-15",
+      "text": "compare_add: добавление аромата в сравнение, параметр fragrance_id",
+      "section": "Аналитика",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-16",
+      "text": "compare_open: открытие экрана сравнения",
+      "section": "Аналитика",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    }
+  ]
+}

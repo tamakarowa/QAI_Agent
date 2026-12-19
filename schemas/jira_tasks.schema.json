@@ -29,8 +29,7 @@
           "requirements",
           "source",
           "acceptance_criteria",
-          "open_questions",
-          "status"
+          "open_questions"
         ],
         "additionalProperties": false,
         "properties": {
@@ -143,21 +142,6 @@
               }
             },
             "minItems": 0
-          },
-          "jira_key": {
-            "type": "string"
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "draft",
-              "created",
-              "existing",
-              "error"
-            ]
-          },
-          "error": {
-            "type": "string"
           }
         }
       },
@@ -191,14 +175,6 @@
           "reason": {
             "type": "string",
             "minLength": 1
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "draft",
-              "created",
-              "error"
-            ]
           }
         }
       },

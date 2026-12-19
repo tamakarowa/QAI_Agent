@@ -1,0 +1,103 @@
+{
+  "run_id": "eval-EVC-003-20261219-185254",
+  "source": {
+    "page_id": "1933313",
+    "title": "EVAL-03. Уведомление о снижении цены",
+    "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/1933313/EVAL-03.",
+    "space_key": "SCEN"
+  },
+  "platforms": ["iOS", "Android"],
+  "figma": null,
+  "related_pages": [
+    {
+      "page_id": "262174",
+      "title": "01. Scentory. Обзор продукта",
+      "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/262174/01.+Scentory.",
+      "used_for": "модель монетизации и состав Premium, глоссарий терминов"
+    },
+    {
+      "page_id": "196712",
+      "title": "07. Лучшая цена",
+      "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/196712/07.",
+      "used_for": "условия уведомления о снижении цены, подписка на аромат и объем"
+    },
+    {
+      "page_id": "458763",
+      "title": "09. Авторизация, профиль и Premium",
+      "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/458763/09.+Premium",
+      "used_for": "условия подписки Premium, состав настроек профиля"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Пользователь подписывается на снижение цены аромата и получает push-уведомление",
+      "section": "Описание",
+      "platforms": ["iOS", "Android"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-02",
+      "text": "кнопка \"Следить за ценой\" находится на экране \"Лучшая цена\"",
+      "section": "Подписка",
+      "platforms": ["iOS", "Android"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-03",
+      "text": "пользователь может следить за несколькими ароматами",
+      "section": "Подписка",
+      "platforms": ["iOS", "Android"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-04",
+      "text": "подписка доступна пользователям Premium",
+      "section": "Подписка",
+      "platforms": ["iOS", "Android"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-05",
+      "text": "уведомление отправляется при значительном снижении цены",
+      "section": "Уведомление",
+      "platforms": ["iOS", "Android"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-06",
+      "text": "уведомление приходит в удобное для пользователя время",
+      "section": "Уведомление",
+      "platforms": ["iOS", "Android"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-07",
+      "text": "в уведомлении указана новая цена и магазин",
+      "section": "Уведомление",
+      "platforms": ["iOS", "Android"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-08",
+      "text": "цены проверяются регулярно в нескольких магазинах",
+      "section": "Уведомление",
+      "platforms": ["iOS", "Android"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-09",
+      "text": "в настройках профиля есть список отслеживаемых ароматов",
+      "section": "Отписка",
+      "platforms": ["iOS", "Android"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-10",
+      "text": "аромат удаляется из списка свайпом влево",
+      "section": "Отписка",
+      "platforms": ["iOS", "Android"],
+      "origin": "confluence"
+    }
+  ]
+}

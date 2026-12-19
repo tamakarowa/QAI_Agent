@@ -1,0 +1,117 @@
+{
+  "run_id": "eval-EVC-002-20261219-181813",
+  "source": {
+    "page_id": "1900545",
+    "title": "EVAL-02. Отзывы об аромате",
+    "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/1900545/EVAL-02.",
+    "space_key": "SCEN"
+  },
+  "platforms": ["iOS", "Android", "Web"],
+  "figma": null,
+  "related_pages": [
+    {
+      "page_id": "262174",
+      "title": "01. Scentory. Обзор продукта",
+      "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/262174/01.+Scentory.",
+      "used_for": "модель монетизации, глоссарий, общие нефункциональные требования"
+    },
+    {
+      "page_id": "491522",
+      "title": "02. Каталог и карточка аромата",
+      "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/491522/02.",
+      "used_for": "блок отзывов и оценки в карточке аромата"
+    },
+    {
+      "page_id": "458763",
+      "title": "09. Авторизация, профиль и Premium",
+      "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/458763/09.+Premium",
+      "used_for": "авторизация пользователя и условия аккаунта"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Авторизованный пользователь оставляет отзыв об аромате в карточке аромата",
+      "section": "Описание",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-02",
+      "text": "кнопка \"Написать отзыв\" находится в блоке отзывов карточки аромата",
+      "section": "Создание отзыва",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-03",
+      "text": "длина отзыва от 20 до 2000 символов",
+      "section": "Создание отзыва",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-04",
+      "text": "один пользователь оставляет не больше одного отзыва на аромат",
+      "section": "Создание отзыва",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-05",
+      "text": "после публикации показывается сообщение \"Отзыв опубликован\"",
+      "section": "Создание отзыва",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-06",
+      "text": "пользователь может редактировать свой отзыв в любое время после публикации",
+      "section": "Редактирование",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-07",
+      "text": "отредактированный отзыв помечается \"Изменено\"",
+      "section": "Редактирование",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-08",
+      "text": "отзыв короче 50 символов отклоняется автоматически с сообщением \"Отзыв слишком короткий\"",
+      "section": "Модерация",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-09",
+      "text": "отзыв длиннее 1000 символов отправляется на ручную модерацию",
+      "section": "Модерация",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-10",
+      "text": "редактирование отзыва доступно только в течение 24 часов после публикации",
+      "section": "Модерация",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-11",
+      "text": "отзывы сортируются по дате, новые сверху",
+      "section": "Отображение",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-12",
+      "text": "в карточке показываются 3 последних отзыва и кнопка \"Все отзывы\"",
+      "section": "Отображение",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    }
+  ]
+}

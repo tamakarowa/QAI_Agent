@@ -1,0 +1,88 @@
+{
+  "run_id": "eval-EVC-005-20261219-182559",
+  "source": {
+    "page_id": "1900567",
+    "title": "EVAL-05. Дневник ношения",
+    "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/1900567/EVAL-05.",
+    "space_key": "SCEN"
+  },
+  "platforms": ["iOS", "Android", "Web"],
+  "figma": null,
+  "related_pages": [
+    {
+      "page_id": "262174",
+      "title": "01. Scentory. Обзор продукта",
+      "url": "https://tminc.atlassian.net/wiki/pages/viewpage.action?pageId=262174",
+      "used_for": "модель монетизации Free и Premium, лимиты Free, глоссарий, нефункциональные требования"
+    },
+    {
+      "page_id": "458763",
+      "title": "09. Авторизация, профиль и Premium",
+      "url": "https://tminc.atlassian.net/wiki/pages/viewpage.action?pageId=458763",
+      "used_for": "условия подписки Premium: период, пробный период, способ оплаты, управление подпиской"
+    },
+    {
+      "page_id": "524289",
+      "title": "05. Мой шкаф",
+      "url": "https://tminc.atlassian.net/wiki/pages/viewpage.action?pageId=524289",
+      "used_for": "источник ароматов для записи дневника, доступ к шкафу только авторизованному, поведение пустого шкафа"
+    },
+    {
+      "page_id": "1900589",
+      "title": "EVAL-07. Пейвол дневника ношения",
+      "url": "https://tminc.atlassian.net/wiki/pages/viewpage.action?pageId=1900589",
+      "used_for": "пейвол, показываемый при достижении лимита записей, платформы пейвола, событие аналитики diary_paywall_show"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Пользователь ведет дневник: какой аромат и когда он носил",
+      "section": "Описание",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-02",
+      "text": "кнопка \"Добавить запись\" на экране дневника",
+      "section": "Запись",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-03",
+      "text": "в записи выбирается аромат из шкафа пользователя, дата, настроение из списка: спокойное, радостное, деловое, романтичное",
+      "section": "Запись",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-04",
+      "text": "заметка до 500 символов, необязательное поле",
+      "section": "Запись",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-05",
+      "text": "после сохранения запись появляется в календаре на выбранную дату",
+      "section": "Запись",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-06",
+      "text": "Free: до 10 записей в месяц",
+      "section": "Лимиты",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-07",
+      "text": "при попытке создать 11-ю запись на Free показывается сообщение \"Лимит записей на этот месяц исчерпан\"",
+      "section": "Лимиты",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    }
+  ]
+}

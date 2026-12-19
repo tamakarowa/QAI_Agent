@@ -1,0 +1,269 @@
+{
+  "run_id": "20261219-1930-1867777",
+  "entries": [
+    {
+      "kind": "story",
+      "ref": "story:2",
+      "external_id": "SCEN-40",
+      "created": false,
+      "artifact_sha256": "0a5ab1eece884a4b4cb4c407ff5c5d1f85388f798f577d5163345fbbf6c92d70",
+      "at": "2026-12-19T16:40:28.042Z"
+    },
+    {
+      "kind": "story",
+      "ref": "story:1",
+      "external_id": "SCEN-39",
+      "created": false,
+      "artifact_sha256": "0a5ab1eece884a4b4cb4c407ff5c5d1f85388f798f577d5163345fbbf6c92d70",
+      "at": "2026-12-19T16:40:28.045Z"
+    },
+    {
+      "kind": "link",
+      "ref": "link:0",
+      "external_id": "SCEN-39->SCEN-40",
+      "created": true,
+      "artifact_sha256": "0a5ab1eece884a4b4cb4c407ff5c5d1f85388f798f577d5163345fbbf6c92d70",
+      "at": "2026-12-19T16:40:30.126Z"
+    },
+    {
+      "kind": "suite",
+      "ref": "suite:compare",
+      "external_id": "11",
+      "created": false,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:37.915Z"
+    },
+    {
+      "kind": "suite",
+      "ref": "suite:launch",
+      "external_id": "12",
+      "created": false,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:38.947Z"
+    },
+    {
+      "kind": "suite",
+      "ref": "suite:compare_screen",
+      "external_id": "15",
+      "created": false,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:39.917Z"
+    },
+    {
+      "kind": "suite",
+      "ref": "suite:errors",
+      "external_id": "13",
+      "created": false,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:41.339Z"
+    },
+    {
+      "kind": "suite",
+      "ref": "suite:analytics",
+      "external_id": "16",
+      "created": false,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:41.619Z"
+    },
+    {
+      "kind": "suite",
+      "ref": "suite:common",
+      "external_id": "14",
+      "created": false,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:41.625Z"
+    },
+    {
+      "kind": "suite",
+      "ref": "suite:storage",
+      "external_id": "17",
+      "created": true,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:41.864Z"
+    },
+    {
+      "kind": "case",
+      "ref": "case:TC-02",
+      "external_id": "236",
+      "created": false,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:43.712Z"
+    },
+    {
+      "kind": "case",
+      "ref": "case:TC-04",
+      "external_id": "233",
+      "created": false,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:43.726Z"
+    },
+    {
+      "kind": "case",
+      "ref": "case:TC-01",
+      "external_id": "251",
+      "created": true,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:44.036Z"
+    },
+    {
+      "kind": "case",
+      "ref": "case:TC-03",
+      "external_id": "252",
+      "created": true,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:44.802Z"
+    },
+    {
+      "kind": "case",
+      "ref": "case:TC-06",
+      "external_id": "253",
+      "created": true,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:45.651Z"
+    },
+    {
+      "kind": "case",
+      "ref": "case:TC-05",
+      "external_id": "254",
+      "created": true,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:46.471Z"
+    },
+    {
+      "kind": "case",
+      "ref": "case:TC-08",
+      "external_id": "239",
+      "created": false,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:48.712Z"
+    },
+    {
+      "kind": "case",
+      "ref": "case:TC-12",
+      "external_id": "243",
+      "created": false,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:48.720Z"
+    },
+    {
+      "kind": "case",
+      "ref": "case:TC-07",
+      "external_id": "242",
+      "created": false,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:48.729Z"
+    },
+    {
+      "kind": "case",
+      "ref": "case:TC-11",
+      "external_id": "245",
+      "created": false,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:48.745Z"
+    },
+    {
+      "kind": "case",
+      "ref": "case:TC-10",
+      "external_id": "255",
+      "created": true,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:49.016Z"
+    },
+    {
+      "kind": "case",
+      "ref": "case:TC-09",
+      "external_id": "256",
+      "created": true,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:49.762Z"
+    },
+    {
+      "kind": "case",
+      "ref": "case:TC-13",
+      "external_id": "249",
+      "created": false,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:51.336Z"
+    },
+    {
+      "kind": "case",
+      "ref": "case:TC-18",
+      "external_id": "247",
+      "created": false,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:51.337Z"
+    },
+    {
+      "kind": "case",
+      "ref": "case:TC-17",
+      "external_id": "238",
+      "created": false,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:51.346Z"
+    },
+    {
+      "kind": "case",
+      "ref": "case:TC-14",
+      "external_id": "257",
+      "created": true,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:51.709Z"
+    },
+    {
+      "kind": "case",
+      "ref": "case:TC-15",
+      "external_id": "258",
+      "created": true,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:52.456Z"
+    },
+    {
+      "kind": "case",
+      "ref": "case:TC-16",
+      "external_id": "259",
+      "created": true,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:53.195Z"
+    },
+    {
+      "kind": "case",
+      "ref": "case:TC-20",
+      "external_id": "248",
+      "created": false,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:54.827Z"
+    },
+    {
+      "kind": "case",
+      "ref": "case:TC-19",
+      "external_id": "246",
+      "created": false,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:54.838Z"
+    },
+    {
+      "kind": "case",
+      "ref": "case:TC-21",
+      "external_id": "240",
+      "created": false,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:54.874Z"
+    },
+    {
+      "kind": "case",
+      "ref": "case:TC-22",
+      "external_id": "260",
+      "created": true,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:55.178Z"
+    },
+    {
+      "kind": "case",
+      "ref": "case:TC-23",
+      "external_id": "261",
+      "created": true,
+      "artifact_sha256": "357d233725e0dfaf850749e8edbcf4b7af55c5dc016375ec6d2fa77b3c89d320",
+      "at": "2026-12-19T16:40:55.994Z"
+    }
+  ]
+}

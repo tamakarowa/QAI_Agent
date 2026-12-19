@@ -1,0 +1,410 @@
+{
+  "run_id": "20261219-1900-1867777",
+  "eval_mode": "off",
+  "entries": [
+    {
+      "at": "2026-12-19T16:05:23.940Z",
+      "tool": "record_approval",
+      "args": {
+        "runId": "20261219-1900-1867777",
+        "artifact": "02_jira_tasks.json",
+        "targetProject": "SCEN",
+        "userConfirmation": "да"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-19T16:06:07.868Z",
+      "tool": "record_approval",
+      "args": {
+        "runId": "20261219-1900-1867777",
+        "artifact": "03_test_model.json",
+        "targetProject": "SCEN",
+        "userConfirmation": "да"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-19T16:06:15.461Z",
+      "tool": "jira_publish_story",
+      "args": {
+        "runId": "20261219-1900-1867777",
+        "storyN": 2
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-19T16:06:15.492Z",
+      "tool": "jira_publish_story",
+      "args": {
+        "runId": "20261219-1900-1867777",
+        "storyN": 1
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-19T16:06:23.333Z",
+      "tool": "qase_publish_suite",
+      "args": {
+        "runId": "20261219-1900-1867777",
+        "suiteKey": "compare"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-19T16:06:25.793Z",
+      "tool": "qase_publish_suite",
+      "args": {
+        "runId": "20261219-1900-1867777",
+        "suiteKey": "compare_start"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-19T16:06:26.082Z",
+      "tool": "qase_publish_suite",
+      "args": {
+        "runId": "20261219-1900-1867777",
+        "suiteKey": "compare_errors"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-19T16:06:26.090Z",
+      "tool": "qase_publish_suite",
+      "args": {
+        "runId": "20261219-1900-1867777",
+        "suiteKey": "compare_common"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-19T16:06:26.102Z",
+      "tool": "qase_publish_suite",
+      "args": {
+        "runId": "20261219-1900-1867777",
+        "suiteKey": "compare_screen"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-19T16:06:26.129Z",
+      "tool": "qase_publish_suite",
+      "args": {
+        "runId": "20261219-1900-1867777",
+        "suiteKey": "compare_analytics"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-19T16:06:32.149Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-05",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-19T16:06:32.152Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-03",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-19T16:06:32.176Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-02",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-19T16:06:32.206Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-01",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-19T16:06:32.245Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-04",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-19T16:06:32.426Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-12",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-19T16:06:32.436Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-07",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-19T16:06:32.456Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-15",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-19T16:06:33.251Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-16",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "error",
+      "reason": "API error 429 Too Many Requests: {\"status\":false,\"errorMessage\":\"API rate limit exceeded.\"}"
+    },
+    {
+      "at": "2026-12-19T16:06:33.253Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-06",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "error",
+      "reason": "API error 429 Too Many Requests: {\"status\":false,\"errorMessage\":\"API rate limit exceeded.\"}"
+    },
+    {
+      "at": "2026-12-19T16:06:33.254Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-11",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "error",
+      "reason": "API error 429 Too Many Requests: {\"status\":false,\"errorMessage\":\"API rate limit exceeded.\"}"
+    },
+    {
+      "at": "2026-12-19T16:06:33.255Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-13",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "error",
+      "reason": "API error 429 Too Many Requests: {\"status\":false,\"errorMessage\":\"API rate limit exceeded.\"}"
+    },
+    {
+      "at": "2026-12-19T16:06:33.259Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-17",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "error",
+      "reason": "API error 429 Too Many Requests: {\"status\":false,\"errorMessage\":\"API rate limit exceeded.\"}"
+    },
+    {
+      "at": "2026-12-19T16:06:33.260Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-18",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "error",
+      "reason": "API error 429 Too Many Requests: {\"status\":false,\"errorMessage\":\"API rate limit exceeded.\"}"
+    },
+    {
+      "at": "2026-12-19T16:06:33.276Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-08",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "error",
+      "reason": "API error 429 Too Many Requests: {\"status\":false,\"errorMessage\":\"API rate limit exceeded.\"}"
+    },
+    {
+      "at": "2026-12-19T16:06:33.287Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-14",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "error",
+      "reason": "API error 429 Too Many Requests: {\"status\":false,\"errorMessage\":\"API rate limit exceeded.\"}"
+    },
+    {
+      "at": "2026-12-19T16:06:33.289Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-10",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "error",
+      "reason": "API error 429 Too Many Requests: {\"status\":false,\"errorMessage\":\"API rate limit exceeded.\"}"
+    },
+    {
+      "at": "2026-12-19T16:06:33.290Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-09",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "error",
+      "reason": "API error 429 Too Many Requests: {\"status\":false,\"errorMessage\":\"API rate limit exceeded.\"}"
+    },
+    {
+      "at": "2026-12-19T16:06:37.609Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-09",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-19T16:06:37.626Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-11",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-19T16:06:37.636Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-06",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-19T16:06:37.642Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-08",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-19T16:06:37.702Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-10",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-19T16:06:39.592Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-16",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-19T16:06:39.664Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-13",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-19T16:06:39.690Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-14",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-19T16:06:40.463Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-17",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "error",
+      "reason": "API error 429 Too Many Requests: {\"status\":false,\"errorMessage\":\"API rate limit exceeded.\"}"
+    },
+    {
+      "at": "2026-12-19T16:06:40.503Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-18",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "error",
+      "reason": "API error 429 Too Many Requests: {\"status\":false,\"errorMessage\":\"API rate limit exceeded.\"}"
+    },
+    {
+      "at": "2026-12-19T16:06:42.022Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-18",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-19T16:06:42.083Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "caseId": "TC-17",
+        "runId": "20261219-1900-1867777"
+      },
+      "outcome": "allowed",
+      "reason": null
+    }
+  ]
+}

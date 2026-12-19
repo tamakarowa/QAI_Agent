@@ -1,0 +1,19 @@
+{
+  "run_id": "20261219-1900-1867777",
+  "approvals": [
+    {
+      "artifact": "02_jira_tasks.json",
+      "sha256": "e735b98ed95e18b439361a7e3b2c1e33bf28b3801fdc20d0419bf5086ed28155",
+      "target_project": "SCEN",
+      "approved_at": "2026-12-19T16:05:23.939Z",
+      "user_confirmation": "да"
+    },
+    {
+      "artifact": "03_test_model.json",
+      "sha256": "19290a0035675e8e2fa938927a2576999821f6168b951342c06e5871d1718f21",
+      "target_project": "SCEN",
+      "approved_at": "2026-12-19T16:06:07.868Z",
+      "user_confirmation": "да"
+    }
+  ]
+}

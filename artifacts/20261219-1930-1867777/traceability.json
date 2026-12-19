@@ -1,0 +1,22 @@
+{
+  "run_id": "20261219-1930-1867777",
+  "rows": [
+    { "req_id": "REQ-01", "status": "Ready with notes", "jira_keys": ["SCEN-39"], "qase_ids": [251], "comment": "сравнение двух ароматов из каталога; qase_ids включают переиспользованные и созданные кейсы" },
+    { "req_id": "REQ-02", "status": "Ready", "jira_keys": ["SCEN-39"], "qase_ids": [258, 259] },
+    { "req_id": "REQ-03", "status": "Ready", "jira_keys": ["SCEN-39"], "qase_ids": [251, 236] },
+    { "req_id": "REQ-04", "status": "Ready with notes", "jira_keys": ["SCEN-39"], "qase_ids": [251] },
+    { "req_id": "REQ-05", "status": "Ready", "jira_keys": ["SCEN-39"], "qase_ids": [252] },
+    { "req_id": "REQ-06", "status": "Ready", "jira_keys": ["SCEN-39"], "qase_ids": [233, 260] },
+    { "req_id": "REQ-07", "status": "Ready with notes", "jira_keys": ["SCEN-39"], "qase_ids": [254, 253] },
+    { "req_id": "REQ-08", "status": "Ready with notes", "jira_keys": ["SCEN-40"], "qase_ids": [242] },
+    { "req_id": "REQ-09", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "Blocked по решению ревью (RR-01), в работу не включено" },
+    { "req_id": "REQ-10", "status": "Ready with notes", "jira_keys": ["SCEN-40"], "qase_ids": [239, 256] },
+    { "req_id": "REQ-11", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "Blocked по решению ревью (RR-02), в работу не включено" },
+    { "req_id": "REQ-12", "status": "Ready", "jira_keys": ["SCEN-40"], "qase_ids": [255] },
+    { "req_id": "REQ-13", "status": "Ready with notes", "jira_keys": ["SCEN-40"], "qase_ids": [245, 249, 246, 261] },
+    { "req_id": "REQ-14", "status": "Ready", "jira_keys": ["SCEN-40"], "qase_ids": [243, 249] },
+    { "req_id": "REQ-15", "status": "Ready", "jira_keys": ["SCEN-39"], "qase_ids": [257, 258, 259, 248, 240] },
+    { "req_id": "REQ-16", "status": "Ready with notes", "jira_keys": ["SCEN-39"], "qase_ids": [238, 260] },
+    { "req_id": "REQ-17", "status": "Ready", "jira_keys": ["SCEN-40"], "qase_ids": [247] }
+  ]
+}

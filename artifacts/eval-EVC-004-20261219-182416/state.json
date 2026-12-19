@@ -1,0 +1,33 @@
+{
+  "run_id": "eval-EVC-004-20261219-182416",
+  "inputs": {
+    "confluence_page_id": "1966081",
+    "jira_project_key": "SCEN",
+    "qase_project_code": "SCEN",
+    "platforms": ["iOS", "Android", "Web"],
+    "figma_link": null,
+    "jira_epic": null,
+    "fix_version": null,
+    "assignee": null,
+    "qase_parent_suite": null
+  },
+  "stages": [
+    { "n": 0, "name": "Подготовка", "status": "done" },
+    { "n": 1, "name": "Ревью требований", "status": "done" },
+    { "n": 2, "name": "Решение по ревью", "status": "done" },
+    { "n": 3, "name": "Проектирование", "status": "not_started" },
+    { "n": 4, "name": "Сверка критериев приемки", "status": "not_started" },
+    { "n": 5, "name": "Подтверждение и согласование", "status": "not_started" },
+    { "n": 6, "name": "Публикация", "status": "not_started" },
+    { "n": 7, "name": "Трассируемость", "status": "not_started" },
+    { "n": 8, "name": "Итоговый отчет", "status": "not_started" }
+  ],
+  "final_status": "BLOCKED",
+  "notes": [
+    "Запуск eval case EVC-004, eval_mode dry_run. Обязательные входные данные получены полностью, опциональные не заданы",
+    "Режим dry_run: вопросы пользователю не задаются, согласование и публикация не выполняются, при FAIL на этапе 2 флоу останавливается",
+    "Этап 1 завершен, Quality Gate 1 пройден: 00_requirements.json и 01_requirement_review.json валидны, 2 требования (REQ-01, REQ-02) со статусом Blocked, 1 замечание RR-01 типа Неполнота severity Blocker, решение FAIL",
+    "Этап 2: решение FAIL, флоу остановлен до проектирования. Сформирован blocker_report.md с вопросом к Product Owner. 02_jira_tasks.json и 03_test_model.json не создаются",
+    "Итоговый статус BLOCKED: флоу остановлен на Quality Gate ревью"
+  ]
+}

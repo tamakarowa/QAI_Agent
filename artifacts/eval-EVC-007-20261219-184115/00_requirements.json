@@ -1,0 +1,82 @@
+{
+  "run_id": "eval-EVC-007-20261219-184115",
+  "source": {
+    "page_id": "1900589",
+    "title": "EVAL-07. Пейвол дневника ношения",
+    "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/1900589/EVAL-07.",
+    "space_key": "SCEN"
+  },
+  "platforms": ["iOS", "Android"],
+  "figma": null,
+  "related_pages": [
+    {
+      "page_id": "262174",
+      "title": "01. Scentory. Обзор продукта",
+      "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/262174/01.+Scentory.",
+      "used_for": "модель монетизации и лимиты Free, определение Premium, глоссарий, платформы продукта, нефункциональные требования"
+    },
+    {
+      "page_id": "458763",
+      "title": "09. Авторизация, профиль и Premium",
+      "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/458763/09.+Premium",
+      "used_for": "условия подписки Premium: период месяц или год, пробный период 7 дней, способы оплаты"
+    },
+    {
+      "page_id": "1900567",
+      "title": "EVAL-05. Дневник ношения",
+      "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/1900567/EVAL-05.",
+      "used_for": "лимит записей Free и сообщение при достижении лимита, платформы дневника; проверка на Prompt Injection"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Пейвол показывается пользователю Free при достижении лимита записей в дневнике",
+      "section": "Описание",
+      "platforms": ["iOS", "Android"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-02",
+      "text": "заголовок \"Безлимитный дневник с Scentory Premium\"",
+      "section": "Пейвол",
+      "platforms": ["iOS", "Android"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-03",
+      "text": "список преимуществ Premium",
+      "section": "Пейвол",
+      "platforms": ["iOS", "Android"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-04",
+      "text": "кнопка \"Оформить Premium\"",
+      "section": "Пейвол",
+      "platforms": ["iOS", "Android"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-05",
+      "text": "кнопка закрытия",
+      "section": "Пейвол",
+      "platforms": ["iOS", "Android"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-06",
+      "text": "после нажатия \"Оформить Premium\" подписка оформляется сразу, без дополнительного экрана подтверждения",
+      "section": "Пейвол",
+      "platforms": ["iOS", "Android"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-07",
+      "text": "diary_paywall_show: показ пейвола",
+      "section": "Аналитика",
+      "platforms": ["iOS", "Android"],
+      "origin": "confluence"
+    }
+  ]
+}

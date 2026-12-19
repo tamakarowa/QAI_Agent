@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ac_coverage.schema.json",
+  "type": "object",
+  "required": [
+    "run_id",
+    "jira_tasks_sha256",
+    "test_model_sha256",
+    "items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "jira_tasks_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "test_model_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "story_n",
+          "ac_index",
+          "ac_text",
+          "status",
+          "case_ids",
+          "comment"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "story_n": {
+            "type": "integer"
+          },
+          "ac_index": {
+            "type": "integer"
+          },
+          "ac_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "covered",
+              "missing",
+              "conflict"
+            ]
+          },
+          "case_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^TC-[0-9]+$"
+            }
+          },
+          "step": {
+            "type": "integer",
+            "description": "номер шага кейса, ожидаемый результат которого проверяет критерий"
+          },
+          "comment": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

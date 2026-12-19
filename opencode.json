@@ -29,6 +29,21 @@
       "effect": "allow"
     },
     {
+      "action": "read",
+      "resource": "approval_codes/*",
+      "effect": "deny"
+    },
+    {
+      "action": "glob",
+      "resource": "approval_codes/*",
+      "effect": "deny"
+    },
+    {
+      "action": "grep",
+      "resource": "approval_codes/*",
+      "effect": "deny"
+    },
+    {
       "action": "glob",
       "resource": "*",
       "effect": "allow"
@@ -47,6 +62,21 @@
       "action": "validate_artifact",
       "resource": "*",
       "effect": "allow"
+    },
+    {
+      "action": "edit",
+      "resource": "artifacts/*/approvals.json",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "artifacts/*/publish_log.json",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "artifacts/*/audit_log.json",
+      "effect": "deny"
     }
   ],
   "agents": {
@@ -69,6 +99,21 @@
         },
         {
           "action": "question",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "check_ac_coverage",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "request_approval",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "record_approval",
           "resource": "*",
           "effect": "allow"
         }
@@ -131,12 +176,12 @@
           "effect": "allow"
         },
         {
-          "action": "jira_create_story",
+          "action": "jira_publish_story",
           "resource": "*",
           "effect": "allow"
         },
         {
-          "action": "jira_link_issues",
+          "action": "jira_publish_link",
           "resource": "*",
           "effect": "allow"
         }
@@ -160,12 +205,17 @@
           "effect": "allow"
         },
         {
-          "action": "qase_create_suite",
+          "action": "check_ac_coverage",
           "resource": "*",
           "effect": "allow"
         },
         {
-          "action": "qase_create_case",
+          "action": "qase_publish_suite",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "qase_publish_case",
           "resource": "*",
           "effect": "allow"
         }
