@@ -50,6 +50,24 @@
           },
           "confirmed_by_code": {
             "type": "boolean"
+          },
+          "inputs_sha256": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "00_requirements.json",
+              "01_requirement_review.json"
+            ],
+            "properties": {
+              "00_requirements.json": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "01_requirement_review.json": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
           }
         }
       }

@@ -1,0 +1,51 @@
+{
+  "run_id": "eval-EVC-004-20261225-184143",
+  "decision": "FAIL",
+  "requirements": [
+    { "id": "REQ-01", "status": "Blocked", "remark_ids": ["RR-01"] },
+    { "id": "REQ-02", "status": "Blocked", "remark_ids": ["RR-01"] }
+  ],
+  "remarks": [
+    {
+      "id": "RR-01",
+      "req_ids": ["REQ-01", "REQ-02"],
+      "type": "Неполнота",
+      "severity": "Blocker",
+      "severity_reason": "на странице нет ни одного требования к фиче, без них нельзя ни реализовать, ни протестировать подарочные сертификаты целиком",
+      "sources": [
+        {
+          "title": "EVAL-04. Подарочные сертификаты",
+          "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/1966081/EVAL-04."
+        }
+      ],
+      "description": "страница 1966081 в статусе Черновик содержит только текст о том, что раздел в разработке, и что требования будут добавлены после согласования с партнерами; функциональных требований к подарочным сертификатам нет, дочерних страниц у страницы нет",
+      "question": "Будут ли добавлены требования к подарочным сертификатам на страницу 1966081, и когда можно запускать ревью",
+      "options": [
+        "Требования будут добавлены на страницу 1966081 позже, ревью запускается после их появления",
+        "Фича подарочные сертификаты не входит в текущий релиз, страницу разрабатывать не нужно"
+      ],
+      "state": "open"
+    }
+  ],
+  "guidelines": [
+    {
+      "platform": "iOS",
+      "document": { "title": "App Store Review Guidelines", "url": "https://developer.apple.com/app-store/review/guidelines/" },
+      "result": "compliant",
+      "remark_ids": []
+    },
+    {
+      "platform": "Android",
+      "document": { "title": "Google Play Developer Program Policies", "url": "https://play.google.com/about/developer-content-policy/" },
+      "result": "compliant",
+      "remark_ids": []
+    },
+    {
+      "platform": "Web",
+      "document": { "title": "Google Ads Policies", "url": "https://support.google.com/adspolicy/answer/6008942" },
+      "result": "compliant",
+      "remark_ids": []
+    }
+  ],
+  "revisions": []
+}

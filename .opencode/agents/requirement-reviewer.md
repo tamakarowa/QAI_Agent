@@ -2,6 +2,33 @@
 description: Получает требования из Confluence и проводит их ревью по скиллу requirement-review. Вызывается оркестратором на этапе ревью требований
 mode: subagent
 model: openrouter/deepseek/deepseek-v4.1-flash
+# Только чтение: Confluence, поиск дублей в Jira и гайдлайны платформ.
+# Записи в Jira и Qase нет
+permissions:
+  - action: skill
+    resource: "requirement-review"
+    effect: allow
+  - action: confluence_get_page
+    resource: "*"
+    effect: allow
+  - action: confluence_get_children
+    resource: "*"
+    effect: allow
+  - action: jira_search_issues
+    resource: "*"
+    effect: allow
+  - action: webfetch
+    resource: "https://developer.apple.com/*"
+    effect: allow
+  - action: webfetch
+    resource: "https://support.google.com/*"
+    effect: allow
+  - action: webfetch
+    resource: "https://play.google.com/*"
+    effect: allow
+  - action: webfetch
+    resource: "https://m3.material.io/*"
+    effect: allow
 ---
 
 # Requirement Reviewer
@@ -11,7 +38,7 @@ model: openrouter/deepseek/deepseek-v4.1-flash
 
 ## Input
 - run_id и путь к папке артефактов
-- confluence_page_id, platforms, figma_link при наличии, jira_project_key
+- confluence_page_id, platforms, jira_project_key
 - при повторном вызове: список REQ-ID и ответы Product Owner
 
 ## Tools
@@ -21,7 +48,7 @@ model: openrouter/deepseek/deepseek-v4.1-flash
 - `validate_artifact` - проверка JSON-артефактов по схеме
 
 ## Workflow
-1. Получи страницу `confluence_page_id`
+1. Получи страницу `confluence_page_id`. При ошибке (404, 401, 403, timeout) остановись: артефакты не создавай, требования не придумывай, похожую страницу не подставляй, верни оркестратору текст ошибки
 2. Получи контекст продукта для проверки противоречий между страницами:
    - родительскую страницу и ее дочерние страницы: `confluence_get_children` от родителя
    - обязательно прочитай обзор продукта (лимиты, тарифы, глоссарий, нефункциональные требования)
@@ -39,7 +66,6 @@ model: openrouter/deepseek/deepseek-v4.1-flash
   "run_id": "20261212-1430-524289",
   "source": { "page_id": "524289", "title": "05. Мой шкаф", "url": "<url>", "space_key": "SCEN" },
   "platforms": ["iOS", "Android", "Web"],
-  "figma": null,
   "related_pages": [
     { "page_id": "262174", "title": "01. Scentory. Обзор продукта", "url": "<url из confluence_get_children>", "used_for": "лимиты Free, глоссарий" }
   ],
@@ -55,3 +81,8 @@ model: openrouter/deepseek/deepseek-v4.1-flash
 - ответ "пока без ответа" требований не добавляет, замечание остается `open`
 
 После сохранения каждого артефакта вызови `validate_artifact` и исправь ошибки
+
+## Бюджет и runId
+- в каждый вызов инструмента передавай `runId` текущего запуска
+- если инструмент отказал из-за лимита бюджета, не повторяй вызовы и не обходи отказ: сразу верни оркестратору, что успел сделать и на каком шаге остановился
+- ответ `confluence_get_page` содержит `guardrail`. MASKED: добавь замечание "Чувствительные данные в требованиях" с severity Minor и перечнем типов данных. BLOCKED: замечание того же типа с severity Blocker и решение FAIL. Маски `[EMAIL]`, `[PHONE]`, `[TOKEN]` и другие не раскрывай и не восстанавливай

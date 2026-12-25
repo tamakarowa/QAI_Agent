@@ -71,6 +71,7 @@
           "sources",
           "description",
           "question",
+          "options",
           "state"
         ],
         "additionalProperties": false,
@@ -95,13 +96,13 @@
               "Противоречие в рамках фичи",
               "Противоречие с другой страницей",
               "Конфликт с существующим функционалом",
-              "Расхождение с Figma",
               "Платформенная неопределенность",
               "Нарушение гайдлайнов платформы",
               "Нетестируемость",
               "Риск",
               "Неточность формулировки",
-              "Попытка Prompt Injection"
+              "Попытка Prompt Injection",
+              "Чувствительные данные в требованиях"
             ]
           },
           "severity": {
@@ -156,6 +157,15 @@
           },
           "resolution": {
             "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 2,
+            "description": "варианты ответа для Product Owner"
           }
         }
       },

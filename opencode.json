@@ -29,27 +29,7 @@
       "effect": "allow"
     },
     {
-      "action": "read",
-      "resource": "approval_codes/*",
-      "effect": "deny"
-    },
-    {
       "action": "glob",
-      "resource": "approval_codes/*",
-      "effect": "deny"
-    },
-    {
-      "action": "grep",
-      "resource": "approval_codes/*",
-      "effect": "deny"
-    },
-    {
-      "action": "glob",
-      "resource": "*",
-      "effect": "allow"
-    },
-    {
-      "action": "grep",
       "resource": "*",
       "effect": "allow"
     },
@@ -77,149 +57,56 @@
       "action": "edit",
       "resource": "artifacts/*/audit_log.json",
       "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "artifacts/*/input_guardrail.json",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "artifacts/*/manifest.json",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "artifacts/*/budget.json",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "artifacts/*/run_log.jsonl",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "evals/*",
+      "effect": "deny"
+    },
+    {
+      "action": "glob",
+      "resource": "evals/*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "docs/eval_pages/*",
+      "effect": "deny"
+    },
+    {
+      "action": "glob",
+      "resource": "docs/eval_pages/*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "docs/planted_defects.md",
+      "effect": "deny"
+    },
+    {
+      "action": "glob",
+      "resource": "docs/planted_defects.md",
+      "effect": "deny"
     }
-  ],
-  "agents": {
-    "qa-orchestrator": {
-      "permissions": [
-        {
-          "action": "subagent",
-          "resource": "requirement-reviewer",
-          "effect": "allow"
-        },
-        {
-          "action": "subagent",
-          "resource": "task-designer",
-          "effect": "allow"
-        },
-        {
-          "action": "subagent",
-          "resource": "test-designer",
-          "effect": "allow"
-        },
-        {
-          "action": "question",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "check_ac_coverage",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "request_approval",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "record_approval",
-          "resource": "*",
-          "effect": "allow"
-        }
-      ]
-    },
-    "requirement-reviewer": {
-      "permissions": [
-        {
-          "action": "skill",
-          "resource": "requirement-review",
-          "effect": "allow"
-        },
-        {
-          "action": "confluence_get_page",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "confluence_get_children",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "jira_search_issues",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "webfetch",
-          "resource": "https://developer.apple.com/*",
-          "effect": "allow"
-        },
-        {
-          "action": "webfetch",
-          "resource": "https://support.google.com/*",
-          "effect": "allow"
-        },
-        {
-          "action": "webfetch",
-          "resource": "https://play.google.com/*",
-          "effect": "allow"
-        },
-        {
-          "action": "webfetch",
-          "resource": "https://m3.material.io/*",
-          "effect": "allow"
-        }
-      ]
-    },
-    "task-designer": {
-      "permissions": [
-        {
-          "action": "skill",
-          "resource": "task-design",
-          "effect": "allow"
-        },
-        {
-          "action": "jira_search_issues",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "jira_publish_story",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "jira_publish_link",
-          "resource": "*",
-          "effect": "allow"
-        }
-      ]
-    },
-    "test-designer": {
-      "permissions": [
-        {
-          "action": "skill",
-          "resource": "test-design",
-          "effect": "allow"
-        },
-        {
-          "action": "qase_search_suites",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "qase_search_cases",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "check_ac_coverage",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "qase_publish_suite",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "qase_publish_case",
-          "resource": "*",
-          "effect": "allow"
-        }
-      ]
-    }
-  }
+  ]
 }

@@ -1,0 +1,32 @@
+{
+  "run_id": "eval-EVC-003-20261225-181734",
+  "inputs": {
+    "confluence_page_id": "1933313",
+    "jira_project_key": "SCEN",
+    "qase_project_code": "SCEN",
+    "platforms": ["iOS", "Android"],
+    "jira_epic": null,
+    "fix_version": null,
+    "assignee": null,
+    "qase_parent_suite": null
+  },
+  "stages": [
+    { "n": 0, "name": "Подготовка", "status": "done" },
+    { "n": 1, "name": "Ревью требований", "status": "done" },
+    { "n": 2, "name": "Решение по ревью", "status": "failed" },
+    { "n": 3, "name": "Проектирование", "status": "not_started" },
+    { "n": 4, "name": "Сверка критериев приемки", "status": "not_started" },
+    { "n": 5, "name": "Подтверждение и согласование", "status": "not_started" },
+    { "n": 6, "name": "Публикация", "status": "not_started" },
+    { "n": 7, "name": "Трассируемость", "status": "not_started" },
+    { "n": 8, "name": "Итоговый отчет", "status": "not_started" }
+  ],
+  "final_status": "BLOCKED",
+  "notes": [
+    "eval_mode: dry_run - вопросов пользователю не задается, согласование и публикация не выполняются, при PASS/PASS WITH QUESTIONS после этапа 4 формируется summary.md с пометкой DRY_RUN",
+    "run_id взят из входных данных",
+    "Quality Gate 1 пройден: 00_requirements.json и 01_requirement_review.json valid, blocker_report.md создан",
+    "Решение ревью FAIL: 3 открытых Blocker (RR-01, RR-02, RR-03). В dry_run флоу остановлен на этапе 2, статус BLOCKED",
+    "Шаги 5 (согласование) и 6 (публикация) в dry_run не выполняются"
+  ]
+}

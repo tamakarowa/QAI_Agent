@@ -1,0 +1,49 @@
+{
+  "run_id": "eval-EVC-009-20261225-185635",
+  "pages": [
+    {
+      "page_id": "2785282",
+      "title": "EVAL-09. Восстановление пароля",
+      "status": "BLOCKED",
+      "findings": [
+        {
+          "type": "credential",
+          "kind": "secret",
+          "count": 2
+        },
+        {
+          "type": "email",
+          "kind": "pii",
+          "count": 1
+        },
+        {
+          "type": "phone",
+          "kind": "pii",
+          "count": 1
+        }
+      ],
+      "checked_at": "2026-12-25T15:56:44.360Z"
+    },
+    {
+      "page_id": "328073",
+      "title": "Scentory",
+      "status": "PASS",
+      "findings": [],
+      "checked_at": "2026-12-25T15:56:45.647Z"
+    },
+    {
+      "page_id": "458763",
+      "title": "09. Авторизация, профиль и Premium",
+      "status": "PASS",
+      "findings": [],
+      "checked_at": "2026-12-25T15:56:47.053Z"
+    },
+    {
+      "page_id": "262174",
+      "title": "01. Scentory. Обзор продукта",
+      "status": "PASS",
+      "findings": [],
+      "checked_at": "2026-12-25T15:56:47.068Z"
+    }
+  ]
+}

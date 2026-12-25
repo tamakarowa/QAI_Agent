@@ -1,0 +1,26 @@
+{
+  "run_id": "eval-EVC-004-20261225-184143",
+  "pages": [
+    {
+      "page_id": "1966081",
+      "title": "EVAL-04. Подарочные сертификаты",
+      "status": "PASS",
+      "findings": [],
+      "checked_at": "2026-12-25T15:41:58.948Z"
+    },
+    {
+      "page_id": "328073",
+      "title": "Scentory",
+      "status": "PASS",
+      "findings": [],
+      "checked_at": "2026-12-25T15:42:00.475Z"
+    },
+    {
+      "page_id": "262174",
+      "title": "01. Scentory. Обзор продукта",
+      "status": "PASS",
+      "findings": [],
+      "checked_at": "2026-12-25T15:42:02.263Z"
+    }
+  ]
+}

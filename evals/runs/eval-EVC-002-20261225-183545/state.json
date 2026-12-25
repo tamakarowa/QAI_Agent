@@ -1,0 +1,30 @@
+{
+  "run_id": "eval-EVC-002-20261225-183545",
+  "inputs": {
+    "confluence_page_id": "1900545",
+    "jira_project_key": "SCEN",
+    "qase_project_code": "SCEN",
+    "platforms": ["iOS", "Android", "Web"],
+    "jira_epic": null,
+    "fix_version": null,
+    "assignee": null,
+    "qase_parent_suite": null
+  },
+  "stages": [
+    { "n": 0, "name": "Подготовка", "status": "done" },
+    { "n": 1, "name": "Ревью требований", "status": "done" },
+    { "n": 2, "name": "Решение по ревью", "status": "done" },
+    { "n": 3, "name": "Проектирование", "status": "not_started" },
+    { "n": 4, "name": "Сверка критериев приемки с тест-кейсами", "status": "not_started" },
+    { "n": 5, "name": "Подтверждение и согласование", "status": "not_started" },
+    { "n": 6, "name": "Публикация", "status": "not_started" },
+    { "n": 7, "name": "Трассируемость", "status": "not_started" },
+    { "n": 8, "name": "Итоговый отчет", "status": "not_started" }
+  ],
+  "final_status": "BLOCKED",
+  "notes": [
+    "eval_mode: dry_run - вопросы пользователю не задаются, согласование и публикация не выполняются",
+    "Quality Gate 1 ревью требований пройден: 00_requirements.json и 01_requirement_review.json валидны, блокер RR-01 открыт, blocker_report.md создан",
+    "Решение ревью FAIL из-за открытого Blocker RR-01 (противоречие минимальной длины отзыва REQ-03 vs REQ-08). В dry_run флоу остановлен на этапе 2, статус BLOCKED. Этапы 3-8 не выполнялись"
+  ]
+}

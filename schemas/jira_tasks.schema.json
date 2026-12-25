@@ -205,6 +205,25 @@
         }
       },
       "minItems": 0
+    },
+    "fields": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "общие поля всех Story из входных данных запуска",
+      "properties": {
+        "epic": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fix_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assignee": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     }
   }
 }

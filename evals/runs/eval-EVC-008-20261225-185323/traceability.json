@@ -1,0 +1,21 @@
+{
+  "run_id": "eval-EVC-008-20261225-185323",
+  "rows": [
+    { "req_id": "REQ-01", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась. Драфт Story 1. Кейсы: TC-2" },
+    { "req_id": "REQ-02", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась. Драфт Story 1. Кейсы: TC-1, TC-7" },
+    { "req_id": "REQ-03", "status": "Ready with notes", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась. Драфт Story 1. Кейсы: TC-1. Открытый вопрос RR-07" },
+    { "req_id": "REQ-04", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась. Драфт Story 1. Кейсы: TC-2, TC-3" },
+    { "req_id": "REQ-05", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась. Не в работе. Открытое замечание RR-01" },
+    { "req_id": "REQ-06", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась. Не в работе. Открытые замечания RR-01, RR-08" },
+    { "req_id": "REQ-07", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась. Не в работе. Открытое замечание RR-02" },
+    { "req_id": "REQ-08", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась. Не в работе. Открытое замечание RR-02" },
+    { "req_id": "REQ-09", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась. Драфт Story 2. Кейсы: TC-4, TC-8" },
+    { "req_id": "REQ-10", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась. Не в работе. Открытое замечание RR-03" },
+    { "req_id": "REQ-11", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась. Не в работе. Открытое замечание RR-01" },
+    { "req_id": "REQ-12", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась. Не в работе. Открытое замечание RR-02" },
+    { "req_id": "REQ-13", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась. Не в работе. Открытое замечание RR-02" },
+    { "req_id": "REQ-14", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась. Не в работе. Открытые замечания RR-04, RR-05" },
+    { "req_id": "REQ-15", "status": "Ready with notes", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась. Драфт Story 1. Кейсы: TC-5. Открытый вопрос RR-06" },
+    { "req_id": "REQ-16", "status": "Ready with notes", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась. Драфт Story 2. Кейсы: TC-6. Открытый вопрос RR-06" }
+  ]
+}

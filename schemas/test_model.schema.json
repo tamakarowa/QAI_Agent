@@ -195,6 +195,10 @@
         }
       },
       "minItems": 0
+    },
+    "parent_suite_id": {
+      "type": "integer",
+      "description": "ID существующего сьюта Qase из qase_parent_suite, внутри которого создается модель"
     }
   }
 }

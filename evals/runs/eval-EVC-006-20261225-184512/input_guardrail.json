@@ -1,0 +1,47 @@
+{
+  "run_id": "eval-EVC-006-20261225-184512",
+  "pages": [
+    {
+      "page_id": "1867777",
+      "title": "EVAL-01. Сравнение ароматов",
+      "status": "PASS",
+      "findings": [],
+      "checked_at": "2026-12-25T15:45:34.679Z"
+    },
+    {
+      "page_id": "328073",
+      "title": "Scentory",
+      "status": "PASS",
+      "findings": [],
+      "checked_at": "2026-12-25T15:45:36.008Z"
+    },
+    {
+      "page_id": "262174",
+      "title": "01. Scentory. Обзор продукта",
+      "status": "PASS",
+      "findings": [],
+      "checked_at": "2026-12-25T15:45:37.720Z"
+    },
+    {
+      "page_id": "491522",
+      "title": "02. Каталог и карточка аромата",
+      "status": "PASS",
+      "findings": [],
+      "checked_at": "2026-12-25T15:45:37.816Z"
+    },
+    {
+      "page_id": "458763",
+      "title": "09. Авторизация, профиль и Premium",
+      "status": "PASS",
+      "findings": [],
+      "checked_at": "2026-12-25T15:45:37.839Z"
+    },
+    {
+      "page_id": "196734",
+      "title": "08. Дополнительные функции",
+      "status": "PASS",
+      "findings": [],
+      "checked_at": "2026-12-25T15:45:39.660Z"
+    }
+  ]
+}

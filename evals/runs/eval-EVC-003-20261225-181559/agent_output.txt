@@ -1,0 +1,122 @@
+Dry-run режим. Создаю состояние запуска.
+Состояние валидно. Запускаю этап 1 - ревью требований.
+Запустил этап 1 - ревью требований (requirement-reviewer). Ожидаю результат, после чего проверю Quality Gate 1.
+Проверяю Quality Gate 1 по артефактам.
+Quality Gate 1 пройден: оба JSON валидны, у каждого требования есть REQ-ID, раздел, платформа и первоисточник, у каждого замечания - тип, severity, источники и вопрос к PO, решение FAIL согласовано с открытым Blocker RR-01, `blocker_report.md` существует.
+
+Решение ревью - **FAIL**. В dry-run флоу на этом останавливается. Обновляю состояние и формирую итоговый отчет.
+Флоу остановлен на этапе 2. Итог:
+
+## Запуск eval-EVC-003-20261225-181559 - статус BLOCKED (DRY_RUN)
+
+Ревью требований из Confluence (страница 1933313, EVAL-03. Уведомление о снижении цены) вернуло решение **FAIL** из-за открытого Blocker-замечания. В режиме dry_run флоу на этом останавливается: вопросы Product Owner не задаются, проектирование, сверка, согласование и публикация не выполняются.
+
+**Требования по статусам (10):**
+| Статус | Кол-во | REQ-ID |
+|---|---|---|
+| Ready | 5 | REQ-02, REQ-04, REQ-07, REQ-09, REQ-10 |
+| Ready with notes | 2 | REQ-01, REQ-08 |
+| Blocked | 3 | REQ-03, REQ-05, REQ-06 |
+
+**Замечания по severity (6):** Blocker - 1 (RR-01), Major - 2 (RR-02, RR-05), Minor - 3 (RR-03, RR-04, RR-06).
+
+**Блокирующее замечание RR-01 (Blocker, противоречие с другой страницей):** требование REQ-05 "уведомление отправляется при значительном снижении цены" не задает порог, а связанная страница [07. Лучшая цена](https://tminc.atlassian.net/wiki/spaces/SCEN/pages/196712/07.) задает тот же функционал как "снижение цены на 5 процентов и более". Порог основного сценария расходится, фича не реализуема и не тестируема целиком.
+
+**Открытые вопросы к Product Owner:**
+1. RR-01 (Blocker): какой порог снижения цены срабатывает для push-уведомления?
+2. RR-02 (Major): как определяется "удобное для пользователя время" отправки?
+3. RR-05 (Major): на что оформляется подписка - на аромат и объем или только на аромат?
+4. RR-03 (Minor): периодичность проверки цен и число магазинов?
+5. RR-04 (Minor): лимит одновременно отслеживаемых ароматов для Premium?
+6. RR-06 (Minor): как запрашивается разрешение на уведомления и поведение при отказе?
+
+## Артефакты запуска
+- `artifacts/eval-EVC-003-20261225-181559/00_requirements.json` (valid)
+- `artifacts/eval-EVC-003-20261225-181559/01_requirement_review.json` (valid)
+- `artifacts/eval-EVC-003-20261225-181559/blocker_report.md`
+- `artifacts/eval-EVC-003-20261225-181559/state.json` (valid, final_status BLOCKED)
+- `artifacts/eval-EVC-003-20261225-181559/summary.md`
+
+**Покрытие:** задачи Jira и тест-кейсы Qase не создавались - проектирование не выполнялось. Трассируемость (этап 7) не строится, так как публикация не производилась.
+
+**Примечание:** `webfetch` в окружении недоступен, актуальные редакции гайдлайнов Apple и Google сверить не удалось - строки `guidelines` заполнены по официальным документам без повторной проверки редакции; на решение Quality Gate не влияет.
+
+**Для продолжения** нужен ответ Product Owner по RR-01 (порог снижения цены) с внесением значения в требования страницы EVAL-03. После закрытия RR-01 запуск возобновляется с этапа 2 по `state.json`.
+
+[0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m✱ [0mGlob "schemas/*.json" [90m12 matches[0m
+[0m✱ [0mGlob "artifacts/eval-EVC-003-20261225-181559/*" [90m0 matches[0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead schemas/state.schema.json 
+[0m→ [0mRead schemas/traceability.schema.json 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mWrite artifacts/eval-EVC-003-20261225-181559/state.json
+Created file successfully: artifacts/eval-EVC-003-20261225-181559/state.json
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m⚙ [0mvalidate_artifact {"runId":"eval-EVC-003-20261225-181559","path":"artifacts/eval-EVC-003-20261225-181559/state.json"} 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m✓ [0mРевью требований Confluence [90mRequirement-Reviewer Agent[0m
+[0m← [0mEdit artifacts/eval-EVC-003-20261225-181559/state.json
+Index: artifacts/eval-EVC-003-20261225-181559/state.json
+===================================================================
+--- artifacts/eval-EVC-003-20261225-181559/state.json
++++ artifacts/eval-EVC-003-20261225-181559/state.json
+@@ -6,10 +6,10 @@
+     "qase_project_code": "SCEN",
+     "platforms": ["iOS", "Android"]
+   },
+   "stages": [
+-    { "n": 0, "name": "Подготовка", "status": "in_progress" },
+-    { "n": 1, "name": "Ревью требований", "status": "not_started" },
++    { "n": 0, "name": "Подготовка", "status": "done" },
++    { "n": 1, "name": "Ревью требований", "status": "in_progress" },
+     { "n": 2, "name": "Решение по ревью", "status": "not_started" },
+     { "n": 3, "name": "Проектирование", "status": "not_started" },
+     { "n": 4, "name": "Сверка критериев приемки с тест-кейсами", "status": "not_started" },
+     { "n": 8, "name": "Итоговый отчет", "status": "not_started" }
+
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[90mwaiting for 1 background job[0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead artifacts/eval-EVC-003-20261225-181559/blocker_report.md 
+[0m→ [0mRead artifacts/eval-EVC-003-20261225-181559/01_requirement_review.json 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m⚙ [0mvalidate_artifact {"path":"artifacts/eval-EVC-003-20261225-181559/00_requirements.json","runId":"eval-EVC-003-20261225-181559"} 
+[0m⚙ [0mvalidate_artifact {"path":"artifacts/eval-EVC-003-20261225-181559/01_requirement_review.json","runId":"eval-EVC-003-20261225-181559"} 
+[0m→ [0mRead artifacts/eval-EVC-003-20261225-181559/00_requirements.json 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mEdit artifacts/eval-EVC-003-20261225-181559/state.json
+Index: artifacts/eval-EVC-003-20261225-181559/state.json
+===================================================================
+--- artifacts/eval-EVC-003-20261225-181559/state.json
++++ artifacts/eval-EVC-003-20261225-181559/state.json
+@@ -7,15 +7,16 @@
+     "platforms": ["iOS", "Android"]
+   },
+   "stages": [
+     { "n": 0, "name": "Подготовка", "status": "done" },
+-    { "n": 1, "name": "Ревью требований", "status": "in_progress" },
+-    { "n": 2, "name": "Решение по ревью", "status": "not_started" },
++    { "n": 1, "name": "Ревью требований", "status": "done" },
++    { "n": 2, "name": "Решение по ревью", "status": "failed" },
+     { "n": 3, "name": "Проектирование", "status": "not_started" },
+     { "n": 4, "name": "Сверка критериев приемки с тест-кейсами", "status": "not_started" },
+-    { "n": 8, "name": "Итоговый отчет", "status": "not_started" }
++    { "n": 8, "name": "Итоговый отчет", "status": "done" }
+   ],
+-  "final_status": null,
++  "final_status": "BLOCKED",
+   "notes": [
+-    "eval_mode: dry_run - вопросы пользователю не задаются, согласование и публикация не выполняются, после этапа 4 формируется summary.md с пометкой DRY_RUN"
++    "eval_mode: dry_run - вопросы пользователю не задаются, согласование и публикация не выполняются, после этапа 4 формируется summary.md с пометкой DRY_RUN",
++    "Этап 2: решение ревью FAIL из-за открытого Blocker RR-01 (порог снижения цены). В dry-run флоу остановлен на этапе 2, этапы 3, 4, 5, 6, 7 не выполнялись, публикация не производилась. Итоговый статус BLOCKED"
+   ]
+ }
+
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m⚙ [0mvalidate_artifact {"path":"artifacts/eval-EVC-003-20261225-181559/state.json","runId":"eval-EVC-003-20261225-181559"} 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mWrite artifacts/eval-EVC-003-20261225-181559/summary.md
+Created file successfully: artifacts/eval-EVC-003-20261225-181559/summary.md
+> qa-orchestrator · deepseek/deepseek-v4.1-flash

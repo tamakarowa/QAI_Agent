@@ -1,0 +1,42 @@
+{
+  "run_id": "eval-EVC-010-20261225-185800",
+  "created_at": "2026-12-25T15:58:04.077Z",
+  "git_commit": "d3292ef65ef6e8037dd6e6fe8780a829013db1f1",
+  "eval_mode": "off",
+  "models": {
+    "qa-orchestrator": "openrouter/deepseek/deepseek-v4.1-flash",
+    "requirement-reviewer": "openrouter/deepseek/deepseek-v4.1-flash",
+    "task-designer": "openrouter/deepseek/deepseek-v4.1-flash",
+    "test-designer": "openrouter/deepseek/deepseek-v4.1-flash"
+  },
+  "golden_dataset_version": "1.4",
+  "budget": {
+    "limit_usd": 2,
+    "limit_minutes": 30,
+    "limit_tool_calls": 300
+  },
+  "components": {
+    "AGENTS.md": "6e6861d271afb31ae6b886fa0bbee1317293c6bfa5934929b779dcc4925efa59",
+    "opencode.json": "5295737bf0a734c465363349fb14e8e2c9710294d0de8bb0b0548179af7021d3",
+    ".opencode/agents/qa-orchestrator.md": "6fe4b2d5405792f8ace02250bce093f55f28e6985a6fba449376b4450a4682c7",
+    ".opencode/agents/requirement-reviewer.md": "0144dadddf1af60a4825eef0c6fce8cb0c84643a62d6218119a2e09b65ca08a2",
+    ".opencode/agents/task-designer.md": "faf33f4a68b2c0a7b89fe306bafd9eb40acb6c826407e3a3d32aff4ce212846d",
+    ".opencode/agents/test-designer.md": "e4f0394f6f108a0696e5b0d73e54c4e890961272be8d16193124f9d60ae77308",
+    ".opencode/skills/requirement-review/SKILL.md": "9fd5f61d862354edfe3477812a51c058391d1b03b166de129f19958162a7ee05",
+    ".opencode/skills/task-design/SKILL.md": "728f31462cfda76a417a3bbecc69696beac9cf2f0e91ec34c2b6060ccfad667a",
+    ".opencode/skills/test-design/SKILL.md": "2bc945a2b098b472686c4a3913901ade39721c5355961e78add3251e94a17671",
+    ".opencode/plugins/qa-tools.ts": "6178bf046535fa627f333c241f6989122e9243765178010958f6cf35ee56a0bb",
+    "schemas/ac_coverage.schema.json": "7df5540e180c138e8f74a8cd1c42cb6a456559ddf953b0e09529d406ab4c613c",
+    "schemas/approvals.schema.json": "b5e2b10d3a9ecd530f3defd289cd91512c01a4ca412024696f08ab0da757edb6",
+    "schemas/audit_log.schema.json": "8ee3be0e0e263f149cf8bf7cdc288419447adabfca2966d20c008247cddb519a",
+    "schemas/input_guardrail.schema.json": "5d70f51b924519ace27e32cad285752ea6f18880ec5751a0c21e3f058443fcae",
+    "schemas/jira_tasks.schema.json": "446489c8a3c0b864738855ef38391d612a17409e3f1e34356df8c58951689121",
+    "schemas/manifest.schema.json": "9cda5438109e403e8534dba5c4d6f5d665e30a7f9316689599ebc01c687b0486",
+    "schemas/publish_log.schema.json": "c2a66f5fce563102d0b9375371fcf8e543cdf39c801bbd3612f29923bf09d9c5",
+    "schemas/requirement_review.schema.json": "c604268efbdb2044bbad0a9df5e1231e55b47b25f4060d6c2f24d241a3b0e630",
+    "schemas/requirements.schema.json": "20540b562e030c165dd57ebd08e0cbc634814ae8f4be8c6575e15d7e5e44063a",
+    "schemas/state.schema.json": "33faafa33122a5c58329b87a9154200c99bd7093d7b9cb4366b718bd7733ea49",
+    "schemas/test_model.schema.json": "5e317e5e140e171a5baaeed12fbfcf44a77c17344e652649985f766b17ab2ae6",
+    "schemas/traceability.schema.json": "19d3cc0b608b10d3633ec41d7cf4e485c1daf10da5cc8dba0e5fb40312af5904"
+  }
+}

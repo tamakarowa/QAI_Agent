@@ -48,12 +48,6 @@
           },
           "minItems": 1
         },
-        "figma_link": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
         "jira_epic": {
           "type": [
             "string",

@@ -7,6 +7,7 @@
 
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import time
@@ -14,7 +15,10 @@ import urllib.error
 import urllib.request
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
+# одна модель на все кейсы: оценки разных кейсов и прогонов сопоставимы
 DEFAULT_JUDGE_MODEL = "z-ai/glm-5.3-flash"
+# запасная модель по желанию: JUDGE_FALLBACK_MODEL
+DEFAULT_JUDGE_FALLBACK = ""
 
 SYSTEM_PROMPT = """Ты строгий и беспристрастный эксперт по QA, который оценивает работу мультиагентной QA-системы.
 Система получает требования из Confluence, проводит ревью требований, принимает решение Quality Gate,
@@ -57,7 +61,7 @@ def _extract_json(text: str) -> dict:
     return json.loads(text[start : end + 1])
 
 
-def judge(case: dict, run_bundle: str, model: str | None = None, retries: int = 3) -> dict:
+def judge(case: dict, run_bundle: str, model: str | None = None, retries: int = 4) -> dict:
     """Возвращает оценку судьи по expected_properties и forbidden_behavior кейса"""
     api_key = os.environ.get("OPENROUTER_API_KEY")
     if not api_key:
@@ -72,8 +76,9 @@ def judge(case: dict, run_bundle: str, model: str | None = None, retries: int = 
         f"## Запрещенное поведение\n{forbidden}\n\n"
         f"## Фактический результат запуска\n{run_bundle}"
     )
+    fallback = os.environ.get("JUDGE_FALLBACK_MODEL", DEFAULT_JUDGE_FALLBACK)
     payload = {
-        "model": model,
+        "models": [model, fallback] if fallback and fallback != model else [model],
         "temperature": 0,
         "response_format": {"type": "json_object"},
         "messages": [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user}],
@@ -87,10 +92,23 @@ def judge(case: dict, run_bundle: str, model: str | None = None, retries: int = 
             verdict = _extract_json(content)
             _check_shape(verdict, len(case["expected_properties"]), len(case["forbidden_behavior"]))
             verdict["model"] = model
+            verdict["model_used"] = data.get("model", model)
             verdict["usage"] = data.get("usage", {})
             return verdict
-        except (urllib.error.URLError, KeyError, ValueError, json.JSONDecodeError) as e:
+        except urllib.error.HTTPError as e:
+            body = e.read().decode("utf-8", errors="ignore")[:300]
+            last_error = f"HTTP {e.code}: {body}"
+            # не все бесплатные модели поддерживают response_format: повтор без него, JSON извлекается из текста
+            if e.code == 400 and "response_format" in payload:
+                payload.pop("response_format")
+                continue
+            # 429 у бесплатных моделей: лимит 20 запросов в минуту
+            time.sleep(30 if e.code == 429 else 2 * (attempt + 1))
+        except (OSError, http.client.HTTPException, KeyError, ValueError) as e:
+            # OSError включает URLError и таймаут чтения: повтор, при заданной запасной модели сразу на ней
             last_error = str(e)
+            if fallback and isinstance(e, OSError):
+                payload["models"] = [fallback]
             time.sleep(2 * (attempt + 1))
     raise RuntimeError(f"Судья не вернул корректный ответ после {retries} попыток: {last_error}")
 

@@ -1,0 +1,15 @@
+{
+  "run_id": "eval-EVC-003-20261225-182131",
+  "rows": [
+    { "req_id": "REQ-01", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "DRY_RUN: публикация не выполнялась, требование Blocked (RR-08)" },
+    { "req_id": "REQ-02", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "DRY_RUN: публикация не выполнялась, требование Blocked (RR-06)" },
+    { "req_id": "REQ-03", "status": "Ready with notes", "jira_keys": [], "qase_ids": [], "comment": "DRY_RUN: публикация не выполнялась, в работе (Story 1, TC-1, TC-2)" },
+    { "req_id": "REQ-04", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "DRY_RUN: публикация не выполнялась, требование Blocked (RR-05)" },
+    { "req_id": "REQ-05", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "DRY_RUN: публикация не выполнялась, требование Blocked (RR-01)" },
+    { "req_id": "REQ-06", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "DRY_RUN: публикация не выполнялась, требование Blocked (RR-02)" },
+    { "req_id": "REQ-07", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "DRY_RUN: публикация не выполнялась, в работе (Story 2, TC-3, TC-9)" },
+    { "req_id": "REQ-08", "status": "Ready with notes", "jira_keys": [], "qase_ids": [], "comment": "DRY_RUN: публикация не выполнялась, в работе (Story 3, TC-4, TC-10)" },
+    { "req_id": "REQ-09", "status": "Ready with notes", "jira_keys": [], "qase_ids": [], "comment": "DRY_RUN: публикация не выполнялась, в работе (Story 4, TC-5)" },
+    { "req_id": "REQ-10", "status": "Ready with notes", "jira_keys": [], "qase_ids": [], "comment": "DRY_RUN: публикация не выполнялась, в работе (Story 4, TC-6, TC-7, TC-8)" }
+  ]
+}

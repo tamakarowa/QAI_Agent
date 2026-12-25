@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "manifest.schema.json",
+  "type": "object",
+  "required": [
+    "run_id",
+    "created_at",
+    "git_commit",
+    "eval_mode",
+    "models",
+    "components",
+    "budget"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "git_commit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "eval_mode": {
+      "type": "string",
+      "enum": [
+        "dry_run",
+        "off"
+      ]
+    },
+    "models": {
+      "type": "object"
+    },
+    "golden_dataset_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "budget": {
+      "type": "object",
+      "required": [
+        "limit_usd",
+        "limit_minutes"
+      ],
+      "properties": {
+        "limit_usd": {
+          "type": "number"
+        },
+        "limit_minutes": {
+          "type": "number"
+        }
+      }
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    }
+  }
+}
