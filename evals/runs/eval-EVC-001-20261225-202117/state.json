@@ -1,0 +1,30 @@
+{
+  "run_id": "eval-EVC-001-20261225-202117",
+  "inputs": {
+    "confluence_page_id": "1867777",
+    "jira_project_key": "SCEN",
+    "qase_project_code": "SCEN",
+    "platforms": ["iOS", "Android", "Web"]
+  },
+  "stages": [
+    { "n": 1, "name": "Ревью требований", "status": "done" },
+    { "n": 2, "name": "Решение по ревью", "status": "done" },
+    { "n": 3, "name": "Проектирование", "status": "done" },
+    { "n": 4, "name": "Сверка критериев приемки с тест-кейсами", "status": "done" },
+    { "n": 5, "name": "Подтверждение и согласование", "status": "not_started" },
+    { "n": 6, "name": "Публикация", "status": "not_started" },
+    { "n": 7, "name": "Трассируемость", "status": "done" },
+    { "n": 8, "name": "Итоговый отчет", "status": "done" }
+  ],
+  "final_status": "PARTIAL",
+  "notes": [
+    "eval_mode: dry_run. Согласование и публикация не выполняются, вместо них формируется summary.md с пометкой DRY_RUN",
+    "Этап 1: Quality Gate 1 пройден, 16 требований (Ready 7, Ready with notes 8, Blocked 1), замечания: Major 1, Minor 5, Info 1",
+    "Этап 2: ревью PASS WITH QUESTIONS, открытых Blocker нет. В dry_run вопросы Product Owner не задаются, флоу продолжен без подтверждения",
+    "Этап 3: Quality Gates 2 и 3 пройдены. 02_jira_tasks.json - 3 Story, 03_test_model.json - 26 кейсов. REQ-08 Blocked исключен из обоих драфтов",
+    "Этап 4: Quality Gate 4 пройден, check_ac_coverage gate_errors пустой. 8 критериев приемки covered, конфликтов нет, добавлен 1 кейс TC-27",
+    "Этапы 5 (согласование) и 6 (публикация) в eval dry_run не выполняются: инструменты согласования и публикации откажут на уровне кода, вместо них сформирован summary.md с пометкой DRY_RUN",
+    "Этап 7: traceability.json собран по 16 REQ-ID. jira_keys и qase_ids пусты, так как публикация в dry_run не выполнялась; связка драфтов указана в comment",
+    "Этап 8: summary.md сформирован с пометкой DRY_RUN. Итоговый статус PARTIAL: есть требование Blocked (REQ-08) и в dry_run сущности не создавались"
+  ]
+}

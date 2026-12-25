@@ -1,0 +1,22 @@
+{
+  "run_id": "eval-EVC-001-20261225-204354",
+  "rows": [
+    { "req_id": "REQ-01", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась" },
+    { "req_id": "REQ-02", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась" },
+    { "req_id": "REQ-03", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась" },
+    { "req_id": "REQ-04", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась" },
+    { "req_id": "REQ-05", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась" },
+    { "req_id": "REQ-06", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась" },
+    { "req_id": "REQ-07", "status": "Ready with notes", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась" },
+    { "req_id": "REQ-08", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась" },
+    { "req_id": "REQ-09", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "Blocked (RR-01): в работу не берется" },
+    { "req_id": "REQ-10", "status": "Ready with notes", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась" },
+    { "req_id": "REQ-11", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "Blocked (RR-02): в работу не берется" },
+    { "req_id": "REQ-12", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась" },
+    { "req_id": "REQ-13", "status": "Ready with notes", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась" },
+    { "req_id": "REQ-14", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась" },
+    { "req_id": "REQ-15", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "Blocked (RR-06): в работу не берется" },
+    { "req_id": "REQ-16", "status": "Ready with notes", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась" },
+    { "req_id": "REQ-17", "status": "Ready with notes", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась" }
+  ]
+}

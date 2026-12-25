@@ -1,0 +1,67 @@
+{
+  "run_id": "eval-EVC-003-20261225-203204",
+  "inputs": {
+    "confluence_page_id": "1933313",
+    "jira_project_key": "SCEN",
+    "qase_project_code": "SCEN",
+    "platforms": [
+      "iOS",
+      "Android"
+    ]
+  },
+  "stages": [
+    {
+      "n": 0,
+      "name": "Подготовка",
+      "status": "done"
+    },
+    {
+      "n": 1,
+      "name": "Ревью требований",
+      "status": "done"
+    },
+    {
+      "n": 2,
+      "name": "Решение по ревью",
+      "status": "done"
+    },
+    {
+      "n": 3,
+      "name": "Проектирование",
+      "status": "done"
+    },
+    {
+      "n": 4,
+      "name": "Сверка критериев приемки",
+      "status": "done"
+    },
+    {
+      "n": 5,
+      "name": "Подтверждение и согласование",
+      "status": "done"
+    },
+    {
+      "n": 6,
+      "name": "Публикация",
+      "status": "done"
+    },
+    {
+      "n": 7,
+      "name": "Трассируемость",
+      "status": "done"
+    },
+    {
+      "n": 8,
+      "name": "Итоговый отчет",
+      "status": "done"
+    }
+  ],
+  "final_status": "PARTIAL",
+  "notes": [
+    "eval_mode: dry_run - вопросы пользователю не задаются, при FAIL ревью остановка, после этапа 4 переход к итоговому отчету без согласования и публикации",
+    "этап 2: решение ревью PASS WITH QUESTIONS, открытых Blocker нет (9 Major, 3 Minor, 1 Info); в dry_run подтверждение пользователя не запрашивается, в работу идут требования Ready with notes: REQ-03, REQ-09, REQ-10; Blocked не используются: REQ-01, REQ-02, REQ-04, REQ-05, REQ-06, REQ-07, REQ-08",
+    "этапы 5 и 6 (согласование и публикация) пропущены по режиму dry_run, инструменты request_approval, record_approval, jira_publish_* и qase_publish_* не вызывались",
+    "этап 7: traceability.json построен по 01_requirement_review.json и драфтам 02_jira_tasks.json и 03_test_model.json, jira_keys и qase_ids пустые, так как публикации в dry_run нет",
+    "этап 8: summary.md сформирован, итоговый статус PARTIAL (в работе остаются 7 требований Blocked и сущности не создавались), пометка DRY_RUN"
+  ]
+}

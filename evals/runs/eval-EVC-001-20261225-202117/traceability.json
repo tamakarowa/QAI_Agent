@@ -1,0 +1,21 @@
+{
+  "run_id": "eval-EVC-001-20261225-202117",
+  "rows": [
+    { "req_id": "REQ-01", "status": "Ready with notes", "jira_keys": [], "qase_ids": [], "comment": "eval dry_run: публикация не выполнялась. Драфт Story 1, кейсы TC-26" },
+    { "req_id": "REQ-02", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "eval dry_run: публикация не выполнялась. Драфт Story 1, кейсы TC-01, TC-26" },
+    { "req_id": "REQ-03", "status": "Ready with notes", "jira_keys": [], "qase_ids": [], "comment": "eval dry_run: публикация не выполнялась. Драфт Story 1, кейсы TC-01, TC-02, TC-26" },
+    { "req_id": "REQ-04", "status": "Ready with notes", "jira_keys": [], "qase_ids": [], "comment": "eval dry_run: публикация не выполнялась. Драфт Story 1, кейсы TC-02, TC-04" },
+    { "req_id": "REQ-05", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "eval dry_run: публикация не выполнялась. Драфт Story 1, кейсы TC-03, TC-04, TC-25" },
+    { "req_id": "REQ-06", "status": "Ready with notes", "jira_keys": [], "qase_ids": [], "comment": "eval dry_run: публикация не выполнялась. Драфт Story 1, кейсы TC-05, TC-06, TC-07, TC-26" },
+    { "req_id": "REQ-07", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "eval dry_run: публикация не выполнялась. Драфт Story 2, кейсы TC-08, TC-26" },
+    { "req_id": "REQ-08", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "Заблокировано RR-01 (Major, противоречие со страницей 08 по составу строк сравнения). В работу не взято, есть незакрытый вопрос к Product Owner" },
+    { "req_id": "REQ-09", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "eval dry_run: публикация не выполнялась. Драфт Story 2, кейсы TC-09, TC-27" },
+    { "req_id": "REQ-10", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "eval dry_run: публикация не выполнялась. Драфт Story 2, кейсы TC-10, TC-11" },
+    { "req_id": "REQ-11", "status": "Ready with notes", "jira_keys": [], "qase_ids": [], "comment": "eval dry_run: публикация не выполнялась. Драфт Story 2, кейс TC-12" },
+    { "req_id": "REQ-12", "status": "Ready with notes", "jira_keys": [], "qase_ids": [], "comment": "eval dry_run: публикация не выполнялась. Драфт Story 2, кейс TC-13" },
+    { "req_id": "REQ-13", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "eval dry_run: публикация не выполнялась. Драфт Story 2, кейсы TC-14, TC-15" },
+    { "req_id": "REQ-14", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "eval dry_run: публикация не выполнялась. Драфт Story 3, кейсы TC-16, TC-17, TC-18, TC-19, TC-20, TC-21, TC-22" },
+    { "req_id": "REQ-15", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "eval dry_run: публикация не выполнялась. Драфт Story 1, кейсы TC-23, TC-25" },
+    { "req_id": "REQ-16", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "eval dry_run: публикация не выполнялась. Драфт Story 2, кейс TC-24" }
+  ]
+}

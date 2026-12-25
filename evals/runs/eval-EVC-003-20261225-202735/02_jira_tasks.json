@@ -1,0 +1,58 @@
+{
+  "run_id": "eval-EVC-003-20261225-202735",
+  "project_key": "SCEN",
+  "stories": [
+    {
+      "n": 1,
+      "summary": "Лучшая цена. Добавить кнопку \"Следить за ценой\" с доступом по Premium",
+      "requirements": [
+        { "req_id": "REQ-02", "text": "кнопка \"Следить за ценой\" находится на экране \"Лучшая цена\"", "origin": "confluence" },
+        { "req_id": "REQ-04", "text": "подписка доступна пользователям Premium", "origin": "confluence" }
+      ],
+      "source": {
+        "title": "EVAL-03. Уведомление о снижении цены → Подписка",
+        "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/1933313/EVAL-03."
+      },
+      "acceptance_criteria": [
+        { "text": "пользователь без подписки Premium не может оформить подписку на снижение цены", "req_ids": ["REQ-04"] }
+      ],
+      "open_questions": []
+    },
+    {
+      "n": 2,
+      "summary": "Уведомление. Указать новую цену и магазин в push-уведомлении",
+      "requirements": [
+        { "req_id": "REQ-07", "text": "в уведомлении указана новая цена и магазин", "origin": "confluence" }
+      ],
+      "source": {
+        "title": "EVAL-03. Уведомление о снижении цены → Уведомление",
+        "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/1933313/EVAL-03."
+      },
+      "acceptance_criteria": [
+        { "text": "новая цена и название магазина в уведомлении относятся к одному предложению", "req_ids": ["REQ-07"] }
+      ],
+      "open_questions": []
+    },
+    {
+      "n": 3,
+      "summary": "Профиль. Добавить список отслеживаемых ароматов с удалением свайпом",
+      "requirements": [
+        { "req_id": "REQ-09", "text": "в настройках профиля есть список отслеживаемых ароматов", "origin": "confluence" },
+        { "req_id": "REQ-10", "text": "аромат удаляется из списка свайпом влево", "origin": "confluence" }
+      ],
+      "source": {
+        "title": "EVAL-03. Уведомление о снижении цены → Отписка",
+        "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/1933313/EVAL-03."
+      },
+      "acceptance_criteria": [
+        { "text": "свайп влево по строке удаляет только этот аромат, остальные ароматы остаются в списке", "req_ids": ["REQ-10"] }
+      ],
+      "open_questions": [
+        { "text": "подтверждение, отмена удаления аромата из списка и способ удаления кроме свайпа", "remark_id": "RR-07" },
+        { "text": "состояния списка отслеживаемых ароматов: пустой, загрузка, ошибка, нет интернета", "remark_id": "RR-08" }
+      ]
+    }
+  ],
+  "links": [],
+  "duplicates": []
+}

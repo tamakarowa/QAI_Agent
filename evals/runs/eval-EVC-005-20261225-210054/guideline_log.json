@@ -1,0 +1,50 @@
+{
+  "run_id": "eval-EVC-005-20261225-210054",
+  "documents": [
+    {
+      "url": "https://developer.apple.com/app-store/review/guidelines/",
+      "ok": true,
+      "title": "App Review Guidelines - Apple Developer",
+      "keywords": [
+        "subscription",
+        "auto-renew",
+        "restore",
+        "in-app purchase",
+        "free trial"
+      ],
+      "matched": 46,
+      "sha256": "d14a0131b7543c2139d36868b24f82d8195e063d2a571eb7845d36f886210e95",
+      "at": "2026-12-25T18:01:17.590Z"
+    },
+    {
+      "url": "https://support.google.com/googleplay/android-developer/answer/9900533",
+      "ok": true,
+      "title": "Subscriptions - Play Console Help",
+      "keywords": [
+        "subscription",
+        "free trial",
+        "cancel",
+        "billing",
+        "terms"
+      ],
+      "matched": 38,
+      "sha256": "950317917639df85ea3e384c5228d0b24d99210b6b8a2124807eeccb983a1ee8",
+      "at": "2026-12-25T18:01:17.672Z"
+    },
+    {
+      "url": "https://support.google.com/adspolicy/answer/6020955",
+      "ok": true,
+      "title": "Misrepresentation - Advertising Policies Help",
+      "keywords": [
+        "subscription",
+        "price",
+        "auto-renew",
+        "terms",
+        "misleading"
+      ],
+      "matched": 13,
+      "sha256": "c22db0bcff4479086c10a6d299170826f1e4ba6ba97c18ed377db2cf75d5a905",
+      "at": "2026-12-25T18:01:17.724Z"
+    }
+  ]
+}

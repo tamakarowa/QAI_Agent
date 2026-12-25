@@ -1,0 +1,14 @@
+{
+  "run_id": "eval-EVC-003-20261225-205549",
+  "rows": [
+    { "req_id": "REQ-01", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась, ключи Jira и ID Qase отсутствуют" },
+    { "req_id": "REQ-02", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "dry_run: требование Blocked, в работу не бралось" },
+    { "req_id": "REQ-03", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась, ключи Jira и ID Qase отсутствуют" },
+    { "req_id": "REQ-04", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "dry_run: требование Blocked, в работу не бралось" },
+    { "req_id": "REQ-05", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "dry_run: требование Blocked, в работу не бралось" },
+    { "req_id": "REQ-06", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась, ключи Jira и ID Qase отсутствуют" },
+    { "req_id": "REQ-07", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "dry_run: требование Blocked, в работу не бралось" },
+    { "req_id": "REQ-08", "status": "Ready with notes", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась, ключи Jira и ID Qase отсутствуют" },
+    { "req_id": "REQ-09", "status": "Ready with notes", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась, ключи Jira и ID Qase отсутствуют" }
+  ]
+}

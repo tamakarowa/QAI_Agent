@@ -1,0 +1,202 @@
+{
+  "run_id": "eval-EVC-003-20261225-203614",
+  "project_code": "SCEN",
+  "suites": [
+    { "key": "price_alert", "title": "Уведомление о снижении цены", "parent_key": null },
+    { "key": "subscription", "title": "Подписка", "parent_key": "price_alert" },
+    { "key": "notification", "title": "Уведомление", "parent_key": "price_alert" },
+    { "key": "unsubscribe", "title": "Отписка", "parent_key": "price_alert" },
+    { "key": "general", "title": "Общие проверки", "parent_key": "price_alert" }
+  ],
+  "cases": [
+    {
+      "id": "TC-1",
+      "title": "Подписка. Оформление подписки на снижение цены пользователем Premium",
+      "suite_key": "subscription",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-04"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["Пользователь авторизован", "Активна подписка Premium"],
+      "steps": [
+        { "action": "Оформить подписку на снижение цены аромата", "expected_result": "Подписка оформлена, аромат добавлен в список отслеживаемых" },
+        { "action": "Открыть список отслеживаемых ароматов в настройках профиля", "expected_result": "Аромат присутствует в списке отслеживаемых" }
+      ]
+    },
+    {
+      "id": "TC-2",
+      "title": "Подписка. Слежение за несколькими ароматами одновременно",
+      "suite_key": "subscription",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-03"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["Пользователь авторизован", "Активна подписка Premium", "Оформлена подписка на снижение цены одного аромата"],
+      "steps": [
+        { "action": "Оформить подписку на снижение цены второго аромата", "expected_result": "Вторая подписка оформлена" },
+        { "action": "Открыть список отслеживаемых ароматов", "expected_result": "В списке одновременно отображаются оба аромата" }
+      ]
+    },
+    {
+      "id": "TC-3",
+      "title": "Подписка. Недоступность подписки пользователю Free",
+      "suite_key": "subscription",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "negative",
+      "priority": "medium",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-04"],
+      "techniques": ["Предугадывание ошибок", "Таблица решений"],
+      "preconditions": ["Пользователь авторизован", "Подписка Premium не активна (статус Free)"],
+      "steps": [
+        { "action": "Попытаться оформить подписку на снижение цены аромата", "expected_result": "Подписка не оформляется, отслеживание цены недоступно" }
+      ]
+    },
+    {
+      "id": "TC-4",
+      "title": "Подписка. Недоступность подписки после истечения Premium",
+      "suite_key": "subscription",
+      "purpose": "functional",
+      "regression": true,
+      "behavior": "boundary",
+      "priority": "medium",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-04"],
+      "techniques": ["Переходы состояний"],
+      "preconditions": ["Пользователь авторизован", "Активна подписка Premium", "Оформлена подписка на снижение цены аромата"],
+      "steps": [
+        { "action": "Дождаться окончания срока действия подписки Premium", "expected_result": "Статус аккаунта изменяется на Free" },
+        { "action": "Открыть оформленную подписку на снижение цены аромата", "expected_result": "Подписка недоступна, отслеживание цены не активно" }
+      ]
+    },
+    {
+      "id": "TC-5",
+      "title": "Уведомление. Отображение новой цены и магазина в push-уведомлении",
+      "suite_key": "notification",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-07"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["Пользователь авторизован", "Активна подписка Premium", "Оформлена подписка на снижение цены аромата", "Разрешены push-уведомления"],
+      "steps": [
+        { "action": "Дождаться push-уведомления о снижении цены отслеживаемого аромата", "expected_result": "Приходит push-уведомление о снижении цены аромата" },
+        { "action": "Прочитать текст уведомления", "expected_result": "В уведомлении указаны новая цена и магазин" }
+      ]
+    },
+    {
+      "id": "TC-6",
+      "title": "Отписка. Отображение списка отслеживаемых ароматов в настройках профиля",
+      "suite_key": "unsubscribe",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-09"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["Пользователь авторизован", "Активна подписка Premium", "Оформлены подписки на снижение цены нескольких ароматов"],
+      "steps": [
+        { "action": "Открыть настройки профиля", "expected_result": "В настройках профиля отображается раздел со списком отслеживаемых ароматов" },
+        { "action": "Просмотреть список отслеживаемых ароматов", "expected_result": "В списке отображаются все ароматы с оформленными подписками" }
+      ]
+    },
+    {
+      "id": "TC-7",
+      "title": "Отписка. Удаление аромата из списка свайпом влево",
+      "suite_key": "unsubscribe",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-10"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["Пользователь авторизован", "Активна подписка Premium", "В списке отслеживаемых есть аромат"],
+      "steps": [
+        { "action": "Выполнить свайп влево по аромату в списке отслеживаемых", "expected_result": "Аромат удаляется из списка отслеживаемых" },
+        { "action": "Проверить состояние подписки на удаленный аромат", "expected_result": "Подписка на снижение цены удаленного аромата не активна" }
+      ]
+    },
+    {
+      "id": "TC-8",
+      "title": "Отписка. Удаление последнего аромата из списка свайпом влево",
+      "suite_key": "unsubscribe",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "boundary",
+      "priority": "medium",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-09", "REQ-10"],
+      "techniques": ["Граничные значения"],
+      "preconditions": ["Пользователь авторизован", "Активна подписка Premium", "В списке отслеживаемых один аромат"],
+      "steps": [
+        { "action": "Выполнить свайп влево по единственному аромату в списке отслеживаемых", "expected_result": "Аромат удаляется из списка отслеживаемых" },
+        { "action": "Проверить список отслеживаемых ароматов", "expected_result": "Список отслеживаемых ароматов пуст" }
+      ]
+    },
+    {
+      "id": "TC-9",
+      "title": "Общие проверки. Сквозной сценарий подписки, уведомления и отписки",
+      "suite_key": "general",
+      "purpose": "smoke",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-03", "REQ-04", "REQ-07", "REQ-09", "REQ-10"],
+      "techniques": ["Use case"],
+      "preconditions": ["Пользователь авторизован", "Активна подписка Premium", "Разрешены push-уведомления"],
+      "steps": [
+        { "action": "Оформить подписку на снижение цены аромата", "expected_result": "Подписка оформлена, аромат добавлен в список отслеживаемых" },
+        { "action": "Дождаться push-уведомления о снижении цены аромата", "expected_result": "В уведомлении указаны новая цена и магазин" },
+        { "action": "Открыть список отслеживаемых ароматов в настройках профиля", "expected_result": "Аромат отображается в списке отслеживаемых" },
+        { "action": "Удалить аромат из списка свайпом влево", "expected_result": "Аромат удален из списка, подписка на снижение цены не активна" }
+      ]
+    },
+    {
+      "id": "TC-10",
+      "title": "Уведомление. Уведомление не отправляется, если не определена новая цена аромата",
+      "suite_key": "notification",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "negative",
+      "priority": "medium",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-07"],
+      "techniques": ["Таблица решений", "Предугадывание ошибок"],
+      "preconditions": ["Пользователь авторизован", "Активна подписка Premium", "Оформлена подписка на снижение цены аромата", "Разрешены push-уведомления", "По отслеживаемому аромату новая цена не определена"],
+      "steps": [
+        { "action": "Дождаться события обновления цены отслеживаемого аромата без определенной новой цены", "expected_result": "Push-уведомление о снижении цены не отправляется" },
+        { "action": "Проверить центр уведомлений устройства", "expected_result": "Уведомление по этому аромату отсутствует" }
+      ]
+    },
+    {
+      "id": "TC-11",
+      "title": "Уведомление. Уведомление не отправляется, если не определен магазин с новой ценой",
+      "suite_key": "notification",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "negative",
+      "priority": "medium",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-07"],
+      "techniques": ["Таблица решений", "Предугадывание ошибок"],
+      "preconditions": ["Пользователь авторизован", "Активна подписка Premium", "Оформлена подписка на снижение цены аромата", "Разрешены push-уведомления", "По отслеживаемому аромату не определен магазин с новой ценой"],
+      "steps": [
+        { "action": "Дождаться события снижения цены отслеживаемого аромата без определенного магазина", "expected_result": "Push-уведомление о снижении цены не отправляется" },
+        { "action": "Проверить центр уведомлений устройства", "expected_result": "Уведомление по этому аромату отсутствует" }
+      ]
+    }
+  ],
+  "duplicates": []
+}

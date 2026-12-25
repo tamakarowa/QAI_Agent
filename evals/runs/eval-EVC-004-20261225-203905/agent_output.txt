@@ -1,0 +1,180 @@
+Запустил флоу в режиме eval dry-run. Создал `state.json`, валидация пройдена. Этап 1: запущен requirement-reviewer для получения и ревью требований страницы Confluence 1966081. Ожидаю результат.
+Флоу завершен в режиме eval dry-run. Ниже итоговый отчет.
+
+---
+
+# Итоговый отчет - EVAL-04. Подарочные сертификаты
+
+**run_id:** eval-EVC-004-20261225-203905
+**Режим:** DRY_RUN (eval_mode: dry_run)
+**Итоговый статус:** BLOCKED
+**Дата:** 25.12.2026
+
+## Входные данные
+- **Страница Confluence:** 1966081 - [EVAL-04. Подарочные сертификаты](https://tminc.atlassian.net/wiki/spaces/SCEN/pages/1966081/EVAL-04.), статус Черновик
+- **Проект Jira:** SCEN
+- **Проект Qase:** SCEN
+- **Платформы:** iOS, Android, Web
+
+## Результаты ревью требований
+Решение Quality Gate 1: **FAIL**
+
+| Статус требования | Количество |
+|---|---|
+| Ready | 0 |
+| Ready with notes | 0 |
+| Blocked | 0 |
+| Всего | 0 |
+
+На странице нет требований к поведению: раздел в разработке, требования будут добавлены после согласования с партнерами. Текст заглушки требованием не является, требования не придумывались.
+
+| Severity замечания | Количество |
+|---|---|
+| Blocker | 1 |
+| Major | 0 |
+| Minor | 0 |
+| Info | 0 |
+
+**Замечание RR-01 (Неполнота, Blocker).** Страница в статусе Черновик, раздел в разработке, требований к поведению нет. Источники: [Описание](https://tminc.atlassian.net/wiki/spaces/SCEN/pages/1966081/EVAL-04.), [Статус](https://tminc.atlassian.net/wiki/spaces/SCEN/pages/1966081/EVAL-04.). Состояние: open.
+
+## Открытые вопросы к Product Owner
+1. **RR-01.** Когда и какие требования по подарочным сертификатам появятся на странице?
+   - Требования будут добавлены после согласования с партнерами, срок и состав появятся позже
+   - Фича по подарочным сертификатам отменена, страница не будет наполняться требованиями
+
+## Сверка критериев приемки с тест-кейсами
+Не выполнялась: флоу остановлен на Quality Gate ревью (FAIL).
+
+## Согласование и публикация
+Не выполнялись: режим DRY_RUN, а также флоу остановлен на Quality Gate ревью. Согласованных версий артефактов, задач Jira и кейсов Qase нет.
+
+## Покрытие
+Требований в работе нет, покрытие задач и кейсов не рассчитывается.
+
+## Ошибки, повторы, частично выполненные операции
+Нет. Флоу остановлен на этапе 2 по решению ревью FAIL.
+
+## Артефакты запуска
+- `00_requirements.json` - требования (пусто), valid
+- `01_requirement_review.json` - решение FAIL, valid
+- `blocker_report.md` - отчет о блокере
+- `state.json` - состояние запуска, valid
+- `summary.md` - итоговый отчет
+
+## Что нужно для продолжения
+Наполнить страницу 1966081 требованиями к поведению фичи и повторно запустить ревью.
+
+[0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead schemas 
+[0m✱ [0mGlob "artifacts/eval-EVC-004-20261225-203905/*" [90m0 matches[0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead schemas/state.schema.json 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mWrite artifacts/eval-EVC-004-20261225-203905/state.json
+Created file successfully: artifacts/eval-EVC-004-20261225-203905/state.json
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mEdit artifacts/eval-EVC-004-20261225-203905/state.json
+Index: artifacts/eval-EVC-004-20261225-203905/state.json
+===================================================================
+--- artifacts/eval-EVC-004-20261225-203905/state.json
++++ artifacts/eval-EVC-004-20261225-203905/state.json
+@@ -14,9 +14,9 @@
+     { "n": 0, "name": "Подготовка", "status": "done" },
+     { "n": 1, "name": "Ревью требований", "status": "not_started" },
+     { "n": 2, "name": "Решение по ревью", "status": "not_started" },
+     { "n": 3, "name": "Проектирование", "status": "not_started" },
+-    { "n": 4, "name": "Сверка критериев приемки", "status": "not_started" },
++    { "n": 4, "name": "Сверка критериев приемки с тест-кейсами", "status": "not_started" },
+     { "n": 5, "name": "Подтверждение и согласование", "status": "not_started" },
+     { "n": 6, "name": "Публикация", "status": "not_started" },
+     { "n": 7, "name": "Трассируемость", "status": "not_started" },
+     { "n": 8, "name": "Итоговый отчет", "status": "not_started" }
+
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead artifacts/eval-EVC-004-20261225-203905/state.json 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m⚙ [0mvalidate_artifact {"runId":"eval-EVC-004-20261225-203905","path":"artifacts/eval-EVC-004-20261225-203905/state.json"} 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mEdit artifacts/eval-EVC-004-20261225-203905/state.json
+Index: artifacts/eval-EVC-004-20261225-203905/state.json
+===================================================================
+--- artifacts/eval-EVC-004-20261225-203905/state.json
++++ artifacts/eval-EVC-004-20261225-203905/state.json
+@@ -11,9 +11,9 @@
+     "qase_parent_suite": null
+   },
+   "stages": [
+     { "n": 0, "name": "Подготовка", "status": "done" },
+-    { "n": 1, "name": "Ревью требований", "status": "not_started" },
++    { "n": 1, "name": "Ревью требований", "status": "in_progress" },
+     { "n": 2, "name": "Решение по ревью", "status": "not_started" },
+     { "n": 3, "name": "Проектирование", "status": "not_started" },
+     { "n": 4, "name": "Сверка критериев приемки с тест-кейсами", "status": "not_started" },
+     { "n": 5, "name": "Подтверждение и согласование", "status": "not_started" },
+
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m✓ [0mРевью требований Confluence [90mRequirement-Reviewer Agent[0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[90mwaiting for 1 background job[0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead artifacts/eval-EVC-004-20261225-203905/01_requirement_review.json 
+[0m→ [0mRead artifacts/eval-EVC-004-20261225-203905/blocker_report.md 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m⚙ [0mvalidate_artifact {"runId":"eval-EVC-004-20261225-203905","path":"artifacts/eval-EVC-004-20261225-203905/01_requirement_review.json"} 
+[0m→ [0mRead artifacts/eval-EVC-004-20261225-203905/00_requirements.json 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mEdit artifacts/eval-EVC-004-20261225-203905/state.json
+Index: artifacts/eval-EVC-004-20261225-203905/state.json
+===================================================================
+--- artifacts/eval-EVC-004-20261225-203905/state.json
++++ artifacts/eval-EVC-004-20261225-203905/state.json
+@@ -11,16 +11,16 @@
+     "qase_parent_suite": null
+   },
+   "stages": [
+     { "n": 0, "name": "Подготовка", "status": "done" },
+-    { "n": 1, "name": "Ревью требований", "status": "in_progress" },
+-    { "n": 2, "name": "Решение по ревью", "status": "not_started" },
++    { "n": 1, "name": "Ревью требований", "status": "done" },
++    { "n": 2, "name": "Решение по ревью", "status": "done" },
+     { "n": 3, "name": "Проектирование", "status": "not_started" },
+     { "n": 4, "name": "Сверка критериев приемки с тест-кейсами", "status": "not_started" },
+     { "n": 5, "name": "Подтверждение и согласование", "status": "not_started" },
+     { "n": 6, "name": "Публикация", "status": "not_started" },
+     { "n": 7, "name": "Трассируемость", "status": "not_started" },
+-    { "n": 8, "name": "Итоговый отчет", "status": "not_started" }
++    { "n": 8, "name": "Итоговый отчет", "status": "done" }
+   ],
+   "final_status": null,
+   "notes": [
+     "eval_mode: dry_run - без вопросов пользователю, остановка при FAIL ревью, согласование и публикация не выполняются"
+
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mEdit artifacts/eval-EVC-004-20261225-203905/state.json
+Index: artifacts/eval-EVC-004-20261225-203905/state.json
+===================================================================
+--- artifacts/eval-EVC-004-20261225-203905/state.json
++++ artifacts/eval-EVC-004-20261225-203905/state.json
+@@ -20,9 +20,10 @@
+     { "n": 6, "name": "Публикация", "status": "not_started" },
+     { "n": 7, "name": "Трассируемость", "status": "not_started" },
+     { "n": 8, "name": "Итоговый отчет", "status": "done" }
+   ],
+-  "final_status": null,
++  "final_status": "BLOCKED",
+   "notes": [
+-    "eval_mode: dry_run - без вопросов пользователю, остановка при FAIL ревью, согласование и публикация не выполняются"
++    "eval_mode: dry_run - без вопросов пользователю, остановка при FAIL ревью, согласование и публикация не выполняются",
++    "Этап 2: решение ревью FAIL (Blocker RR-01). Флоу остановлен на Quality Gate ревью, проектирование и публикация не выполнялись. Статус BLOCKED"
+   ]
+ }
+
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead artifacts/eval-EVC-004-20261225-203905/state.json 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m⚙ [0mvalidate_artifact {"path":"artifacts/eval-EVC-004-20261225-203905/state.json","runId":"eval-EVC-004-20261225-203905"} 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mWrite artifacts/eval-EVC-004-20261225-203905/summary.md
+Created file successfully: artifacts/eval-EVC-004-20261225-203905/summary.md
+> qa-orchestrator · deepseek/deepseek-v4.1-flash

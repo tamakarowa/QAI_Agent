@@ -1,0 +1,16 @@
+{
+  "run_id": "eval-EVC-003-20261225-203614",
+  "usage_start_usd": 3.840880799,
+  "spent_usd": 0.0492,
+  "limit_usd": 2,
+  "active_ms": 140397,
+  "limit_ms": 1800000,
+  "tool_calls": 46,
+  "limit_calls": 300,
+  "paused": false,
+  "pause_reason": null,
+  "last_tick": 1798220318157,
+  "usage_checked_at": 1798220318157,
+  "extensions": 0,
+  "exceeded": null
+}

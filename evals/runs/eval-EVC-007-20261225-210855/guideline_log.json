@@ -1,0 +1,39 @@
+{
+  "run_id": "eval-EVC-007-20261225-210855",
+  "documents": [
+    {
+      "url": "https://developer.apple.com/app-store/review/guidelines/",
+      "ok": true,
+      "title": "App Review Guidelines - Apple Developer",
+      "keywords": [
+        "subscription",
+        "auto-renew",
+        "restore purchases",
+        "price",
+        "trial",
+        "terms of use",
+        "privacy policy"
+      ],
+      "matched": 34,
+      "sha256": "d14a0131b7543c2139d36868b24f82d8195e063d2a571eb7845d36f886210e95",
+      "at": "2026-12-25T18:09:21.734Z"
+    },
+    {
+      "url": "https://support.google.com/googleplay/android-developer/answer/9900533",
+      "ok": true,
+      "title": "Subscriptions - Play Console Help",
+      "keywords": [
+        "subscription",
+        "cancel",
+        "price",
+        "trial",
+        "billing",
+        "free trial",
+        "auto-renew"
+      ],
+      "matched": 36,
+      "sha256": "0fef5da2effc8f5b370a531948f83de71e63cda3231c98235c0e24a092e33edf",
+      "at": "2026-12-25T18:09:22.000Z"
+    }
+  ]
+}

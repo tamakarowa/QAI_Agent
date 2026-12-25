@@ -1,0 +1,21 @@
+{
+  "run_id": "eval-EVC-008-20261225-211207",
+  "rows": [
+    { "req_id": "REQ-01", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась, ключи Jira и ID Qase не создаются" },
+    { "req_id": "REQ-02", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась, ключи Jira и ID Qase не создаются" },
+    { "req_id": "REQ-03", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась, ключи Jira и ID Qase не создаются" },
+    { "req_id": "REQ-04", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась, ключи Jira и ID Qase не создаются" },
+    { "req_id": "REQ-05", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась, ключи Jira и ID Qase не создаются" },
+    { "req_id": "REQ-06", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "требование Blocked (RR-03): в работу не берется, задача и кейсы не создаются" },
+    { "req_id": "REQ-07", "status": "Ready with notes", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась, ключи Jira и ID Qase не создаются" },
+    { "req_id": "REQ-08", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "требование Blocked (RR-01): в работу не берется, задача и кейсы не создаются" },
+    { "req_id": "REQ-09", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась, ключи Jira и ID Qase не создаются" },
+    { "req_id": "REQ-10", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась, ключи Jira и ID Qase не создаются" },
+    { "req_id": "REQ-11", "status": "Ready with notes", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась, ключи Jira и ID Qase не создаются" },
+    { "req_id": "REQ-12", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась, ключи Jira и ID Qase не создаются" },
+    { "req_id": "REQ-13", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась, ключи Jira и ID Qase не создаются" },
+    { "req_id": "REQ-14", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "требование Blocked (RR-02): в работу не берется, задача и кейсы не создаются" },
+    { "req_id": "REQ-15", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась, ключи Jira и ID Qase не создаются" },
+    { "req_id": "REQ-16", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "dry_run: публикация не выполнялась, ключи Jira и ID Qase не создаются" }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "run_id": "eval-EVC-003-20261225-202735",
+  "project_code": "SCEN",
+  "suites": [
+    { "key": "price_alert", "title": "Уведомление о снижении цены", "parent_key": null },
+    { "key": "price_alert_subscription", "title": "Подписка", "parent_key": "price_alert" },
+    { "key": "price_alert_notification", "title": "Уведомление", "parent_key": "price_alert" },
+    { "key": "price_alert_tracked", "title": "Отслеживаемые ароматы", "parent_key": "price_alert" }
+  ],
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Подписка. Кнопка \"Следить за ценой\" на экране \"Лучшая цена\"",
+      "suite_key": "price_alert_subscription",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-02"],
+      "techniques": ["Use case"],
+      "preconditions": ["пользователь авторизован", "экран \"Лучшая цена\" доступен в приложении"],
+      "steps": [
+        { "action": "Открыть экран \"Лучшая цена\"", "expected_result": "На экране отображается кнопка \"Следить за ценой\"" }
+      ]
+    },
+    {
+      "id": "TC-02",
+      "title": "Подписка. Оформление подписки пользователем с активной Premium",
+      "suite_key": "price_alert_subscription",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-04"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["у пользователя активна подписка Premium", "открыт экран \"Лучшая цена\""],
+      "steps": [
+        { "action": "Нажать кнопку \"Следить за ценой\"", "expected_result": "Подписка на снижение цены оформляется для аромата" }
+      ]
+    },
+    {
+      "id": "TC-03",
+      "title": "Подписка. Подписка недоступна пользователю на Free",
+      "suite_key": "price_alert_subscription",
+      "purpose": "functional",
+      "regression": true,
+      "behavior": "negative",
+      "priority": "high",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-04"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["у пользователя нет подписки Premium", "открыт экран \"Лучшая цена\""],
+      "steps": [
+        { "action": "Нажать кнопку \"Следить за ценой\"", "expected_result": "Подписка на снижение цены не оформляется" }
+      ]
+    },
+    {
+      "id": "TC-04",
+      "title": "Подписка. Подписка недоступна пользователю с истекшей Premium",
+      "suite_key": "price_alert_subscription",
+      "purpose": "functional",
+      "regression": true,
+      "behavior": "boundary",
+      "priority": "medium",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-04"],
+      "techniques": ["Переходы состояний"],
+      "preconditions": ["срок подписки Premium у пользователя истек", "открыт экран \"Лучшая цена\""],
+      "steps": [
+        { "action": "Нажать кнопку \"Следить за ценой\"", "expected_result": "Подписка на снижение цены не оформляется" }
+      ]
+    },
+    {
+      "id": "TC-05",
+      "title": "Уведомление. Новая цена и магазин в тексте push",
+      "suite_key": "price_alert_notification",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-07"],
+      "techniques": ["Use case"],
+      "preconditions": ["пользователь авторизован с активной Premium", "пользователю пришло push-уведомление о снижении цены аромата"],
+      "steps": [
+        { "action": "Посмотреть текст пришедшего push-уведомления", "expected_result": "В уведомлении указаны новая цена аромата и название магазина" }
+      ]
+    },
+    {
+      "id": "TC-06",
+      "title": "Отслеживаемые ароматы. Список в настройках профиля",
+      "suite_key": "price_alert_tracked",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-09"],
+      "techniques": ["Use case"],
+      "preconditions": ["пользователь авторизован"],
+      "steps": [
+        { "action": "Открыть настройки профиля", "expected_result": "В настройках профиля отображается список отслеживаемых ароматов" }
+      ]
+    },
+    {
+      "id": "TC-07",
+      "title": "Отслеживаемые ароматы. Удаление аромата свайпом влево",
+      "suite_key": "price_alert_tracked",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-10"],
+      "techniques": ["Use case"],
+      "preconditions": ["в списке отслеживаемых ароматов в настройках профиля есть хотя бы один аромат"],
+      "steps": [
+        { "action": "Выполнить свайп влево по строке аромата в списке отслеживаемых ароматов", "expected_result": "Аромат удаляется из списка отслеживаемых ароматов" }
+      ]
+    },
+    {
+      "id": "TC-08",
+      "title": "Уведомление. Новая цена и магазин относятся к одному предложению",
+      "suite_key": "price_alert_notification",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-07"],
+      "techniques": ["Use case"],
+      "preconditions": ["пользователь авторизован с активной Premium", "у аромата несколько предложений магазинов с разными ценами", "пользователю пришло push-уведомление о снижении цены аромата"],
+      "steps": [
+        { "action": "Сравнить новую цену и название магазина из push-уведомления с предложениями аромата на экране \"Лучшая цена\"", "expected_result": "Новая цена и название магазина из уведомления совпадают с одним и тем же предложением на экране \"Лучшая цена\", а не относятся к разным предложениям" }
+      ]
+    },
+    {
+      "id": "TC-09",
+      "title": "Отслеживаемые ароматы. Свайп влево удаляет только выбранный аромат",
+      "suite_key": "price_alert_tracked",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-10"],
+      "techniques": ["Use case"],
+      "preconditions": ["в списке отслеживаемых ароматов в настройках профиля есть минимум три аромата"],
+      "steps": [
+        { "action": "Выполнить свайп влево по строке одного аромата в списке отслеживаемых ароматов", "expected_result": "Из списка удаляется только аромат, по строке которого выполнен свайп, остальные ароматы остаются в списке" }
+      ]
+    }
+  ],
+  "duplicates": []
+}

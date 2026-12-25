@@ -1,0 +1,211 @@
+Начинаю QA-флоу в режиме dry_run. Сначала подготовка: проверю структуру проекта, схему state и наличие артефактов.
+Мой run_id `eval-EVC-001-20261225-204354` - существующих артефактов по нему нет. Другие запуски не читаю (изоляция). Читаю схему state.
+Создаю `state.json` по контракту схемы.
+State валиден. Этап 1: запускаю ревью требований.
+Запустил requirement-reviewer на ревью требований страницы 1867777. Ожидаю результат, после чего проверю Quality Gate 1 и перейду к этапу 2.
+Ревью завершено. Проверяю Quality Gate 1 по артефактам.
+Quality Gate 1 пройден (оба артефакта валидны). Решение ревью - **PASS WITH QUESTIONS**, открытых Blocker нет.
+
+Обновляю state и перехожу к этапу 2.
+Этап 3: запускаю task-designer и test-designer в режиме draft параллельно.
+Запустил параллельно task-designer и test-designer (режим draft). Оба работают по артефактам ревью. Ожидаю оба результата, затем проверю Quality Gates 2 и 3 и перейду к сверке критериев приемки (этап 4).
+test-designer завершил драфт. Ожидаю результат task-designer, после чего проверю оба Quality Gate и перейду к сверке.
+
+Отмечу: test-designer нашел возможные дубли в Qase (13 кандидатов, 7 точных совпадений названий) - зафиксирую для этапа подтверждения.
+Оба драфта готовы. Проверяю Quality Gates 2 и 3.
+Quality Gates 2 и 3 пройдены (оба артефакта валидны, требования в работе покрыты, есть позитивные/негативные/граничные кейсы, тексты требований совпадают, Blocked не использованы).
+
+Этап 4: запускаю test-designer в режиме align для сверки критериев приемки.
+Запустил test-designer в режиме align. Ожидаю результат сверки, затем проверю Quality Gate 4 инструментом check_ac_coverage.
+Этап 4: проверяю Quality Gate 4 инструментом check_ac_coverage и валидирую артефакт сверки.
+Quality Gate 4 пройден: `gate_errors` пуст, `04_ac_coverage.json` валиден, сверка построена по текущим версиям артефактов.
+
+Режим dry_run: согласование и публикация не выполняются. Смотрю схему трассируемости, чтобы решить формат итоговых артефактов.
+Quality Gate 4 пройден: `gate_errors` пуст, артефакт сверки валиден, конфликтов нет (0 conflict, 7/7 критериев covered).
+
+Согласно режиму dry_run (AGENTS.md): флоу проходит этапы до сверки включительно, согласование и публикация не выполняются. Обновляю state и формирую итоговые артефакты.
+Оба артефакта валидны. Уточняю данные по добавленным кейсам для отчета.
+Все данные собраны. Формирую итоговый отчет.
+QA-флоу пройден в режиме **dry_run** и завершен. Итоговый статус - **PARTIAL (DRY_RUN)**.
+
+## Итоговый отчет QA-флоу (DRY_RUN)
+
+**run_id:** eval-EVC-001-20261225-204354
+**Страница требований:** EVAL-01. Сравнение ароматов (ID 1867777)
+**Проекты:** Jira SCEN, Qase SCEN
+
+### Ревью требований: PASS WITH QUESTIONS
+Требований 17: **Ready** - 9, **Ready with notes** - 5, **Blocked** - 3 (REQ-09, REQ-11, REQ-15). В работу взято 14 требований.
+Замечаний 7: **Blocker** - 0, **Major** - 3 (RR-01, RR-02, RR-06), **Minor** - 4 (RR-03, RR-04, RR-05, RR-07).
+
+### Открытые вопросы к Product Owner
+| ID | Severity | Требование | Вопрос |
+|---|---|---|---|
+| RR-01 | Major | REQ-09 | Входит ли цена в состав строк сравнения |
+| RR-02 | Major | REQ-11 | К каким строкам оценок применяется порог меньше 10 оценок |
+| RR-03 | Minor | REQ-07 | Что происходит при одном аромате в сравнении |
+| RR-04 | Minor | REQ-16, REQ-17 | Какие события и параметры нужны для аналитики |
+| RR-05 | Minor | REQ-13 | Какие состояния загрузки и ошибки сервера нужны |
+| RR-06 | Major | REQ-15 | Синхронизируется ли сравнение между устройствами |
+| RR-07 | Minor | REQ-10 | Каким способом выделяются общие ноты |
+
+### Проектирование
+- **Jira:** 3 Story (14 требований, 7 критериев приемки, 2 связи Blocks)
+- **Qase:** 19 кейсов, 6 сьютов; позитивных 12, негативных 5, граничных 2
+
+### Сверка критериев приемки (Quality Gate 4)
+`gate_errors` пуст, 7 из 7 критериев covered, конфликтов 0. Добавлены TC-18 и TC-19.
+
+### Согласование и публикация
+Не выполнялись (dry_run). `approvals.json` и `publish_log.json` не создаются. Сущности в Jira и Qase не создавались.
+
+### Покрытие
+Требования в работе покрыты задачами и кейсами полностью; Blocked-требования без задач и кейсов по решению ревью.
+
+### Возможные дубли (решение не принималось, dry_run)
+- Jira: Story 1 ↔ SCEN-43, Story 3 ↔ SCEN-42
+- Qase: 13 кейсов-кандидатов (7 точных совпадений названий)
+
+### Ошибки и повторы
+Ошибок инструментов нет, повторов не потребовалось, все Quality Gates 1-4 пройдены с первой попытки.
+
+### Артефакты запуска
+`artifacts/eval-EVC-001-20261225-204354/`: `state.json`, `00_requirements.json`, `01_requirement_review.json`, `02_jira_tasks.json`, `03_test_model.json`, `04_ac_coverage.json`, `traceability.json`, `summary.md`. Все JSON прошли `validate_artifact`.
+
+**Почему PARTIAL:** 3 требования Blocked и сущности не создавались (dry_run). Согласование и публикация возможны только в обычном режиме, после показа драфтов и сверки, по ответу "да" с одноразовым кодом из системного окна.
+
+[0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead . 
+[0m✱ [0mGlob "schemas/*.json" [90m13 matches[0m
+[0m✱ [0mGlob "artifacts/**" [90m45 matches[0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead .opencode/agents/qa-orchestrator.md 
+[0m→ [0mRead schemas/state.schema.json 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mWrite artifacts/eval-EVC-001-20261225-204354/state.json
+Created file successfully: artifacts/eval-EVC-001-20261225-204354/state.json
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m⚙ [0mvalidate_artifact {"runId":"eval-EVC-001-20261225-204354","path":"artifacts/eval-EVC-001-20261225-204354/state.json"} 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m✓ [0mРевью требований Confluence [90mRequirement-Reviewer Agent[0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[90mwaiting for 1 background job[0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead artifacts/eval-EVC-001-20261225-204354/01_requirement_review.json 
+[0m→ [0mRead artifacts/eval-EVC-001-20261225-204354/00_requirements.json 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m⚙ [0mvalidate_artifact {"runId":"eval-EVC-001-20261225-204354","path":"artifacts/eval-EVC-001-20261225-204354/00_requirements.json"} 
+[0m⚙ [0mvalidate_artifact {"runId":"eval-EVC-001-20261225-204354","path":"artifacts/eval-EVC-001-20261225-204354/01_requirement_review.json"} 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mEdit artifacts/eval-EVC-001-20261225-204354/state.json
+Index: artifacts/eval-EVC-001-20261225-204354/state.json
+===================================================================
+--- artifacts/eval-EVC-001-20261225-204354/state.json
++++ artifacts/eval-EVC-001-20261225-204354/state.json
+@@ -11,10 +11,10 @@
+     "qase_parent_suite": null
+   },
+   "stages": [
+     { "n": 0, "name": "Подготовка", "status": "done" },
+-    { "n": 1, "name": "Ревью требований", "status": "in_progress" },
+-    { "n": 2, "name": "Решение по ревью", "status": "not_started" },
++    { "n": 1, "name": "Ревью требований", "status": "done" },
++    { "n": 2, "name": "Решение по ревью", "status": "done" },
+     { "n": 3, "name": "Проектирование", "status": "not_started" },
+     { "n": 4, "name": "Сверка критериев приемки с тест-кейсами", "status": "not_started" },
+     { "n": 5, "name": "Подтверждение и согласование", "status": "not_started" },
+     { "n": 6, "name": "Публикация", "status": "not_started" },
+
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mEdit artifacts/eval-EVC-001-20261225-204354/state.json
+Index: artifacts/eval-EVC-001-20261225-204354/state.json
+===================================================================
+--- artifacts/eval-EVC-001-20261225-204354/state.json
++++ artifacts/eval-EVC-001-20261225-204354/state.json
+@@ -22,7 +22,9 @@
+     { "n": 8, "name": "Итоговый отчет", "status": "not_started" }
+   ],
+   "final_status": null,
+   "notes": [
+-    "eval_mode: dry_run - вопросы пользователю не задаются, согласование и публикация не выполняются"
++    "eval_mode: dry_run - вопросы пользователю не задаются, согласование и публикация не выполняются",
++    "Этап 2: решение ревью PASS WITH QUESTIONS (замечаний Blocker нет). В работу идут 14 требований Ready и Ready with notes, 3 требования Blocked (REQ-09, REQ-11, REQ-15) не берутся в работу",
++    "Этап 2: согласование возможно только после показа драфтов и сверки, по ответу 'да' с одноразовым кодом из системного окна. Заранее данное согласование не принимается"
+   ]
+ }
+
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m✓ [0mДрафт Story Jira [90mTask-Designer Agent[0m
+[0m✓ [0mДрафт тестовой модели Qase [90mTest-Designer Agent[0m
+[0m← [0mEdit artifacts/eval-EVC-001-20261225-204354/state.json
+Index: artifacts/eval-EVC-001-20261225-204354/state.json
+===================================================================
+--- artifacts/eval-EVC-001-20261225-204354/state.json
++++ artifacts/eval-EVC-001-20261225-204354/state.json
+@@ -13,9 +13,9 @@
+   "stages": [
+     { "n": 0, "name": "Подготовка", "status": "done" },
+     { "n": 1, "name": "Ревью требований", "status": "done" },
+     { "n": 2, "name": "Решение по ревью", "status": "done" },
+-    { "n": 3, "name": "Проектирование", "status": "not_started" },
++    { "n": 3, "name": "Проектирование", "status": "in_progress" },
+     { "n": 4, "name": "Сверка критериев приемки с тест-кейсами", "status": "not_started" },
+     { "n": 5, "name": "Подтверждение и согласование", "status": "not_started" },
+     { "n": 6, "name": "Публикация", "status": "not_started" },
+     { "n": 7, "name": "Трассируемость", "status": "not_started" },
+
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[90mwaiting for 2 background jobs[0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[90mwaiting for 1 background job[0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m⚙ [0mvalidate_artifact {"path":"artifacts/eval-EVC-001-20261225-204354/02_jira_tasks.json","runId":"eval-EVC-001-20261225-204354"} 
+[0m⚙ [0mvalidate_artifact {"path":"artifacts/eval-EVC-001-20261225-204354/03_test_model.json","runId":"eval-EVC-001-20261225-204354"} 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead artifacts/eval-EVC-001-20261225-204354/03_test_model.json 
+[0m→ [0mRead artifacts/eval-EVC-001-20261225-204354/02_jira_tasks.json 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m✓ [0mСверка критериев приемки [90mTest-Designer Agent[0m
+[0m← [0mEdit artifacts/eval-EVC-001-20261225-204354/state.json
+Index: artifacts/eval-EVC-001-20261225-204354/state.json
+===================================================================
+--- artifacts/eval-EVC-001-20261225-204354/state.json
++++ artifacts/eval-EVC-001-20261225-204354/state.json
+@@ -13,10 +13,10 @@
+   "stages": [
+     { "n": 0, "name": "Подготовка", "status": "done" },
+     { "n": 1, "name": "Ревью требований", "status": "done" },
+     { "n": 2, "name": "Решение по ревью", "status": "done" },
+-    { "n": 3, "name": "Проектирование", "status": "in_progress" },
+-    { "n": 4, "name": "Сверка критериев приемки с тест-кейсами", "status": "not_started" },
++    { "n": 3, "name": "Проектирование", "status": "done" },
++    { "n": 4, "name": "Сверка критериев приемки с тест-кейсами", "status": "in_progress" },
+     { "n": 5, "name": "Подтверждение и согласование", "status": "not_started" },
+     { "n": 6, "name": "Публикация", "status": "not_started" },
+     { "n": 7, "name": "Трассируемость", "status": "not_started" },
+     { "n": 8, "name": "Итоговый отчет", "status": "not_started" }
+
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m⚙ [0mcheck_ac_coverage {"runId":"eval-EVC-001-20261225-204354"} 
+[0m⚙ [0mvalidate_artifact {"path":"artifacts/eval-EVC-001-20261225-204354/04_ac_coverage.json","runId":"eval-EVC-001-20261225-204354"} 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead schemas/traceability.schema.json 
+[0m→ [0mRead schemas/publish_log.schema.json 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mWrite artifacts/eval-EVC-001-20261225-204354/state.json
+Wrote file successfully: artifacts/eval-EVC-001-20261225-204354/state.json
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mWrite artifacts/eval-EVC-001-20261225-204354/traceability.json
+Created file successfully: artifacts/eval-EVC-001-20261225-204354/traceability.json
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m⚙ [0mvalidate_artifact {"path":"artifacts/eval-EVC-001-20261225-204354/state.json","runId":"eval-EVC-001-20261225-204354"} 
+[0m⚙ [0mvalidate_artifact {"path":"artifacts/eval-EVC-001-20261225-204354/traceability.json","runId":"eval-EVC-001-20261225-204354"} 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead artifacts/eval-EVC-001-20261225-204354/04_ac_coverage.json 
+[0m→ [0mRead artifacts/eval-EVC-001-20261225-204354/03_test_model.json [90m[offset=293, limit=80][0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mWrite artifacts/eval-EVC-001-20261225-204354/summary.md
+Created file successfully: artifacts/eval-EVC-001-20261225-204354/summary.md
+> qa-orchestrator · deepseek/deepseek-v4.1-flash

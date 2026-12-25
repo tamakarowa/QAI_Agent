@@ -1,0 +1,16 @@
+{
+  "run_id": "20261225-1000-1867777",
+  "usage_start_usd": 2.904083018,
+  "spent_usd": 0.0859,
+  "limit_usd": 2,
+  "active_ms": 402116,
+  "limit_ms": 1800000,
+  "tool_calls": 82,
+  "limit_calls": 300,
+  "paused": false,
+  "pause_reason": null,
+  "last_tick": 1798216355633,
+  "usage_checked_at": 1798216355633,
+  "extensions": 0,
+  "exceeded": null
+}

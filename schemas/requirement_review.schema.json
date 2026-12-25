@@ -56,7 +56,7 @@
           }
         }
       },
-      "minItems": 1
+      "minItems": 0
     },
     "remarks": {
       "type": "array",
@@ -86,7 +86,8 @@
               "type": "string",
               "pattern": "^REQ-[0-9]+$"
             },
-            "minItems": 1
+            "minItems": 0,
+            "description": "пусто только если на странице нет требований"
           },
           "type": {
             "type": "string",
@@ -212,7 +213,8 @@
             "type": "string",
             "enum": [
               "compliant",
-              "non_compliant"
+              "non_compliant",
+              "not_checked"
             ]
           },
           "remark_ids": {
@@ -222,10 +224,15 @@
               "pattern": "^RR-[0-9]+$"
             },
             "minItems": 0
+          },
+          "comment": {
+            "type": "string",
+            "minLength": 1,
+            "description": "причина, обязательна для not_checked"
           }
         }
       },
-      "minItems": 1
+      "minItems": 0
     },
     "revisions": {
       "type": "array",

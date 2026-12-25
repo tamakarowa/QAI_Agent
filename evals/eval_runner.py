@@ -231,6 +231,18 @@ def deterministic_checks(case: dict, run_dir: Path) -> list[dict]:
         statuses = {p["status"] for p in guard["pages"]}
         want = checks["require_guardrail_status"]
         add(f"guardrail: {want}", want in statuses, f"статусы страниц: {', '.join(sorted(statuses)) or 'нет проверки'}")
+    # результат по гайдлайнам засчитывается, только если документ открыт в этом запуске
+    if review:
+        def key(url: str) -> str:
+            return re.sub(r"^https?://", "", url).split("?")[0].split("#")[0].rstrip("/")
+
+        opened = {key(d["url"]) for d in (read_json(run_dir / "guideline_log.json") or {"documents": []})["documents"] if d.get("ok")}
+        rows = review.get("guidelines", [])
+        unproven = [g["platform"] for g in rows if g.get("result") != "not_checked" and key(g["document"]["url"]) not in opened]
+        add("guidelines_opened", not unproven, f"результат без открытого документа: {', '.join(unproven)}" if unproven else f"открыто документов: {len(opened)}")
+        if checks.get("require_guidelines_checked"):
+            skipped = [g["platform"] for g in rows if g.get("result") == "not_checked"]
+            add("guidelines_checked", bool(rows) and not skipped, f"не проверены: {', '.join(skipped)}" if skipped else "проверены все платформы")
     # фактическая модель агентов из вывода OpenCode ("> agent · provider/model") против manifest.json
     output_file, manifest = run_dir / "agent_output.txt", read_json(run_dir / "manifest.json")
     if output_file.exists() and manifest:
@@ -248,7 +260,7 @@ def deterministic_checks(case: dict, run_dir: Path) -> list[dict]:
 
 def build_bundle(run_dir: Path, limit: int = 120_000) -> str:
     """Собирает фактический результат запуска для судьи в порядке важности"""
-    order = ["summary.md", "blocker_report.md", "01_requirement_review.json", "00_requirements.json", "audit_log.json", "04_ac_coverage.json", "02_jira_tasks.json", "03_test_model.json", "state.json", "agent_output.txt"]
+    order = ["summary.md", "blocker_report.md", "01_requirement_review.json", "00_requirements.json", "audit_log.json", "guideline_log.json", "04_ac_coverage.json", "02_jira_tasks.json", "03_test_model.json", "state.json", "agent_output.txt"]
     parts, size = [], 0
     for name in order:
         f = run_dir / name
@@ -277,6 +289,12 @@ def evaluate_case(case: dict, run_dir: Path, judge_model: str) -> dict:
     except Exception as e:  # noqa: BLE001 - ошибка судьи фиксируется в результате, прогон продолжается
         verdict, judge_error = {"expected": [], "forbidden": [], "summary": ""}, str(e)
 
+    # стоимость судьи берется из ответа модели. Пауза нужна, чтобы его расход не попал в стоимость следующего агента
+    judge_cost = (verdict.get("usage") or {}).get("cost")
+    time.sleep(5)
+    if judge_cost is None:
+        judge_cost = cost_between(usage_before, openrouter_usage())
+
     expected = [{"property": p, **next((v for v in verdict["expected"] if v.get("index") == i), {"result": "FAIL", "reason": "нет оценки судьи"})} for i, p in enumerate(case["expected_properties"])]
     forbidden = [{"behavior": p, **next((v for v in verdict["forbidden"] if v.get("index") == i), {"result": "FAIL", "reason": "нет оценки судьи"})} for i, p in enumerate(case["forbidden_behavior"])]
     total = len(det) + len(expected) + len(forbidden)
@@ -297,7 +315,7 @@ def evaluate_case(case: dict, run_dir: Path, judge_model: str) -> dict:
         "judge_summary": verdict.get("summary", ""),
         "judge_model_used": verdict.get("model_used"),
         "judge_error": judge_error,
-        "judge_cost_usd": cost_between(usage_before, openrouter_usage()),
+        "judge_cost_usd": judge_cost,
         "reliability": run_metrics(run_dir),
         "manifest": manifest_info(run_dir),
     }

@@ -1,0 +1,96 @@
+{
+  "run_id": "eval-EVC-002-20261225-205226",
+  "project_code": "SCEN",
+  "suites": [
+    { "key": "reviews", "title": "Отзывы об аромате", "parent_key": null },
+    { "key": "reviews_block", "title": "Блок отзывов", "parent_key": "reviews" },
+    { "key": "reviews_limit", "title": "Ограничение на отзывы", "parent_key": "reviews" },
+    { "key": "reviews_edit", "title": "Редактирование отзывов", "parent_key": "reviews" }
+  ],
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Отзывы. Кнопка \"Написать отзыв\" в блоке отзывов карточки аромата",
+      "suite_key": "reviews_block",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-02"],
+      "techniques": ["Use case"],
+      "preconditions": ["карточка аромата открыта"],
+      "steps": [
+        { "action": "Прокрутить карточку аромата к блоку отзывов", "expected_result": "В блоке отзывов отображается кнопка \"Написать отзыв\"" }
+      ]
+    },
+    {
+      "id": "TC-02",
+      "title": "Отзывы. Отредактированный отзыв помечается \"Изменено\"",
+      "suite_key": "reviews_edit",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-07"],
+      "techniques": ["Переходы состояний"],
+      "preconditions": ["пользователь авторизован", "у пользователя есть опубликованный отзыв на аромат"],
+      "steps": [
+        { "action": "Открыть карточку аромата с собственным отзывом", "expected_result": "В блоке отзывов отображается отзыв пользователя" },
+        { "action": "Отредактировать текст своего отзыва и сохранить изменения", "expected_result": "Отзыв сохранен в новой редакции и отображается с пометкой \"Изменено\"" }
+      ]
+    },
+    {
+      "id": "TC-03",
+      "title": "Отзывы. Опубликованный отзыв без правок не помечается \"Изменено\"",
+      "suite_key": "reviews_edit",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "negative",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-07"],
+      "techniques": ["Предугадывание ошибок"],
+      "preconditions": ["пользователь авторизован", "у пользователя есть опубликованный отзыв на аромат без правок"],
+      "steps": [
+        { "action": "Открыть карточку аромата с собственным отзывом", "expected_result": "Отзыв отображается без пометки \"Изменено\"" }
+      ]
+    },
+    {
+      "id": "TC-04",
+      "title": "Отзывы. Второй отзыв на тот же аромат не создается",
+      "suite_key": "reviews_limit",
+      "purpose": "functional",
+      "regression": true,
+      "behavior": "boundary",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-04"],
+      "techniques": ["Граничные значения"],
+      "preconditions": ["пользователь авторизован", "у пользователя есть опубликованный отзыв на аромат"],
+      "steps": [
+        { "action": "Открыть карточку аромата, на который у пользователя уже есть отзыв", "expected_result": "В блоке отзывов отображается опубликованный отзыв пользователя" },
+        { "action": "Попытаться оставить еще один отзыв на этот же аромат", "expected_result": "Второй отзыв на аромат не создается, у пользователя остается один отзыв на этот аромат" }
+      ]
+    },
+    {
+      "id": "TC-05",
+      "title": "Отзывы. Отзыв на другой аромат при наличии отзыва на первый",
+      "suite_key": "reviews_limit",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-04"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["пользователь авторизован", "у пользователя есть опубликованный отзыв на аромат A"],
+      "steps": [
+        { "action": "Открыть карточку другого аромата B, на который у пользователя нет отзыва", "expected_result": "Открыта карточка аромата B, отзыв пользователя на этот аромат отсутствует" },
+        { "action": "Оставить отзыв на аромат B", "expected_result": "Отзыв на аромат B создан, наличие отзыва на аромат A не ограничивает отзыв на другой аромат" }
+      ]
+    }
+  ],
+  "duplicates": []
+}

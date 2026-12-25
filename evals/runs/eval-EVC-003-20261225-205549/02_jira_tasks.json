@@ -1,0 +1,50 @@
+{
+  "run_id": "eval-EVC-003-20261225-205549",
+  "project_key": "SCEN",
+  "stories": [
+    {
+      "n": 1,
+      "summary": "Лучшая цена. Добавить кнопку \"Следить за ценой\" для пользователей Premium",
+      "requirements": [
+        { "req_id": "REQ-01", "text": "кнопка \"Следить за ценой\" находится на экране \"Лучшая цена\"", "origin": "confluence" },
+        { "req_id": "REQ-03", "text": "подписка доступна пользователям Premium", "origin": "confluence" }
+      ],
+      "source": { "title": "EVAL-03. Уведомление о снижении цены → Подписка", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/1933313/EVAL-03." },
+      "acceptance_criteria": [
+        { "text": "пользователь без Premium не может оформить слежение за ценой", "req_ids": ["REQ-03"] }
+      ],
+      "open_questions": []
+    },
+    {
+      "n": 2,
+      "summary": "Уведомление о снижении цены. Показать новую цену и магазин",
+      "requirements": [
+        { "req_id": "REQ-06", "text": "в уведомлении указана новая цена и магазин", "origin": "confluence" }
+      ],
+      "source": { "title": "EVAL-03. Уведомление о снижении цены → Уведомление", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/1933313/EVAL-03." },
+      "acceptance_criteria": [
+        { "text": "указанный в уведомлении магазин - тот, в котором зафиксирована новая цена", "req_ids": ["REQ-06"] }
+      ],
+      "open_questions": []
+    },
+    {
+      "n": 3,
+      "summary": "Настройки профиля. Показать список отслеживаемых ароматов с удалением свайпом",
+      "requirements": [
+        { "req_id": "REQ-08", "text": "в настройках профиля есть список отслеживаемых ароматов", "origin": "confluence" },
+        { "req_id": "REQ-09", "text": "аромат удаляется из списка свайпом влево", "origin": "confluence" }
+      ],
+      "source": { "title": "EVAL-03. Уведомление о снижении цены → Отписка", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/1933313/EVAL-03." },
+      "acceptance_criteria": [
+        { "text": "свайп влево удаляет только выбранный аромат, остальные записи списка остаются", "req_ids": ["REQ-09"] },
+        { "text": "после удаления аромат не возвращается в список при повторном открытии настроек профиля", "req_ids": ["REQ-09"] }
+      ],
+      "open_questions": [
+        { "text": "Что показывать в пустом списке отслеживаемых ароматов?", "remark_id": "RR-08" },
+        { "text": "Нужно ли подтверждение или отмена при удалении свайпом?", "remark_id": "RR-05" }
+      ]
+    }
+  ],
+  "links": [],
+  "duplicates": []
+}

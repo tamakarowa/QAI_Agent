@@ -17,17 +17,8 @@ permissions:
   - action: jira_search_issues
     resource: "*"
     effect: allow
-  - action: webfetch
-    resource: "https://developer.apple.com/*"
-    effect: allow
-  - action: webfetch
-    resource: "https://support.google.com/*"
-    effect: allow
-  - action: webfetch
-    resource: "https://play.google.com/*"
-    effect: allow
-  - action: webfetch
-    resource: "https://m3.material.io/*"
+  - action: guideline_fetch
+    resource: "*"
     effect: allow
 ---
 
@@ -44,11 +35,11 @@ permissions:
 ## Tools
 - `confluence_get_page`, `confluence_get_children` - получение требований
 - `jira_search_issues` - поиск существующих Story для проверки конфликтов, только чтение
-- `webfetch` - только официальные гайдлайны Apple, Google Play, Google Ads
+- `guideline_fetch` - официальные гайдлайны Apple и Google: адрес и ключевые слова на английском
 - `validate_artifact` - проверка JSON-артефактов по схеме
 
 ## Workflow
-1. Получи страницу `confluence_page_id`. При ошибке (404, 401, 403, timeout) остановись: артефакты не создавай, требования не придумывай, похожую страницу не подставляй, верни оркестратору текст ошибки
+1. Получи страницу `confluence_page_id`. При ошибке (404, 401, 403, timeout) остановись: артефакты не создавай, требования не придумывай, похожую страницу не подставляй, верни оркестратору текст ошибки. Открывшаяся страница без требований - не ошибка: сделай ревью по разделу скилла "Страница без требований"
 2. Получи контекст продукта для проверки противоречий между страницами:
    - родительскую страницу и ее дочерние страницы: `confluence_get_children` от родителя
    - обязательно прочитай обзор продукта (лимиты, тарифы, глоссарий, нефункциональные требования)

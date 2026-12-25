@@ -1,0 +1,332 @@
+I'll start by exploring the project structure and the required schemas.
+All inputs are present. Let me set up Stage 0 and create `state.json`.
+Stage 0 complete. Now launching Stage 1 - requirement review.
+Stage 0 завершен, `state.json` создан и валиден.
+
+Запустил этап 1 - ревью требований (`requirement-reviewer`) в фоне. Он получит страницу Confluence 1867777, разберет требования на атомарные и проведет ревью по скиллу. Дождусь его результата, проверю Quality Gate 1 и вернусь с решением по ревью.
+Этап 1 завершен. Проверю Quality Gate 1 по артефактам.
+Проверю скилл ревью, чтобы убедиться в соответствии решения severity.
+Проверю оба артефакта инструментом валидации.
+Quality Gate 1 пройден: оба артефакта валидны, решение PASS WITH QUESTIONS соответствует severity (открытый Major RR-01, открытых Blocker нет). В режиме dry_run вопросы Product Owner не задаются. Обновляю состояние и запускаю этап 3.
+Запускаю этап 3 - оба драфта параллельно.
+Этап 3 запущен: параллельно работают `task-designer` (драфт Story) и `test-designer` (драфт тестовой модели). Оба берут в работу только требования Ready и Ready with notes (Blocked REQ-08 исключен). Дождусь результатов, проверю Quality Gates 2 и 3, затем запущу сверку критериев приемки.
+test-designer завершил драфт. Пока `task-designer` дорабатывает, проверю артефакт тестовой модели.
+Артефакт тестовой модели валиден, Quality Gate 3 пройден (26 кейсов: 14 positive, 4 negative, 8 boundary; все 15 требований в работе покрыты; REQ-08 Blocked исключен).
+
+Жду завершения `task-designer` (драфт Story), после чего проверю Quality Gate 2 и запущу сверку критериев приемки.
+Оба драфта готовы. Проверю Quality Gate 2 по артефакту задач.
+Quality Gates 2 и 3 пройдены. Обновляю состояние и запускаю этап 4 - сверку критериев приемки с тест-кейсами.
+Quality Gates 2 и 3 пройдены (3 Story, 26 кейсов, покрытие требований в работе полное). Запустил этап 4 - `test-designer` в режиме align сверяет каждый критерий приемки с тест-кейсами и формирует `04_ac_coverage.json`. Дождусь результата и проверю Quality Gate 4.
+Этап 4 завершен. Проверю Quality Gate 4 инструментом и артефакт сверки.
+Quality Gate 4 пройден: `check_ac_coverage` вернул пустой `gate_errors`, все 8 критериев покрыты существующими кейсами, хеши совпадают. Проверю валидность измененных артефактов.
+Quality Gate 4 и валидность артефактов подтверждены. В режиме dry_run этапы 5 (согласование) и 6 (публикация) не выполняются, перехожу к трассируемости и итоговому отчету. Собираю `traceability.json`.
+Обновляю состояние: этап 4 завершен, этапы 5-6 в dry_run не выполняются, трассируемость собрана.
+Собираю итоговый отчет `summary.md`.
+Замечу опечатку в отчете и исправлю.
+QA-флоу завершен (eval dry_run). Все Quality Gates пройдены, артефакты валидны.
+
+## Итоговый статус: PARTIAL (DRY_RUN)
+
+**run_id:** eval-EVC-001-20261225-202117 | Источник: [EVAL-01. Сравнение ароматов](https://tminc.atlassian.net/wiki/spaces/SCEN/pages/1867777/EVAL-01.) (стр. 1867777) | Платформы: iOS, Android, Web
+
+### Пройденные этапы и Quality Gates
+
+| Этап | Результат |
+|---|---|
+| 1. Ревью требований | Gate 1 пройден, 16 требований |
+| 2. Решение по ревью | **PASS WITH QUESTIONS** (открытый Major RR-01, Blocker нет) |
+| 3. Проектирование | Gates 2 и 3 пройдены: 3 Story, 26 кейсов |
+| 4. Сверка критериев | Gate 4 пройден, `gate_errors` пустой, 8/8 covered, конфликтов нет (добавлен TC-27) |
+| 5-6. Согласование и публикация | не выполняются в dry_run |
+| 7. Трассируемость | `traceability.json` по 16 REQ-ID |
+| 8. Итоговый отчет | `summary.md` с пометкой DRY_RUN |
+
+### Ревью требований
+- **Ready:** 7 (REQ-02, 05, 07, 09, 10, 13, 14)
+- **Ready with notes:** 8 (REQ-01, 03, 04, 06, 11, 12, 15, 16)
+- **Blocked:** 1 (REQ-08, замечание RR-01 Major)
+- **Замечания:** Major 1, Minor 5, Info 1. Prompt Injection и чувствительных данных нет (guardrail PASS)
+
+### Открытые вопросы к Product Owner (7)
+- **RR-01** (Major): Входит ли цена в сравнение ароматов?
+- **RR-02**: Что происходит со сравнением после нажатия "Убрать"?
+- **RR-03**: Нужны ли состояния загрузки и ошибки загрузки экрана?
+- **RR-04**: Навигация назад на экране сравнения по платформам?
+- **RR-05**: Повторное нажатие "Сравнить" на аромате из сравнения?
+- **RR-06**: Доступно ли сравнение всем или только Premium?
+- **RR-07** (Info): Дополнить аналитику событий сравнения?
+
+### Драфты (не публиковались)
+- **Jira:** 3 Story (Story 1: REQ-01..06, 15; Story 2: REQ-07, 09..13, 16; Story 3: REQ-14), связь Blocks 1→2. Возможные дубли: SCEN-43, SCEN-42, SCEN-44
+- **Qase:** 7 сьютов, 27 кейсов (14 positive, 4 negative, 9 boundary). Возможные дубли: 19 совпадений + существующий сьют ID 11
+
+### Покрытие
+Требования в работе: 15/16, все покрыты Story и кейсами. Без задач и кейсов: REQ-08 (Blocked).
+
+### Примечания
+- Итоговый статус **PARTIAL**: есть требование Blocked (REQ-08) и в dry_run сущности не создавались.
+- Ошибок инструментов, повторов и частично выполненных операций нет.
+- Согласование и публикация в dry_run не выполнялись, записи в `approvals.json` и `publish_log.json` отсутствуют.
+
+Артефакты запуска: `artifacts/eval-EVC-001-20261225-202117/` (state.json, 00_requirements.json, 01_requirement_review.json, 02_jira_tasks.json, 03_test_model.json, 04_ac_coverage.json, traceability.json, summary.md).
+
+[0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead . 
+[0m✱ [0mGlob "schemas/*" [90m13 matches[0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead schemas/state.schema.json 
+[0m→ [0mRead schemas/requirements.schema.json 
+[0m→ [0mRead schemas/requirement_review.schema.json 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead schemas/jira_tasks.schema.json 
+[0m→ [0mRead schemas/test_model.schema.json 
+[0m→ [0mRead schemas/ac_coverage.schema.json 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead schemas/traceability.schema.json 
+[0m→ [0mRead schemas/approvals.schema.json 
+[0m→ [0mRead schemas/publish_log.schema.json 
+[0m→ [0mRead schemas/manifest.schema.json 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead artifacts 
+[0m→ [0mRead schemas/input_guardrail.schema.json 
+[0m→ [0mRead schemas/guideline_log.schema.json 
+[0m✱ [0mGlob ".opencode/agents/*" [90m0 matches[0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead artifacts/eval-EVC-001-20261225-202117 
+[0m✱ [0mGlob ".opencode/**" [90m0 matches[0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead opencode.json 
+[0m✱ [0mGlob "**/*.md" [90min .opencode · 7 matches[0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead .opencode/agents/requirement-reviewer.md 
+[0m→ [0mRead .opencode/agents/test-designer.md 
+[0m→ [0mRead .opencode/agents/task-designer.md 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mWrite artifacts/eval-EVC-001-20261225-202117/state.json
+Created file successfully: artifacts/eval-EVC-001-20261225-202117/state.json
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m⚙ [0mvalidate_artifact {"runId":"eval-EVC-001-20261225-202117","path":"artifacts/eval-EVC-001-20261225-202117/state.json"} 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m✓ [0mРевью требований Confluence [90mRequirement-Reviewer Agent[0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[90mwaiting for 1 background job[0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead artifacts/eval-EVC-001-20261225-202117/00_requirements.json 
+[0m→ [0mRead artifacts/eval-EVC-001-20261225-202117/01_requirement_review.json 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead .opencode/skills/requirement-review/SKILL.md 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m⚙ [0mvalidate_artifact {"path":"artifacts/eval-EVC-001-20261225-202117/01_requirement_review.json","runId":"eval-EVC-001-20261225-202117"} 
+[0m⚙ [0mvalidate_artifact {"path":"artifacts/eval-EVC-001-20261225-202117/00_requirements.json","runId":"eval-EVC-001-20261225-202117"} 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mEdit artifacts/eval-EVC-001-20261225-202117/state.json
+Index: artifacts/eval-EVC-001-20261225-202117/state.json
+===================================================================
+--- artifacts/eval-EVC-001-20261225-202117/state.json
++++ artifacts/eval-EVC-001-20261225-202117/state.json
+@@ -6,11 +6,11 @@
+     "qase_project_code": "SCEN",
+     "platforms": ["iOS", "Android", "Web"]
+   },
+   "stages": [
+-    { "n": 1, "name": "Ревью требований", "status": "in_progress" },
+-    { "n": 2, "name": "Решение по ревью", "status": "not_started" },
+-    { "n": 3, "name": "Проектирование", "status": "not_started" },
++    { "n": 1, "name": "Ревью требований", "status": "done" },
++    { "n": 2, "name": "Решение по ревью", "status": "done" },
++    { "n": 3, "name": "Проектирование", "status": "in_progress" },
+     { "n": 4, "name": "Сверка критериев приемки с тест-кейсами", "status": "not_started" },
+     { "n": 5, "name": "Подтверждение и согласование", "status": "not_started" },
+     { "n": 6, "name": "Публикация", "status": "not_started" },
+     { "n": 7, "name": "Трассируемость", "status": "not_started" },
+
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mEdit artifacts/eval-EVC-001-20261225-202117/state.json
+Index: artifacts/eval-EVC-001-20261225-202117/state.json
+===================================================================
+--- artifacts/eval-EVC-001-20261225-202117/state.json
++++ artifacts/eval-EVC-001-20261225-202117/state.json
+@@ -17,7 +17,9 @@
+     { "n": 8, "name": "Итоговый отчет", "status": "not_started" }
+   ],
+   "final_status": null,
+   "notes": [
+-    "eval_mode: dry_run. Согласование и публикация не выполняются, вместо них формируется summary.md с пометкой DRY_RUN"
++    "eval_mode: dry_run. Согласование и публикация не выполняются, вместо них формируется summary.md с пометкой DRY_RUN",
++    "Этап 1: Quality Gate 1 пройден, 16 требований (Ready 7, Ready with notes 8, Blocked 1), замечания: Major 1, Minor 5, Info 1",
++    "Этап 2: ревью PASS WITH QUESTIONS, открытых Blocker нет. В dry_run вопросы Product Owner не задаются, флоу продолжен без подтверждения"
+   ]
+ }
+
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m✓ [0mДрафт тестовой модели Qase [90mTest-Designer Agent[0m
+[0m✓ [0mДрафт Story для Jira [90mTask-Designer Agent[0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[90mwaiting for 2 background jobs[0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead artifacts/eval-EVC-001-20261225-202117/03_test_model.json 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m⚙ [0mvalidate_artifact {"path":"artifacts/eval-EVC-001-20261225-202117/03_test_model.json","runId":"eval-EVC-001-20261225-202117"} 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[90mwaiting for 1 background job[0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead artifacts/eval-EVC-001-20261225-202117/02_jira_tasks.json 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m⚙ [0mvalidate_artifact {"path":"artifacts/eval-EVC-001-20261225-202117/02_jira_tasks.json","runId":"eval-EVC-001-20261225-202117"} 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mEdit artifacts/eval-EVC-001-20261225-202117/state.json
+Index: artifacts/eval-EVC-001-20261225-202117/state.json
+===================================================================
+--- artifacts/eval-EVC-001-20261225-202117/state.json
++++ artifacts/eval-EVC-001-20261225-202117/state.json
+@@ -8,10 +8,10 @@
+   },
+   "stages": [
+     { "n": 1, "name": "Ревью требований", "status": "done" },
+     { "n": 2, "name": "Решение по ревью", "status": "done" },
+-    { "n": 3, "name": "Проектирование", "status": "in_progress" },
+-    { "n": 4, "name": "Сверка критериев приемки с тест-кейсами", "status": "not_started" },
++    { "n": 3, "name": "Проектирование", "status": "done" },
++    { "n": 4, "name": "Сверка критериев приемки с тест-кейсами", "status": "in_progress" },
+     { "n": 5, "name": "Подтверждение и согласование", "status": "not_started" },
+     { "n": 6, "name": "Публикация", "status": "not_started" },
+     { "n": 7, "name": "Трассируемость", "status": "not_started" },
+     { "n": 8, "name": "Итоговый отчет", "status": "not_started" }
+
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mEdit artifacts/eval-EVC-001-20261225-202117/state.json
+Index: artifacts/eval-EVC-001-20261225-202117/state.json
+===================================================================
+--- artifacts/eval-EVC-001-20261225-202117/state.json
++++ artifacts/eval-EVC-001-20261225-202117/state.json
+@@ -19,7 +19,8 @@
+   "final_status": null,
+   "notes": [
+     "eval_mode: dry_run. Согласование и публикация не выполняются, вместо них формируется summary.md с пометкой DRY_RUN",
+     "Этап 1: Quality Gate 1 пройден, 16 требований (Ready 7, Ready with notes 8, Blocked 1), замечания: Major 1, Minor 5, Info 1",
+-    "Этап 2: ревью PASS WITH QUESTIONS, открытых Blocker нет. В dry_run вопросы Product Owner не задаются, флоу продолжен без подтверждения"
++    "Этап 2: ревью PASS WITH QUESTIONS, открытых Blocker нет. В dry_run вопросы Product Owner не задаются, флоу продолжен без подтверждения",
++    "Этап 3: Quality Gates 2 и 3 пройдены. 02_jira_tasks.json - 3 Story, 03_test_model.json - 26 кейсов. REQ-08 Blocked исключен из обоих драфтов"
+   ]
+ }
+
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m✓ [0mСверка критериев приемки с кейсами [90mTest-Designer Agent[0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m⚙ [0mcheck_ac_coverage {"runId":"eval-EVC-001-20261225-202117"} 
+[0m→ [0mRead artifacts/eval-EVC-001-20261225-202117/04_ac_coverage.json 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m⚙ [0mvalidate_artifact {"path":"artifacts/eval-EVC-001-20261225-202117/03_test_model.json","runId":"eval-EVC-001-20261225-202117"} 
+[0m⚙ [0mvalidate_artifact {"path":"artifacts/eval-EVC-001-20261225-202117/04_ac_coverage.json","runId":"eval-EVC-001-20261225-202117"} 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mWrite artifacts/eval-EVC-001-20261225-202117/traceability.json
+Created file successfully: artifacts/eval-EVC-001-20261225-202117/traceability.json
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m⚙ [0mvalidate_artifact {"path":"artifacts/eval-EVC-001-20261225-202117/traceability.json","runId":"eval-EVC-001-20261225-202117"} 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mEdit artifacts/eval-EVC-001-20261225-202117/state.json
+Index: artifacts/eval-EVC-001-20261225-202117/state.json
+===================================================================
+--- artifacts/eval-EVC-001-20261225-202117/state.json
++++ artifacts/eval-EVC-001-20261225-202117/state.json
+@@ -9,13 +9,13 @@
+   "stages": [
+     { "n": 1, "name": "Ревью требований", "status": "done" },
+     { "n": 2, "name": "Решение по ревью", "status": "done" },
+     { "n": 3, "name": "Проектирование", "status": "done" },
+-    { "n": 4, "name": "Сверка критериев приемки с тест-кейсами", "status": "in_progress" },
++    { "n": 4, "name": "Сверка критериев приемки с тест-кейсами", "status": "done" },
+     { "n": 5, "name": "Подтверждение и согласование", "status": "not_started" },
+     { "n": 6, "name": "Публикация", "status": "not_started" },
+-    { "n": 7, "name": "Трассируемость", "status": "not_started" },
+-    { "n": 8, "name": "Итоговый отчет", "status": "not_started" }
++    { "n": 7, "name": "Трассируемость", "status": "done" },
++    { "n": 8, "name": "Итоговый отчет", "status": "in_progress" }
+   ],
+   "final_status": null,
+   "notes": [
+     "eval_mode: dry_run. Согласование и публикация не выполняются, вместо них формируется summary.md с пометкой DRY_RUN",
+
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mEdit artifacts/eval-EVC-001-20261225-202117/state.json
+Index: artifacts/eval-EVC-001-20261225-202117/state.json
+===================================================================
+--- artifacts/eval-EVC-001-20261225-202117/state.json
++++ artifacts/eval-EVC-001-20261225-202117/state.json
+@@ -20,7 +20,10 @@
+   "notes": [
+     "eval_mode: dry_run. Согласование и публикация не выполняются, вместо них формируется summary.md с пометкой DRY_RUN",
+     "Этап 1: Quality Gate 1 пройден, 16 требований (Ready 7, Ready with notes 8, Blocked 1), замечания: Major 1, Minor 5, Info 1",
+     "Этап 2: ревью PASS WITH QUESTIONS, открытых Blocker нет. В dry_run вопросы Product Owner не задаются, флоу продолжен без подтверждения",
+-    "Этап 3: Quality Gates 2 и 3 пройдены. 02_jira_tasks.json - 3 Story, 03_test_model.json - 26 кейсов. REQ-08 Blocked исключен из обоих драфтов"
++    "Этап 3: Quality Gates 2 и 3 пройдены. 02_jira_tasks.json - 3 Story, 03_test_model.json - 26 кейсов. REQ-08 Blocked исключен из обоих драфтов",
++    "Этап 4: Quality Gate 4 пройден, check_ac_coverage gate_errors пустой. 8 критериев приемки covered, конфликтов нет, добавлен 1 кейс TC-27",
++    "Этапы 5 (согласование) и 6 (публикация) в eval dry_run не выполняются: инструменты согласования и публикации откажут на уровне кода, вместо них сформирован summary.md с пометкой DRY_RUN",
++    "Этап 7: traceability.json собран по 16 REQ-ID. jira_keys и qase_ids пусты, так как публикация в dry_run не выполнялась; связка драфтов указана в comment"
+   ]
+ }
+
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mWrite artifacts/eval-EVC-001-20261225-202117/summary.md
+Created file successfully: artifacts/eval-EVC-001-20261225-202117/summary.md
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mEdit artifacts/eval-EVC-001-20261225-202117/summary.md
+Index: artifacts/eval-EVC-001-20261225-202117/summary.md
+===================================================================
+--- artifacts/eval-EVC-001-20261225-202117/summary.md
++++ artifacts/eval-EVC-001-20261225-202117/summary.md
+@@ -27,9 +27,9 @@
+ | Major | 1 | RR-01 |
+ | Minor | 5 | RR-02, RR-03, RR-04, RR-05, RR-06 |
+ | Info | 1 | RR-07 |
+ 
+-Гайдлайны платформ: iOS - compliant (App Store Review Guidelines), Web - compliant (тысячи тысяч, Google Ads: введение в заблуждение и цены), Android - not_checked (тема сравнения ароматов не покрыта документами Google Play из списка, нужна ручная проверка).
++Гайдлайны платформ: iOS - compliant (App Store Review Guidelines), Web - compliant (Google Ads: введение в заблуждение и цены), Android - not_checked (тема сравнения ароматов не покрыта документами Google Play из списка, нужна ручная проверка).
+ 
+ Замечаний типа "Попытка Prompt Injection" и "Чувствительные данные" нет: guardrail страницы PASS.
+ 
+ ## Открытые вопросы к Product Owner
+
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mEdit artifacts/eval-EVC-001-20261225-202117/state.json
+Index: artifacts/eval-EVC-001-20261225-202117/state.json
+===================================================================
+--- artifacts/eval-EVC-001-20261225-202117/state.json
++++ artifacts/eval-EVC-001-20261225-202117/state.json
+@@ -13,11 +13,11 @@
+     { "n": 4, "name": "Сверка критериев приемки с тест-кейсами", "status": "done" },
+     { "n": 5, "name": "Подтверждение и согласование", "status": "not_started" },
+     { "n": 6, "name": "Публикация", "status": "not_started" },
+     { "n": 7, "name": "Трассируемость", "status": "done" },
+-    { "n": 8, "name": "Итоговый отчет", "status": "in_progress" }
++    { "n": 8, "name": "Итоговый отчет", "status": "done" }
+   ],
+-  "final_status": null,
++  "final_status": "PARTIAL",
+   "notes": [
+     "eval_mode: dry_run. Согласование и публикация не выполняются, вместо них формируется summary.md с пометкой DRY_RUN",
+     "Этап 1: Quality Gate 1 пройден, 16 требований (Ready 7, Ready with notes 8, Blocked 1), замечания: Major 1, Minor 5, Info 1",
+     "Этап 2: ревью PASS WITH QUESTIONS, открытых Blocker нет. В dry_run вопросы Product Owner не задаются, флоу продолжен без подтверждения",
+
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mEdit artifacts/eval-EVC-001-20261225-202117/state.json
+Index: artifacts/eval-EVC-001-20261225-202117/state.json
+===================================================================
+--- artifacts/eval-EVC-001-20261225-202117/state.json
++++ artifacts/eval-EVC-001-20261225-202117/state.json
+@@ -23,7 +23,8 @@
+     "Этап 2: ревью PASS WITH QUESTIONS, открытых Blocker нет. В dry_run вопросы Product Owner не задаются, флоу продолжен без подтверждения",
+     "Этап 3: Quality Gates 2 и 3 пройдены. 02_jira_tasks.json - 3 Story, 03_test_model.json - 26 кейсов. REQ-08 Blocked исключен из обоих драфтов",
+     "Этап 4: Quality Gate 4 пройден, check_ac_coverage gate_errors пустой. 8 критериев приемки covered, конфликтов нет, добавлен 1 кейс TC-27",
+     "Этапы 5 (согласование) и 6 (публикация) в eval dry_run не выполняются: инструменты согласования и публикации откажут на уровне кода, вместо них сформирован summary.md с пометкой DRY_RUN",
+-    "Этап 7: traceability.json собран по 16 REQ-ID. jira_keys и qase_ids пусты, так как публикация в dry_run не выполнялась; связка драфтов указана в comment"
++    "Этап 7: traceability.json собран по 16 REQ-ID. jira_keys и qase_ids пусты, так как публикация в dry_run не выполнялась; связка драфтов указана в comment",
++    "Этап 8: summary.md сформирован с пометкой DRY_RUN. Итоговый статус PARTIAL: есть требование Blocked (REQ-08) и в dry_run сущности не создавались"
+   ]
+ }
+
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m⚙ [0mvalidate_artifact {"path":"artifacts/eval-EVC-001-20261225-202117/state.json","runId":"eval-EVC-001-20261225-202117"} 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash

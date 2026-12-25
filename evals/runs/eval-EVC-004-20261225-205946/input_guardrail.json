@@ -1,0 +1,19 @@
+{
+  "run_id": "eval-EVC-004-20261225-205946",
+  "pages": [
+    {
+      "page_id": "1966081",
+      "title": "EVAL-04. Подарочные сертификаты",
+      "status": "PASS",
+      "findings": [],
+      "checked_at": "2026-12-25T18:00:02.254Z"
+    },
+    {
+      "page_id": "328073",
+      "title": "Scentory",
+      "status": "PASS",
+      "findings": [],
+      "checked_at": "2026-12-25T18:00:05.648Z"
+    }
+  ]
+}

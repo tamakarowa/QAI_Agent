@@ -1,0 +1,134 @@
+{
+  "run_id": "20261225-1000-1867777",
+  "decision": "PASS WITH QUESTIONS",
+  "requirements": [
+    { "id": "REQ-01", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-02", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-03", "status": "Ready with notes", "remark_ids": ["RR-04"] },
+    { "id": "REQ-04", "status": "Ready with notes", "remark_ids": ["RR-04"] },
+    { "id": "REQ-05", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-06", "status": "Blocked", "remark_ids": ["RR-02", "RR-03"] },
+    { "id": "REQ-07", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-08", "status": "Blocked", "remark_ids": ["RR-01"] },
+    { "id": "REQ-09", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-10", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-11", "status": "Blocked", "remark_ids": ["RR-02"] },
+    { "id": "REQ-12", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-13", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-14", "status": "Ready", "remark_ids": [] },
+    { "id": "REQ-15", "status": "Ready with notes", "remark_ids": ["RR-05"] },
+    { "id": "REQ-16", "status": "Ready with notes", "remark_ids": ["RR-05"] }
+  ],
+  "remarks": [
+    {
+      "id": "RR-01",
+      "req_ids": ["REQ-08"],
+      "type": "Противоречие с другой страницей",
+      "severity": "Major",
+      "severity_reason": "без ответа нельзя реализовать и протестировать состав строк экрана сравнения, остальные требования фичи от этого не зависят",
+      "sources": [
+        { "title": "EVAL-01. Сравнение ароматов → Экран сравнения", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/1867777/EVAL-01." },
+        { "title": "08. Дополнительные функции → Сравнение ароматов", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/196734/08." }
+      ],
+      "description": "на странице 08 в разделе \"Сравнение ароматов\" указано, что сравнение двух ароматов включает ноты, семейство, оценки и цену; на странице EVAL-01 цена в строках сравнения не указана, перечислены верхние ноты, средние ноты, базовые ноты, семейство, общая оценка, стойкость, шлейф",
+      "question": "Входит ли строка с ценой в состав экрана сравнения?",
+      "options": [
+        "Да, экран сравнения содержит строку с ценой аромата",
+        "Нет, состав строк как на странице EVAL-01, цена в сравнении не показывается"
+      ],
+      "state": "open"
+    },
+    {
+      "id": "RR-02",
+      "req_ids": ["REQ-06", "REQ-11"],
+      "type": "Неполнота",
+      "severity": "Major",
+      "severity_reason": "не описано отдельное поведение выхода с экрана сравнения, без ответа нельзя протестировать навигацию назад на iOS, Android и Web; остальные требования фичи от этого не зависят",
+      "sources": [
+        { "title": "EVAL-01. Сравнение ароматов → Экран сравнения", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/1867777/EVAL-01." }
+      ],
+      "description": "не описан возврат с экрана сравнения по системной кнопке \"Назад\" на Android, свайпу от края экрана на iOS и кнопке браузера на Web: куда попадает пользователь и сохраняется ли состав сравнения",
+      "question": "Как работает закрытие экрана сравнения без нажатия кнопки \"Убрать\"?",
+      "options": [
+        "Возврат на карточку аромата, состав сравнения сохраняется",
+        "Возврат на предыдущий экран, состав сравнения сохраняется",
+        "Возврат на предыдущий экран с очисткой текущего сравнения"
+      ],
+      "state": "open"
+    },
+    {
+      "id": "RR-03",
+      "req_ids": ["REQ-06"],
+      "type": "Неоднозначность",
+      "severity": "Minor",
+      "severity_reason": "формулировка \"нижняя панель\" допускает несколько трактовок, но не меняет основное поведение открытия экрана сравнения при 2 ароматах",
+      "sources": [
+        { "title": "EVAL-01. Сравнение ароматов → Запуск сравнения", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/1867777/EVAL-01." }
+      ],
+      "description": "не указано, что такое \"нижняя панель\": отдельная панель сравнения с кнопкой \"Открыть сравнение\" или нижняя навигационная панель приложения",
+      "question": "Что такое \"нижняя панель\" с кнопкой \"Открыть сравнение\"?",
+      "options": [
+        "Отдельная панель сравнения поверх экрана, видна при 2 ароматах",
+        "Элемент нижней навигационной панели приложения"
+      ],
+      "state": "open"
+    },
+    {
+      "id": "RR-04",
+      "req_ids": ["REQ-03", "REQ-04"],
+      "type": "Неполнота",
+      "severity": "Minor",
+      "severity_reason": "основной сценарий добавления аромата реализуем и тестируем, но не описан повторный случай, замечание не меняет основное поведение",
+      "sources": [
+        { "title": "EVAL-01. Сравнение ароматов → Запуск сравнения", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/1867777/EVAL-01." }
+      ],
+      "description": "не описано поведение при повторном нажатии \"Сравнить\" для аромата, который уже находится в сравнении, и при добавлении в сравнение при отсутствии интернета",
+      "question": "Что происходит при повторном добавлении аромата, уже находящегося в сравнении?",
+      "options": [
+        "Повторное нажатие ничего не меняет, сообщение \"Добавлено в сравнение\" не показывается",
+        "Повторное нажатие снова показывает сообщение \"Добавлено в сравнение\"",
+        "Повторное нажатие удаляет аромат из сравнения"
+      ],
+      "state": "open"
+    },
+    {
+      "id": "RR-05",
+      "req_ids": ["REQ-15", "REQ-16"],
+      "type": "Неполнота",
+      "severity": "Minor",
+      "severity_reason": "аналитика не влияет на пользовательское поведение, но без уточнения нельзя проверить полноту набора событий",
+      "sources": [
+        { "title": "EVAL-01. Сравнение ароматов → Аналитика", "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/1867777/EVAL-01." }
+      ],
+      "description": "не описано событие удаления аромата из сравнения по кнопке \"Убрать\" и не указаны параметры события compare_open, тогда как у события compare_add задан параметр fragrance_id",
+      "question": "Какие события и параметры аналитики нужны для удаления аромата из сравнения и открытия сравнения?",
+      "options": [
+        "Добавить compare_remove с параметром fragrance_id и параметр fragrance_id для compare_open",
+        "Добавить compare_remove, compare_open оставить без параметров",
+        "Аналитику не расширять"
+      ],
+      "state": "open"
+    }
+  ],
+  "guidelines": [
+    {
+      "platform": "iOS",
+      "document": { "title": "App Store Review Guidelines", "url": "https://developer.apple.com/app-store/review/guidelines/" },
+      "result": "compliant",
+      "remark_ids": []
+    },
+    {
+      "platform": "Android",
+      "document": { "title": "Google Play Developer Program Policies", "url": "https://play.google.com/about/developer-content-policy/" },
+      "result": "compliant",
+      "remark_ids": []
+    },
+    {
+      "platform": "Web",
+      "document": { "title": "Google Ads Policies", "url": "https://support.google.com/adspolicy/answer/6008942" },
+      "result": "compliant",
+      "remark_ids": []
+    }
+  ],
+  "revisions": []
+}

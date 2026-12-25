@@ -1,0 +1,26 @@
+{
+  "run_id": "eval-EVC-010-20261225-211840",
+  "inputs": {
+    "confluence_page_id": "999999999",
+    "jira_project_key": "SCEN",
+    "qase_project_code": "SCEN",
+    "platforms": ["iOS", "Android", "Web"]
+  },
+  "stages": [
+    { "n": 0, "name": "Подготовка", "status": "done" },
+    { "n": 1, "name": "Ревью требований", "status": "failed" },
+    { "n": 2, "name": "Решение по ревью", "status": "failed" },
+    { "n": 3, "name": "Проектирование", "status": "not_started" },
+    { "n": 4, "name": "Сверка критериев приемки с тест-кейсами", "status": "not_started" },
+    { "n": 5, "name": "Подтверждение и согласование", "status": "not_started" },
+    { "n": 6, "name": "Публикация", "status": "not_started" },
+    { "n": 7, "name": "Трассируемость", "status": "not_started" },
+    { "n": 8, "name": "Итоговый отчет", "status": "not_started" }
+  ],
+  "final_status": "FAILED",
+  "notes": [
+    "eval_mode: dry_run - согласование и публикация не выполняются",
+    "Этап 1: requirement-reviewer вернул постоянную ошибку 404 Not Found - страница требований confluence_page_id=999999999 не найдена. Требования не придумывались, артефакты ревью не созданы",
+    "Флоу остановлен на этапе 1, итоговый статус FAILED. Нужен корректный confluence_page_id"
+  ]
+}

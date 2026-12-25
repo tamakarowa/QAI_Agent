@@ -1,0 +1,242 @@
+{
+  "run_id": "eval-EVC-003-20261225-205549",
+  "project_code": "SCEN",
+  "suites": [
+    { "key": "price-drop-notification", "title": "Уведомление о снижении цены", "parent_key": null },
+    { "key": "subscription", "title": "Подписка на снижение цены", "parent_key": "price-drop-notification" },
+    { "key": "notification", "title": "Содержание уведомления", "parent_key": "price-drop-notification" },
+    { "key": "unsubscribe", "title": "Список отслеживаемых ароматов", "parent_key": "price-drop-notification" },
+    { "key": "common", "title": "Общие проверки", "parent_key": "price-drop-notification" }
+  ],
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Подписка. Кнопка \"Следить за ценой\" на экране \"Лучшая цена\"",
+      "suite_key": "subscription",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-01"],
+      "techniques": ["Use case"],
+      "preconditions": ["Пользователь авторизован", "Открыт экран аромата"],
+      "steps": [
+        { "action": "Перейти на экран \"Лучшая цена\" аромата", "expected_result": "На экране \"Лучшая цена\" отображается кнопка \"Следить за ценой\"" }
+      ]
+    },
+    {
+      "id": "TC-02",
+      "title": "Подписка. Оформление слежения за ценой пользователем Premium",
+      "suite_key": "subscription",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-01", "REQ-03"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["Пользователь с активной подпиской Premium", "Открыт экран \"Лучшая цена\" аромата"],
+      "steps": [
+        { "action": "Нажать кнопку \"Следить за ценой\"", "expected_result": "Подписка на снижение цены оформляется, кнопка переходит в активное состояние" }
+      ]
+    },
+    {
+      "id": "TC-03",
+      "title": "Подписка. Слежение за ценой недоступно пользователю без Premium",
+      "suite_key": "subscription",
+      "purpose": "functional",
+      "regression": true,
+      "behavior": "negative",
+      "priority": "high",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-03"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["Пользователь без подписки Premium", "Открыт экран \"Лучшая цена\" аромата"],
+      "steps": [
+        { "action": "Нажать кнопку \"Следить за ценой\"", "expected_result": "Подписка на снижение цены не оформляется, слежение за ценой пользователю без Premium недоступно" }
+      ]
+    },
+    {
+      "id": "TC-04",
+      "title": "Подписка. Слежение за ценой недоступно после истечения Premium",
+      "suite_key": "subscription",
+      "purpose": "functional",
+      "regression": true,
+      "behavior": "boundary",
+      "priority": "medium",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-03"],
+      "techniques": ["Переходы состояний"],
+      "preconditions": ["Подписка Premium пользователя истекла", "Открыт экран \"Лучшая цена\" аромата"],
+      "steps": [
+        { "action": "Нажать кнопку \"Следить за ценой\"", "expected_result": "Подписка на снижение цены не оформляется, слежение за ценой недоступно, так как Premium неактивен" }
+      ]
+    },
+    {
+      "id": "TC-05",
+      "title": "Уведомление. Содержание push: новая цена и магазин",
+      "suite_key": "notification",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-06"],
+      "techniques": ["Предугадывание ошибок"],
+      "preconditions": ["Пользователь с активной подпиской Premium", "Пользователь следит за ароматом", "Получено push-уведомление о снижении цены на аромат"],
+      "steps": [
+        { "action": "Открыть текст push-уведомления о снижении цены", "expected_result": "В уведомлении указаны новая цена аромата и название магазина" }
+      ]
+    },
+    {
+      "id": "TC-12",
+      "title": "Уведомление. Магазин в уведомлении совпадает с магазином с новой ценой",
+      "suite_key": "notification",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-06"],
+      "techniques": ["Предугадывание ошибок"],
+      "preconditions": ["Пользователь с активной подпиской Premium", "Пользователь следит за ароматом", "В одном из магазинов зафиксировано снижение цены на аромат"],
+      "steps": [
+        { "action": "Открыть текст push-уведомления о снижении цены", "expected_result": "В уведомлении указаны новая цена аромата и название магазина" },
+        { "action": "Сравнить магазин из уведомления с магазином, в котором зафиксирована новая цена, на экране \"Лучшая цена\"", "expected_result": "Магазин в уведомлении совпадает с магазином, в котором зафиксирована новая цена" }
+      ]
+    },
+    {
+      "id": "TC-06",
+      "title": "Профиль. Список отслеживаемых ароматов в настройках профиля",
+      "suite_key": "unsubscribe",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-08"],
+      "techniques": ["Use case"],
+      "preconditions": ["Пользователь с активной подпиской Premium", "Пользователь следит минимум за одним ароматом"],
+      "steps": [
+        { "action": "Открыть настройки профиля", "expected_result": "В настройках профиля отображается список отслеживаемых ароматов с ароматами пользователя" }
+      ]
+    },
+    {
+      "id": "TC-07",
+      "title": "Профиль. Удаление аромата из списка свайпом влево на iOS",
+      "suite_key": "unsubscribe",
+      "purpose": "compatibility",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS"],
+      "req_ids": ["REQ-09"],
+      "techniques": ["Переходы состояний"],
+      "preconditions": ["Пользователь с активной подпиской Premium", "Устройство на iOS", "В списке отслеживаемых ароматов есть минимум один аромат"],
+      "steps": [
+        { "action": "Выполнить свайп влево по аромату в списке отслеживаемых", "expected_result": "Аромат удаляется из списка отслеживаемых ароматов" }
+      ]
+    },
+    {
+      "id": "TC-08",
+      "title": "Профиль. Удаление аромата из списка свайпом влево на Android",
+      "suite_key": "unsubscribe",
+      "purpose": "compatibility",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["Android"],
+      "req_ids": ["REQ-09"],
+      "techniques": ["Переходы состояний"],
+      "preconditions": ["Пользователь с активной подпиской Premium", "Устройство на Android", "В списке отслеживаемых ароматов есть минимум один аромат"],
+      "steps": [
+        { "action": "Выполнить свайп влево по аромату в списке отслеживаемых", "expected_result": "Аромат удаляется из списка отслеживаемых ароматов" }
+      ]
+    },
+    {
+      "id": "TC-09",
+      "title": "Профиль. Свайп вправо не удаляет аромат из списка",
+      "suite_key": "unsubscribe",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "negative",
+      "priority": "medium",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-09"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["Пользователь с активной подпиской Premium", "В списке отслеживаемых ароматов есть минимум один аромат"],
+      "steps": [
+        { "action": "Выполнить свайп вправо по аромату в списке отслеживаемых", "expected_result": "Аромат остается в списке отслеживаемых ароматов" }
+      ]
+    },
+    {
+      "id": "TC-10",
+      "title": "Профиль. Удаление последнего аромата из списка свайпом влево",
+      "suite_key": "unsubscribe",
+      "purpose": "acceptance",
+      "regression": false,
+      "behavior": "boundary",
+      "priority": "medium",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-09"],
+      "techniques": ["Граничные значения"],
+      "preconditions": ["Пользователь с активной подпиской Premium", "В списке отслеживаемых ароматов ровно один аромат"],
+      "steps": [
+        { "action": "Выполнить свайп влево по единственному аромату в списке отслеживаемых", "expected_result": "Аромат удаляется из списка отслеживаемых ароматов, в списке не остается ни одного аромата" }
+      ]
+    },
+    {
+      "id": "TC-13",
+      "title": "Профиль. Свайп влево удаляет только выбранный аромат",
+      "suite_key": "unsubscribe",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-09"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["Пользователь с активной подпиской Premium", "В списке отслеживаемых ароматов несколько ароматов"],
+      "steps": [
+        { "action": "Выполнить свайп влево по одному аромату в списке отслеживаемых", "expected_result": "Выбранный аромат удаляется из списка отслеживаемых ароматов" },
+        { "action": "Проверить остальные записи списка отслеживаемых ароматов", "expected_result": "Остальные ароматы остаются в списке отслеживаемых ароматов без изменений" }
+      ]
+    },
+    {
+      "id": "TC-14",
+      "title": "Профиль. Удаленный аромат не возвращается после повторного открытия настроек профиля",
+      "suite_key": "unsubscribe",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-09"],
+      "techniques": ["Переходы состояний"],
+      "preconditions": ["Пользователь с активной подпиской Premium", "В списке отслеживаемых ароматов есть минимум один аромат"],
+      "steps": [
+        { "action": "Выполнить свайп влево по аромату в списке отслеживаемых", "expected_result": "Аромат удаляется из списка отслеживаемых ароматов" },
+        { "action": "Закрыть и повторно открыть настройки профиля", "expected_result": "Удаленный аромат отсутствует в списке отслеживаемых ароматов" }
+      ]
+    },
+    {
+      "id": "TC-11",
+      "title": "Общие проверки. Аромат появляется в списке отслеживаемых после оформления подписки",
+      "suite_key": "common",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android"],
+      "req_ids": ["REQ-03", "REQ-08"],
+      "techniques": ["Use case"],
+      "preconditions": ["Пользователь с активной подпиской Premium", "Открыт экран \"Лучшая цена\" аромата", "Пользователь не следит ни за одним ароматом"],
+      "steps": [
+        { "action": "Нажать кнопку \"Следить за ценой\"", "expected_result": "Подписка оформляется, кнопка переходит в активное состояние" },
+        { "action": "Открыть настройки профиля", "expected_result": "Аромат отображается в списке отслеживаемых ароматов" }
+      ]
+    }
+  ],
+  "duplicates": []
+}

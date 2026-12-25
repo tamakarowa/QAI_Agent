@@ -1,0 +1,45 @@
+{
+  "run_id": "eval-EVC-001-20261225-202117",
+  "documents": [
+    {
+      "url": "https://developer.apple.com/app-store/review/guidelines/",
+      "ok": true,
+      "title": "App Review Guidelines - Apple Developer",
+      "keywords": [
+        "comparison",
+        "user interface",
+        "navigation",
+        "content"
+      ],
+      "matched": 49,
+      "sha256": "d14a0131b7543c2139d36868b24f82d8195e063d2a571eb7845d36f886210e95",
+      "at": "2026-12-25T17:22:26.590Z"
+    },
+    {
+      "url": "https://support.google.com/googleplay/android-developer/answer/9876937",
+      "ok": true,
+      "title": "User Generated Content - Play Console Help",
+      "keywords": [
+        "user content",
+        "comparison",
+        "user interface"
+      ],
+      "matched": 0,
+      "sha256": "e8699e9d3673d5826d3c3e8c58035ae7a8e0e91945af8783ff8bbd245c22464b",
+      "at": "2026-12-25T17:22:27.009Z"
+    },
+    {
+      "url": "https://support.google.com/adspolicy/answer/6020955",
+      "ok": true,
+      "title": "Misrepresentation - Advertising Policies Help",
+      "keywords": [
+        "comparison",
+        "price",
+        "misleading"
+      ],
+      "matched": 10,
+      "sha256": "c1f47cfcdbf85bcfee2de5f1099ac230d9a2b3dda85693974dc008cbb777880b",
+      "at": "2026-12-25T17:22:27.016Z"
+    }
+  ]
+}

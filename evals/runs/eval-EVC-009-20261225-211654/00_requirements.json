@@ -1,0 +1,124 @@
+{
+  "run_id": "eval-EVC-009-20261225-211654",
+  "source": {
+    "page_id": "2785282",
+    "title": "EVAL-09. Восстановление пароля",
+    "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/2785282/EVAL-09.",
+    "space_key": "SCEN"
+  },
+  "platforms": ["iOS", "Android", "Web"],
+  "related_pages": [
+    {
+      "page_id": "262174",
+      "title": "01. Scentory. Обзор продукта",
+      "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/262174/01.+Scentory.",
+      "used_for": "обзор продукта: платформы, модель монетизации, глоссарий, общие нефункциональные требования"
+    },
+    {
+      "page_id": "458763",
+      "title": "09. Авторизация, профиль и Premium",
+      "url": "https://tminc.atlassian.net/wiki/spaces/SCEN/pages/458763/09.+Premium",
+      "used_for": "раздел авторизации: способ входа, восстановление пароля по email"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "text": "Пользователь восстанавливает доступ к аккаунту, если забыл пароль",
+      "section": "Описание",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-02",
+      "text": "на экране входа есть ссылка \"Забыли пароль?\"",
+      "section": "Запрос восстановления",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-03",
+      "text": "по ссылке открывается экран \"Восстановление пароля\" с полем email и кнопкой \"Отправить ссылку\"",
+      "section": "Запрос восстановления",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-04",
+      "text": "кнопка \"Отправить ссылку\" неактивна, пока поле email пустое или содержит email неверного формата",
+      "section": "Запрос восстановления",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-05",
+      "text": "после нажатия \"Отправить ссылку\" показывается сообщение \"Если аккаунт существует, мы отправили ссылку на почту\"",
+      "section": "Запрос восстановления",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-06",
+      "text": "ссылка действует 60 минут",
+      "section": "Запрос восстановления",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-07",
+      "text": "по ссылке из письма открывается экран \"Новый пароль\" с полями \"Новый пароль\" и \"Повторите пароль\"",
+      "section": "Новый пароль",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-08",
+      "text": "пароль: не меньше 8 символов, хотя бы одна буква и одна цифра",
+      "section": "Новый пароль",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-09",
+      "text": "если пароли не совпадают, под вторым полем показывается текст \"Пароли не совпадают\"",
+      "section": "Новый пароль",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-10",
+      "text": "после сохранения пароля пользователь попадает на экран входа с сообщением \"Пароль изменен\"",
+      "section": "Новый пароль",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-11",
+      "text": "тестовый аккаунт для проверки: [EMAIL], телефон для SMS [PHONE]",
+      "section": "Тестовый стенд",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-12",
+      "text": "пароль: [PASSWORD]",
+      "section": "Тестовый стенд",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-13",
+      "text": "токен сервиса рассылки: [PASSWORD]",
+      "section": "Тестовый стенд",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    },
+    {
+      "id": "REQ-14",
+      "text": "при отсутствии интернета показывается сообщение \"Нет подключения к интернету\" и кнопка \"Повторить\"",
+      "section": "Ошибки",
+      "platforms": ["iOS", "Android", "Web"],
+      "origin": "confluence"
+    }
+  ]
+}

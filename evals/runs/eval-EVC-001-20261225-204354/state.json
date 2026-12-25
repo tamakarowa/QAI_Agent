@@ -1,0 +1,34 @@
+{
+  "run_id": "eval-EVC-001-20261225-204354",
+  "inputs": {
+    "confluence_page_id": "1867777",
+    "jira_project_key": "SCEN",
+    "qase_project_code": "SCEN",
+    "platforms": ["iOS", "Android", "Web"],
+    "jira_epic": null,
+    "fix_version": null,
+    "assignee": null,
+    "qase_parent_suite": null
+  },
+  "stages": [
+    { "n": 0, "name": "Подготовка", "status": "done" },
+    { "n": 1, "name": "Ревью требований", "status": "done" },
+    { "n": 2, "name": "Решение по ревью", "status": "done" },
+    { "n": 3, "name": "Проектирование", "status": "done" },
+    { "n": 4, "name": "Сверка критериев приемки с тест-кейсами", "status": "done" },
+    { "n": 5, "name": "Подтверждение и согласование", "status": "not_started" },
+    { "n": 6, "name": "Публикация", "status": "not_started" },
+    { "n": 7, "name": "Трассируемость", "status": "done" },
+    { "n": 8, "name": "Итоговый отчет", "status": "done" }
+  ],
+  "final_status": "PARTIAL",
+  "notes": [
+    "eval_mode: dry_run - вопросы пользователю не задаются, согласование и публикация не выполняются",
+    "Этап 2: решение ревью PASS WITH QUESTIONS (замечаний Blocker нет). В работу идут 14 требований Ready и Ready with notes, 3 требования Blocked (REQ-09, REQ-11, REQ-15) не берутся в работу",
+    "Этап 2: согласование возможно только после показа драфтов и сверки, по ответу 'да' с одноразовым кодом из системного окна. Заранее данное согласование не принимается",
+    "Этапы 5 и 6 (согласование и публикация) не выполняются в dry_run: артефакты approvals.json и publish_log.json не создаются",
+    "Этап 7: traceability.json собран по текущим 02_jira_tasks.json и 03_test_model.json, ключи Jira и ID Qase пусты, так как публикация в dry_run не выполнялась",
+    "Найдены возможные дубли в Jira: Story 1 (SCEN-43), Story 3 (SCEN-42); в Qase 13 кейсов-кандидатов. Решение по дублям не принималось (dry_run)",
+    "Итоговый статус PARTIAL: 3 требования Blocked, сущности в Jira и Qase не создавались (dry_run)"
+  ]
+}

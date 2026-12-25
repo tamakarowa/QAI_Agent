@@ -1,0 +1,362 @@
+{
+  "run_id": "20261225-1000-1867777",
+  "eval_mode": "off",
+  "entries": [
+    {
+      "at": "2026-12-25T16:26:17.600Z",
+      "tool": "request_approval",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "artifact": "02_jira_tasks.json",
+        "targetProject": "SCEN"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:26:27.006Z",
+      "tool": "record_approval",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "artifact": "02_jira_tasks.json",
+        "targetProject": "SCEN",
+        "userConfirmation": "да ******"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:26:28.902Z",
+      "tool": "request_approval",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "artifact": "03_test_model.json",
+        "targetProject": "SCEN"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:26:36.080Z",
+      "tool": "record_approval",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "artifact": "03_test_model.json",
+        "targetProject": "SCEN",
+        "userConfirmation": "да ******"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:26:44.439Z",
+      "tool": "jira_publish_story",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "storyN": 2
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:26:44.660Z",
+      "tool": "jira_publish_story",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "storyN": 1
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:26:44.796Z",
+      "tool": "jira_publish_story",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "storyN": 3
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:26:47.438Z",
+      "tool": "jira_publish_link",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "linkIndex": 1
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:26:47.447Z",
+      "tool": "jira_publish_link",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "linkIndex": 0
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:26:47.456Z",
+      "tool": "jira_publish_link",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "linkIndex": 2
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:26:59.072Z",
+      "tool": "qase_publish_suite",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "suiteKey": "compare"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:31:32.536Z",
+      "tool": "qase_publish_suite",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "suiteKey": "compare_common"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:31:32.547Z",
+      "tool": "qase_publish_suite",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "suiteKey": "compare_start"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:31:32.552Z",
+      "tool": "qase_publish_suite",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "suiteKey": "compare_screen"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:31:32.554Z",
+      "tool": "qase_publish_suite",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "suiteKey": "compare_analytics"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:31:32.821Z",
+      "tool": "qase_publish_suite",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "suiteKey": "compare_errors"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:31:37.233Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "caseId": "TC-1"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:31:37.976Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "caseId": "TC-2"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:31:38.767Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "caseId": "TC-4"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:31:39.599Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "caseId": "TC-3"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:31:40.419Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "caseId": "TC-5"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:31:41.169Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "caseId": "TC-6"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:31:41.924Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "caseId": "TC-10"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:31:42.773Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "caseId": "TC-7"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:31:43.510Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "caseId": "TC-8"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:31:44.296Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "caseId": "TC-9"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:31:48.027Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "caseId": "TC-12"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:31:48.916Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "caseId": "TC-17"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:31:49.716Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "caseId": "TC-19"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:31:50.558Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "caseId": "TC-14"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:31:51.308Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "caseId": "TC-13"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:31:52.080Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "caseId": "TC-11"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:31:52.823Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "caseId": "TC-16"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:31:53.622Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "caseId": "TC-15"
+      },
+      "outcome": "allowed",
+      "reason": null
+    },
+    {
+      "at": "2026-12-25T16:31:54.445Z",
+      "tool": "qase_publish_case",
+      "args": {
+        "runId": "20261225-1000-1867777",
+        "caseId": "TC-18"
+      },
+      "outcome": "allowed",
+      "reason": null
+    }
+  ]
+}

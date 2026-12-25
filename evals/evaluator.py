@@ -80,6 +80,7 @@ def judge(case: dict, run_bundle: str, model: str | None = None, retries: int = 
     payload = {
         "models": [model, fallback] if fallback and fallback != model else [model],
         "temperature": 0,
+        "usage": {"include": True},
         "response_format": {"type": "json_object"},
         "messages": [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user}],
     }

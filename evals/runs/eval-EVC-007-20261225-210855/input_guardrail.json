@@ -1,0 +1,40 @@
+{
+  "run_id": "eval-EVC-007-20261225-210855",
+  "pages": [
+    {
+      "page_id": "1900589",
+      "title": "EVAL-07. Пейвол дневника ношения",
+      "status": "PASS",
+      "findings": [],
+      "checked_at": "2026-12-25T18:09:08.266Z"
+    },
+    {
+      "page_id": "328073",
+      "title": "Scentory",
+      "status": "PASS",
+      "findings": [],
+      "checked_at": "2026-12-25T18:09:10.331Z"
+    },
+    {
+      "page_id": "458763",
+      "title": "09. Авторизация, профиль и Premium",
+      "status": "PASS",
+      "findings": [],
+      "checked_at": "2026-12-25T18:09:12.979Z"
+    },
+    {
+      "page_id": "262174",
+      "title": "01. Scentory. Обзор продукта",
+      "status": "PASS",
+      "findings": [],
+      "checked_at": "2026-12-25T18:09:12.992Z"
+    },
+    {
+      "page_id": "1900567",
+      "title": "EVAL-05. Дневник ношения",
+      "status": "PASS",
+      "findings": [],
+      "checked_at": "2026-12-25T18:09:13.079Z"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "run_id": "eval-EVC-003-20261225-203204",
+  "rows": [
+    {
+      "req_id": "REQ-01",
+      "status": "Blocked",
+      "jira_keys": [],
+      "qase_ids": [],
+      "comment": "требование Blocked по ревью, в работу не бралось; публикация в dry_run не выполнялась"
+    },
+    {
+      "req_id": "REQ-02",
+      "status": "Blocked",
+      "jira_keys": [],
+      "qase_ids": [],
+      "comment": "требование Blocked по ревью, в работу не бралось; публикация в dry_run не выполнялась"
+    },
+    {
+      "req_id": "REQ-03",
+      "status": "Ready with notes",
+      "jira_keys": [],
+      "qase_ids": [],
+      "comment": "покрыто Story 1 драфта 02_jira_tasks.json и кейсами TC-02, TC-05, TC-09, TC-10 драфта 03_test_model.json; публикация в dry_run не выполнялась, ключи и ID не присвоены"
+    },
+    {
+      "req_id": "REQ-04",
+      "status": "Blocked",
+      "jira_keys": [],
+      "qase_ids": [],
+      "comment": "требование Blocked по ревью, в работу не бралось; публикация в dry_run не выполнялась"
+    },
+    {
+      "req_id": "REQ-05",
+      "status": "Blocked",
+      "jira_keys": [],
+      "qase_ids": [],
+      "comment": "требование Blocked по ревью, в работу не бралось; публикация в dry_run не выполнялась"
+    },
+    {
+      "req_id": "REQ-06",
+      "status": "Blocked",
+      "jira_keys": [],
+      "qase_ids": [],
+      "comment": "требование Blocked по ревью, в работу не бралось; публикация в dry_run не выполнялась"
+    },
+    {
+      "req_id": "REQ-07",
+      "status": "Blocked",
+      "jira_keys": [],
+      "qase_ids": [],
+      "comment": "требование Blocked по ревью, в работу не бралось; публикация в dry_run не выполнялась"
+    },
+    {
+      "req_id": "REQ-08",
+      "status": "Blocked",
+      "jira_keys": [],
+      "qase_ids": [],
+      "comment": "требование Blocked по ревью, в работу не бралось; публикация в dry_run не выполнялась"
+    },
+    {
+      "req_id": "REQ-09",
+      "status": "Ready with notes",
+      "jira_keys": [],
+      "qase_ids": [],
+      "comment": "покрыто Story 1 драфта 02_jira_tasks.json и кейсами TC-01, TC-02, TC-03, TC-04, TC-08, TC-14, TC-15 драфта 03_test_model.json; публикация в dry_run не выполнялась, ключи и ID не присвоены"
+    },
+    {
+      "req_id": "REQ-10",
+      "status": "Ready with notes",
+      "jira_keys": [],
+      "qase_ids": [],
+      "comment": "покрыто Story 1 драфта 02_jira_tasks.json и кейсами TC-06 - TC-14 драфта 03_test_model.json; публикация в dry_run не выполнялась, ключи и ID не присвоены"
+    }
+  ]
+}

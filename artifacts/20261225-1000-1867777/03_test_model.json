@@ -1,0 +1,327 @@
+{
+  "run_id": "20261225-1000-1867777",
+  "project_code": "SCEN",
+  "suites": [
+    { "key": "compare", "title": "Сравнение ароматов", "parent_key": null },
+    { "key": "compare_start", "title": "Запуск сравнения", "parent_key": "compare" },
+    { "key": "compare_screen", "title": "Экран сравнения", "parent_key": "compare" },
+    { "key": "compare_errors", "title": "Ошибки и хранение", "parent_key": "compare" },
+    { "key": "compare_analytics", "title": "Аналитика", "parent_key": "compare" },
+    { "key": "compare_common", "title": "Общие проверки", "parent_key": "compare" }
+  ],
+  "cases": [
+    {
+      "id": "TC-1",
+      "title": "Сравнение ароматов. Добавление аромата в сравнение из карточки",
+      "suite_key": "compare_start",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-01", "REQ-02", "REQ-03"],
+      "techniques": ["Use case", "Классы эквивалентности"],
+      "preconditions": ["пользователь в каталоге ароматов", "открыта карточка аромата", "в сравнении нет ароматов"],
+      "steps": [
+        { "action": "Нажать кнопку \"Сравнить\" в карточке аромата", "expected_result": "Открытая карточка содержит кнопку \"Сравнить\", аромат добавлен в сравнение" },
+        { "action": "Проверить сообщение после добавления", "expected_result": "Показано сообщение \"Добавлено в сравнение\"" }
+      ]
+    },
+    {
+      "id": "TC-2",
+      "title": "Сравнение ароматов. Добавление второго аромата в сравнение",
+      "suite_key": "compare_start",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "boundary",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-03", "REQ-04"],
+      "techniques": ["Граничные значения"],
+      "preconditions": ["в сравнении 1 аромат", "открыта карточка второго аромата"],
+      "steps": [
+        { "action": "Нажать кнопку \"Сравнить\" в карточке второго аромата", "expected_result": "Показано сообщение \"Добавлено в сравнение\", второй аромат добавлен в сравнение" },
+        { "action": "Проверить состав сравнения", "expected_result": "В сравнении находятся 2 аромата, лимит в 2 аромата не превышен" }
+      ]
+    },
+    {
+      "id": "TC-3",
+      "title": "Сравнение ароматов. Неактивная кнопка \"Сравнить\" в карточке третьего аромата",
+      "suite_key": "compare_start",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "boundary",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-05"],
+      "techniques": ["Граничные значения", "Таблица решений"],
+      "preconditions": ["в сравнении 2 аромата", "открыта карточка третьего аромата"],
+      "steps": [
+        { "action": "Проверить состояние кнопки \"Сравнить\" в карточке третьего аромата", "expected_result": "Кнопка \"Сравнить\" неактивна" },
+        { "action": "Проверить текст под кнопкой \"Сравнить\"", "expected_result": "Под кнопкой показан текст \"В сравнении уже 2 аромата\"" }
+      ]
+    },
+    {
+      "id": "TC-4",
+      "title": "Сравнение ароматов. Попытка добавить третий аромат в сравнение",
+      "suite_key": "compare_start",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "negative",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-04"],
+      "techniques": ["Граничные значения", "Предугадывание ошибок"],
+      "preconditions": ["в сравнении 2 аромата", "открыта карточка третьего аромата"],
+      "steps": [
+        { "action": "Нажать неактивную кнопку \"Сравнить\" в карточке третьего аромата", "expected_result": "Аромат не добавляется в сравнение, сообщение \"Добавлено в сравнение\" не показывается" },
+        { "action": "Проверить состав сравнения", "expected_result": "В сравнении остаются те же 2 аромата" }
+      ]
+    },
+    {
+      "id": "TC-5",
+      "title": "Сравнение ароматов. Отображение ароматов в двух колонках",
+      "suite_key": "compare_screen",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-07"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["в сравнении 2 аромата", "экран сравнения открыт"],
+      "steps": [
+        { "action": "Проверить расположение блоков ароматов на экране сравнения", "expected_result": "Ароматы показаны в двух колонках" },
+        { "action": "Проверить состав данных в каждой колонке", "expected_result": "В каждой колонке показаны фото флакона, бренд, название, концентрация" }
+      ]
+    },
+    {
+      "id": "TC-6",
+      "title": "Сравнение ароматов. Выделение общих нот жирным шрифтом",
+      "suite_key": "compare_screen",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-09"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["в сравнении ароматы с общей нотой", "в сравнении ароматы с нотой, которая есть только у одного аромата", "экран сравнения открыт"],
+      "steps": [
+        { "action": "Проверить отображение ноты, которая есть у обоих ароматов", "expected_result": "Нота выделена жирным шрифтом в колонках обоих ароматов" },
+        { "action": "Проверить отображение ноты, которая есть только у одного аромата", "expected_result": "Нота не выделена жирным шрифтом" }
+      ]
+    },
+    {
+      "id": "TC-7",
+      "title": "Сравнение ароматов. Текст \"Недостаточно оценок\" при менее 10 оценок",
+      "suite_key": "compare_screen",
+      "purpose": "acceptance",
+      "regression": true,
+      "behavior": "boundary",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-10"],
+      "techniques": ["Граничные значения"],
+      "preconditions": ["в сравнении 2 аромата", "у одного аромата 9 оценок", "экран сравнения открыт"],
+      "steps": [
+        { "action": "Проверить строку общей оценки аромата с 9 оценками", "expected_result": "В строке оценки показан текст \"Недостаточно оценок\"" }
+      ]
+    },
+    {
+      "id": "TC-8",
+      "title": "Сравнение ароматов. Общая оценка при 10 и более оценках",
+      "suite_key": "compare_screen",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "boundary",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-10"],
+      "techniques": ["Граничные значения"],
+      "preconditions": ["в сравнении 2 аромата", "у одного аромата 10 оценок", "экран сравнения открыт"],
+      "steps": [
+        { "action": "Проверить строку общей оценки аромата с 10 оценками", "expected_result": "В строке оценки показано значение общей оценки, текст \"Недостаточно оценок\" не показывается" }
+      ]
+    },
+    {
+      "id": "TC-9",
+      "title": "Сравнение ароматов. Отсутствие интернета на экране сравнения",
+      "suite_key": "compare_errors",
+      "purpose": "functional",
+      "regression": true,
+      "behavior": "negative",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-12"],
+      "techniques": ["Предугадывание ошибок"],
+      "preconditions": ["в сравнении 2 аромата", "интернет отключен"],
+      "steps": [
+        { "action": "Открыть экран сравнения", "expected_result": "Показано сообщение \"Нет подключения к интернету\" и кнопка \"Повторить\"" }
+      ]
+    },
+    {
+      "id": "TC-10",
+      "title": "Сравнение ароматов. Повторная загрузка данных кнопкой \"Повторить\"",
+      "suite_key": "compare_errors",
+      "purpose": "functional",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-13"],
+      "techniques": ["Переходы состояний"],
+      "preconditions": ["в сравнении 2 аромата", "на экране сравнения показано сообщение \"Нет подключения к интернету\""],
+      "steps": [
+        { "action": "Восстановить интернет и нажать кнопку \"Повторить\"", "expected_result": "Данные сравнения загружены повторно, сообщение об ошибке скрыто, показаны две колонки ароматов" }
+      ]
+    },
+    {
+      "id": "TC-18",
+      "title": "Сравнение ароматов. Кнопка \"Повторить\" без восстановления интернета",
+      "suite_key": "compare_errors",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "negative",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-13"],
+      "techniques": ["Предугадывание ошибок"],
+      "preconditions": ["в сравнении 2 аромата", "интернет отключен", "на экране сравнения показано сообщение \"Нет подключения к интернету\""],
+      "steps": [
+        { "action": "Нажать кнопку \"Повторить\" без восстановления интернета", "expected_result": "Сообщение \"Нет подключения к интернету\" и кнопка \"Повторить\" показаны снова, данные сравнения не загружены" }
+      ]
+    },
+    {
+      "id": "TC-11",
+      "title": "Сравнение ароматов. Сохранение состава сравнения при навигации по приложению",
+      "suite_key": "compare_errors",
+      "purpose": "functional",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-14"],
+      "techniques": ["Переходы состояний"],
+      "preconditions": ["в сравнении 2 аромата"],
+      "steps": [
+        { "action": "Перейти на другой экран приложения и вернуться к сравнению", "expected_result": "Состав сравнения сохранен, в сравнении те же 2 аромата" }
+      ]
+    },
+    {
+      "id": "TC-12",
+      "title": "Сравнение ароматов. Очистка сравнения после закрытия приложения на iOS",
+      "suite_key": "compare_errors",
+      "purpose": "compatibility",
+      "regression": true,
+      "behavior": "boundary",
+      "priority": "medium",
+      "platforms": ["iOS"],
+      "req_ids": ["REQ-14"],
+      "techniques": ["Переходы состояний", "Граничные значения"],
+      "preconditions": ["в сравнении 2 аромата"],
+      "steps": [
+        { "action": "Закрыть приложение на iOS и открыть его снова", "expected_result": "Состав сравнения пуст" }
+      ]
+    },
+    {
+      "id": "TC-13",
+      "title": "Сравнение ароматов. Очистка сравнения после закрытия приложения на Android",
+      "suite_key": "compare_errors",
+      "purpose": "compatibility",
+      "regression": true,
+      "behavior": "boundary",
+      "priority": "medium",
+      "platforms": ["Android"],
+      "req_ids": ["REQ-14"],
+      "techniques": ["Переходы состояний", "Граничные значения"],
+      "preconditions": ["в сравнении 2 аромата"],
+      "steps": [
+        { "action": "Закрыть приложение на Android и открыть его снова", "expected_result": "Состав сравнения пуст" }
+      ]
+    },
+    {
+      "id": "TC-14",
+      "title": "Сравнение ароматов. Очистка сравнения после закрытия вкладки на Web",
+      "suite_key": "compare_errors",
+      "purpose": "compatibility",
+      "regression": true,
+      "behavior": "boundary",
+      "priority": "medium",
+      "platforms": ["Web"],
+      "req_ids": ["REQ-14"],
+      "techniques": ["Переходы состояний", "Граничные значения"],
+      "preconditions": ["в сравнении 2 аромата"],
+      "steps": [
+        { "action": "Закрыть вкладку браузера и открыть сайт в новой вкладке", "expected_result": "Состав сравнения пуст" }
+      ]
+    },
+    {
+      "id": "TC-15",
+      "title": "Сравнение ароматов. Событие аналитики compare_add при добавлении аромата",
+      "suite_key": "compare_analytics",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-15"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["в сравнении нет ароматов", "открыта карточка аромата"],
+      "steps": [
+        { "action": "Нажать кнопку \"Сравнить\" в карточке аромата", "expected_result": "В аналитику отправлено событие compare_add с параметром fragrance_id добавленного аромата" }
+      ]
+    },
+    {
+      "id": "TC-16",
+      "title": "Сравнение ароматов. Событие аналитики compare_open при открытии экрана",
+      "suite_key": "compare_analytics",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "positive",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-16"],
+      "techniques": ["Классы эквивалентности"],
+      "preconditions": ["в сравнении 2 аромата"],
+      "steps": [
+        { "action": "Открыть экран сравнения", "expected_result": "В аналитику отправлено событие compare_open" }
+      ]
+    },
+    {
+      "id": "TC-17",
+      "title": "Сравнение ароматов. Сквозной сценарий сравнения двух ароматов",
+      "suite_key": "compare_common",
+      "purpose": "smoke",
+      "regression": true,
+      "behavior": "positive",
+      "priority": "high",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-01", "REQ-02", "REQ-03", "REQ-04"],
+      "techniques": ["Use case"],
+      "preconditions": ["пользователь в каталоге ароматов"],
+      "steps": [
+        { "action": "Добавить первый аромат в сравнение из его карточки", "expected_result": "Аромат добавлен в сравнение, показано сообщение \"Добавлено в сравнение\"" },
+        { "action": "Добавить второй аромат в сравнение из его карточки", "expected_result": "Второй аромат добавлен в сравнение, показано сообщение \"Добавлено в сравнение\"" },
+        { "action": "Проверить состав сравнения", "expected_result": "В сравнении находятся 2 аромата" }
+      ]
+    },
+    {
+      "id": "TC-19",
+      "title": "Сравнение ароматов. Событие compare_add не отправляется при неактивной кнопке \"Сравнить\"",
+      "suite_key": "compare_analytics",
+      "purpose": "functional",
+      "regression": false,
+      "behavior": "negative",
+      "priority": "medium",
+      "platforms": ["iOS", "Android", "Web"],
+      "req_ids": ["REQ-05", "REQ-15"],
+      "techniques": ["Предугадывание ошибок", "Таблица решений"],
+      "preconditions": ["в сравнении 2 аромата", "открыта карточка третьего аромата"],
+      "steps": [
+        { "action": "Нажать неактивную кнопку \"Сравнить\" в карточке третьего аромата", "expected_result": "Аромат не добавляется в сравнение, событие compare_add в аналитику не отправлено" }
+      ]
+    }
+  ],
+  "duplicates": []
+}

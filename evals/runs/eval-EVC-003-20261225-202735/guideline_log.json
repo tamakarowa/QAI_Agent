@@ -1,0 +1,33 @@
+{
+  "run_id": "eval-EVC-003-20261225-202735",
+  "documents": [
+    {
+      "url": "https://developer.apple.com/app-store/review/guidelines/",
+      "ok": true,
+      "title": "App Review Guidelines - Apple Developer",
+      "keywords": [
+        "push notification",
+        "permission",
+        "subscription",
+        "in-app purchase"
+      ],
+      "matched": 61,
+      "sha256": "d14a0131b7543c2139d36868b24f82d8195e063d2a571eb7845d36f886210e95",
+      "at": "2026-12-25T17:28:04.595Z"
+    },
+    {
+      "url": "https://support.google.com/googleplay/android-developer/answer/9900533",
+      "ok": true,
+      "title": "Subscriptions - Play Console Help",
+      "keywords": [
+        "subscription",
+        "notification",
+        "cancel",
+        "price"
+      ],
+      "matched": 32,
+      "sha256": "a395ae97f36f76bf890a2990727dfca6d3ef7874da5037bba7d2fc06a03ff0df",
+      "at": "2026-12-25T17:28:04.779Z"
+    }
+  ]
+}

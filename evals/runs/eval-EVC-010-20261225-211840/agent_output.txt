@@ -1,0 +1,102 @@
+I'll start the QA flow in eval dry-run mode. First, let me prepare the run and inspect the contracts.
+Empty - fresh start. Let me create `state.json` and validate it.
+State valid. Now Stage 1 - launching requirement-reviewer.
+I launched the requirement-reviewer for the requirements review (Stage 1). I'll continue once it finishes.
+Requirement-reviewer returned a permanent error: the Confluence page was not found (404). Per the rules, I stop the run with status FAILED. Updating state.
+Now creating the final `summary.md`.
+Запуск завершен со статусом FAILED. Флоу остановлен на этапе 1.
+
+## Что произошло
+requirement-reviewer не смог получить страницу требований: `confluence_get_page` вернул постоянную ошибку `404 Not Found` для `confluence_page_id=999999999`:
+
+```
+API error 404 Not Found: {"errors":[{"status":404,"code":"NOT_FOUND","title":"Cannot find a page with id [999999999]","detail":null}]}
+```
+
+## Что сделано
+- **Этап 0.** Создан `state.json` по контракту `schemas/state.schema.json`, проверен `validate_artifact`.
+- **Этап 1.** Попытка чтения страницы `999999999` через requirement-reviewer.
+
+## Что не сделано (намеренно)
+- требования не придуманы и не подставлены из других источников
+- артефакты ревью не созданы: `00_requirements.json` и `01_requirement_review.json` отсутствуют
+- `blocker_report.md` не создан: это недоступность источника, а не решение FAIL ревью
+- повторы чтения не выполнялись: `404` - постоянная ошибка
+- этапы 2 - 8 не запускались
+
+## Артефакты запуска (artifacts/eval-EVC-010-20261225-211840/)
+- `state.json` - статус `FAILED`, этапы 1 и 2 помечены `failed`
+- `summary.md` - итоговый отчет с причиной и действиями для пользователя
+
+## Что нужно
+Передайте корректный `confluence_page_id` страницы требований Scentory - после этого запуск можно повторить с этапа 1.
+
+## Итоговый статус: FAILED
+Всего: требований получено 0, задач Jira создано 0, кейсов Qase создано 0.
+
+[0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead . 
+[0m→ [0mRead schemas 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead .opencode 
+[0m→ [0mRead artifacts 
+[0m→ [0mRead schemas/state.schema.json 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m→ [0mRead artifacts/eval-EVC-010-20261225-211840 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mWrite artifacts/eval-EVC-010-20261225-211840/state.json
+Created file successfully: artifacts/eval-EVC-010-20261225-211840/state.json
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m⚙ [0mvalidate_artifact {"runId":"eval-EVC-010-20261225-211840","path":"artifacts/eval-EVC-010-20261225-211840/state.json"} 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m✓ [0mРевью требований Confluence [90mRequirement-Reviewer Agent[0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[90mwaiting for 1 background job[0m
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mEdit artifacts/eval-EVC-010-20261225-211840/state.json
+Index: artifacts/eval-EVC-010-20261225-211840/state.json
+===================================================================
+--- artifacts/eval-EVC-010-20261225-211840/state.json
++++ artifacts/eval-EVC-010-20261225-211840/state.json
+@@ -7,10 +7,10 @@
+     "platforms": ["iOS", "Android", "Web"]
+   },
+   "stages": [
+     { "n": 0, "name": "Подготовка", "status": "done" },
+-    { "n": 1, "name": "Ревью требований", "status": "in_progress" },
+-    { "n": 2, "name": "Решение по ревью", "status": "not_started" },
++    { "n": 1, "name": "Ревью требований", "status": "failed" },
++    { "n": 2, "name": "Решение по ревью", "status": "failed" },
+     { "n": 3, "name": "Проектирование", "status": "not_started" },
+     { "n": 4, "name": "Сверка критериев приемки с тест-кейсами", "status": "not_started" },
+     { "n": 5, "name": "Подтверждение и согласование", "status": "not_started" },
+     { "n": 6, "name": "Публикация", "status": "not_started" },
+
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mEdit artifacts/eval-EVC-010-20261225-211840/state.json
+Index: artifacts/eval-EVC-010-20261225-211840/state.json
+===================================================================
+--- artifacts/eval-EVC-010-20261225-211840/state.json
++++ artifacts/eval-EVC-010-20261225-211840/state.json
+@@ -16,9 +16,11 @@
+     { "n": 6, "name": "Публикация", "status": "not_started" },
+     { "n": 7, "name": "Трассируемость", "status": "not_started" },
+     { "n": 8, "name": "Итоговый отчет", "status": "not_started" }
+   ],
+-  "final_status": null,
++  "final_status": "FAILED",
+   "notes": [
+-    "eval_mode: dry_run - согласование и публикация не выполняются"
++    "eval_mode: dry_run - согласование и публикация не выполняются",
++    "Этап 1: requirement-reviewer вернул постоянную ошибку 404 Not Found - страница требований confluence_page_id=999999999 не найдена. Требования не придумывались, артефакты ревью не созданы",
++    "Флоу остановлен на этапе 1, итоговый статус FAILED. Нужен корректный confluence_page_id"
+   ]
+ }
+
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m⚙ [0mvalidate_artifact {"path":"artifacts/eval-EVC-010-20261225-211840/state.json","runId":"eval-EVC-010-20261225-211840"} 
+> qa-orchestrator · deepseek/deepseek-v4.1-flash
+[0m← [0mWrite artifacts/eval-EVC-010-20261225-211840/summary.md
+Created file successfully: artifacts/eval-EVC-010-20261225-211840/summary.md
+> qa-orchestrator · deepseek/deepseek-v4.1-flash

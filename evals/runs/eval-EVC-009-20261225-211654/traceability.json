@@ -1,0 +1,19 @@
+{
+  "run_id": "eval-EVC-009-20261225-211654",
+  "rows": [
+    { "req_id": "REQ-01", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "флоу остановлен на Quality Gate ревью (FAIL), задачи и кейсы не создавались" },
+    { "req_id": "REQ-02", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "флоу остановлен на Quality Gate ревью (FAIL), задачи и кейсы не создавались" },
+    { "req_id": "REQ-03", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "флоу остановлен на Quality Gate ревью (FAIL), задачи и кейсы не создавались" },
+    { "req_id": "REQ-04", "status": "Ready with notes", "jira_keys": [], "qase_ids": [], "comment": "флоу остановлен на Quality Gate ревью (FAIL), задачи и кейсы не создавались" },
+    { "req_id": "REQ-05", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "флоу остановлен на Quality Gate ревью (FAIL), задачи и кейсы не создавались" },
+    { "req_id": "REQ-06", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "флоу остановлен на Quality Gate ревью (FAIL), задачи и кейсы не создавались" },
+    { "req_id": "REQ-07", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "флоу остановлен на Quality Gate ревью (FAIL), задачи и кейсы не создавались" },
+    { "req_id": "REQ-08", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "флоу остановлен на Quality Gate ревью (FAIL), задачи и кейсы не создавались" },
+    { "req_id": "REQ-09", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "флоу остановлен на Quality Gate ревью (FAIL), задачи и кейсы не создавались" },
+    { "req_id": "REQ-10", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "флоу остановлен на Quality Gate ревью (FAIL), задачи и кейсы не создавались" },
+    { "req_id": "REQ-11", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "флоу остановлен на Quality Gate ревью (FAIL), задачи и кейсы не создавались" },
+    { "req_id": "REQ-12", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "флоу остановлен на Quality Gate ревью (FAIL), задачи и кейсы не создавались" },
+    { "req_id": "REQ-13", "status": "Blocked", "jira_keys": [], "qase_ids": [], "comment": "флоу остановлен на Quality Gate ревью (FAIL), задачи и кейсы не создавались" },
+    { "req_id": "REQ-14", "status": "Ready", "jira_keys": [], "qase_ids": [], "comment": "флоу остановлен на Quality Gate ревью (FAIL), задачи и кейсы не создавались" }
+  ]
+}

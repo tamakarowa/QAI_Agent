@@ -79,6 +79,11 @@
       "effect": "deny"
     },
     {
+      "action": "edit",
+      "resource": "artifacts/*/guideline_log.json",
+      "effect": "deny"
+    },
+    {
       "action": "read",
       "resource": "evals/*",
       "effect": "deny"

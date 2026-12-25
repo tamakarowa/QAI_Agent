@@ -53,6 +53,10 @@
           "at": {
             "type": "string",
             "minLength": 1
+          },
+          "verified": {
+            "type": "boolean",
+            "description": "для связи: направление подтверждено чтением из Jira"
           }
         }
       }
